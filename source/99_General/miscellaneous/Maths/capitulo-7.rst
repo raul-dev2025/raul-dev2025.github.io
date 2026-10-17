@@ -142,7 +142,7 @@ Teorema 7.1 (Límite de una constante)
    f(x) = c \implies \lim_{x \to a} f(x) = c
 
 Teorema 7.2 (Producto por una constante)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------------------------------------
 
 .. math::
 
@@ -155,28 +155,28 @@ La siguiente consideración es válida para los teoremas del 7.3 al 7.6, asumien
    \lim_{x \to a} f(x) = A \quad \text{y} \quad \lim_{x \to a} g(x) = B
 
 Teorema 7.3 (Suma y resta de funciones)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---------------------------------------
 
 .. math::
 
    \lim_{x \to a} [f(x) \pm g(x)] = \lim_{x \to a} f(x) \pm \lim_{x \to a} g(x) = A \pm B
 
 Teorema 7.4 (Producto de funciones)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+-----------------------------------
 
 .. math::
 
    \lim_{x \to a} [f(x) \cdot g(x)] = \left(\lim_{x \to a} f(x)\right) \cdot \left(\lim_{x \to a} g(x)\right) = A \cdot B
 
 Teorema 7.5 (División de funciones)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+-----------------------------------
 
 .. math::
 
    \lim_{x \to a} \left(\frac{f(x)}{g(x)}\right) = \frac{\lim_{x \to a} f(x)}{\lim_{x \to a} g(x)} = \frac{A}{B}, \quad \text{si } B \neq 0
 
 Teorema 7.6 (Raíz n-ésima de una función)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+-----------------------------------------
 
 .. math::
 
