@@ -183,11 +183,13 @@ Por consiguiente, la suma de aproximación toma la forma de una suma de Riemann:
 
    \sum_{k=1}^{n} \overline{P_{k-1}P_k} = \sum_{k=1}^{n} \sqrt{1 + (f'(x_k^*))^2} \, \Delta x
 
+.. _fórmula de la longitud de arco:
+
 Tomando el límite cuando :math:`n \to +\infty` (:math:`\Delta x \to 0`), la suma converge exactamente a la integral definida que establece la **fórmula de la longitud de arco**:
 
 .. math::
 
-   L = \int_{a}^{b} \sqrt{1 + (f'(x))^2} \, dx = \int_{a}^{b} \sqrt{1 + (y')^2} \, dx \quad (29.2)
+   L = \int_{a}^{b} \sqrt{1 + (f'(x))^2} \, dx = \int_{a}^{b} \sqrt{1 + (y')^2} \, dx \quad \tag{29.2}
 
 *Ejemplo 3:* Determinar la longitud de arco :math:`L` de la curva :math:`y = x^{3/2}` desde :math:`x = 0` hasta :math:`x = 5`.
 
@@ -228,3 +230,9 @@ Problemas resueltos
    .. math::
 
       A = \int_{0}^{\pi/4} (\cos x - \operatorname{sen} x) \, dx = \left[ \operatorname{sen} x + \cos x \right]_0^{\pi/4} = \left( \frac{\sqrt{2}}{2} + \frac{\sqrt{2}}{2} \right) - (0 + 1) = \sqrt{2} - 1
+
+
+Ejercicios
+==========
+
+* :ref:`Ejercicios capítulo 29 <Ejercicios - 29>`

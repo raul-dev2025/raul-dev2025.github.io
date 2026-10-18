@@ -21,8 +21,10 @@ Cálculo
    capitulo-24
    capitulo-25
    capitulo-29
-   capitulo-ejer
    capitulo-35
+   capitulo-38
+   Ejercicios/index
+
 
 
 **Cálculo - Frank Ayres, Jr. & Elliott Mendelson (4ª Ed)**

@@ -1,9 +1,12 @@
-==========
-ejercicios
-==========
+===============
+Ejercicios - 29
+===============
 
+.. _Ejercicios - 29:
 
-¡Por supuesto! Vamos a detallar paso a paso el cálculo de la integral utilizando el Teorema Fundamental del Cálculo.
+**Área entre una curva y el eje**
+
+Detalle paso a paso del cálculo de la integral utilizando el Teorema Fundamental del Cálculo.
 
 Partimos de la integral definida:
 
@@ -20,14 +23,14 @@ Para calcular la antiderivada del integrando :math:`f(y) = 4 - y^2`, aplicamos l
 1. La antiderivada de la constante :math:`4` es :math:`4y`.
 2. La antiderivada de :math:`y^2` (aplicando la regla de la potencia :math:`\int y^n \, dy = \frac{y^{n+1}}{n+1}`) es :math:`\frac{1}{3}y^3`.
 
-Así, obtenemos la función antiderivada :math:`F(y)`:
+De esta forma se obtiene la función antiderivada :math:`F(y)`:
 
 .. math::
 
    F(y) = 4y - \frac{1}{3}y^3
 
 
-Para hallar la antiderivada del segundo término, :math:`y^2`, se aplica directamente esa Ley 4 (la regla de la potencia):
+Para hallar la antiderivada del segundo término, :math:`y^2`, se aplica directamente la Ley 4 (la regla de la potencia):
 
 .. math::
 
@@ -41,7 +44,7 @@ En nuestro caso, la variable es :math:`y` y el exponente es :math:`n = 2`:
 
 De ahí obtenemos exactamente que la antiderivada de :math:`y^2` es :math:`\frac{1}{3}y^3`.
 
-Para el primer término, la constante :math:4, también se puede ver como una aplicación de la misma ley pensando en :math:`4 \cdot y^0`:
+Para el primer término, la constante :math:`4`, también se puede ver como una aplicación de la misma ley pensando en :math:`4 \cdot y^0`:
 
 .. math::
 
