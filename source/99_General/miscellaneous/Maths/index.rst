@@ -20,6 +20,8 @@ Cálculo
    capitulo-23
    capitulo-24
    capitulo-25
+   capitulo-29
+   capitulo-ejer
    capitulo-35
 
 

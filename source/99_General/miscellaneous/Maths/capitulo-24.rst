@@ -66,6 +66,7 @@ Por otra parte, si consideramos una función continua :math:`f` en :math:`[a, b]
 
 *(cuya demostración formal puede consultarse en el problema 4)*.
 
+.. _Teorema fundamental del cálculo:
 
 Teorema fundamental del cálculo
 ===============================
