@@ -25,6 +25,8 @@ Cálculo
    capitulo-38
    capitulo-39
    capitulo-41
+   capitulo-42
+   capitulo-43
    Ejercicios/index
 
 
