@@ -27,7 +27,10 @@ Cálculo
    capitulo-41
    capitulo-42
    capitulo-43
+   capitulo-48
+   capitulo-49
    Ejercicios/index
+   simbolos
 
 
 
