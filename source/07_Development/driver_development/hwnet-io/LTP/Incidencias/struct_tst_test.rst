@@ -36,3 +36,17 @@ Origen y Mecánica del Error
    ``tst_timer_test.o`` presente en ``libltp.a``, el cual incorpora internamente
    su propia variable estática de test, produciendo una colisión de símbolos al
    generar el ejecutable.
+
+Divergencia respecto a otros tests
+==================================
+
+Para dar respuesta analítica a por qué este test específico (``hwnet_io01``) desencadena la inclusión del submódulo de temporizadores mientras que otros tests anteriores con un patrón estructural similar no lo hacían, debemos examinar los factores diferenciales que distinguen a este test a nivel de estructuración y requerimientos dentro de la infraestructura LTP.
+
+1. **Diferencias funcionales en los campos de** ``struct tst_test``:
+   Aunque los tests compartan una armadura sintáctica base, ``hwnet_io01`` valida un driver de red y controladores de sockets del kernel. Esto exige configurar en la estructura de control de pruebas parámetros específicos de interacción con la red (como la gestión de dispositivos virtuales, restricciones de ejecución o políticas de control de tiempos de espera ante llamadas bloqueantes de E/S como ``ioctl`` o operaciones de red).
+2. **Activación de mecanismos de vigilancia en el núcleo de LTP** (``tst_test.c``):
+   El framework LTP implementa su lógica de forma condicional. Ciertas características orientadas a la sincronización de red o a la supervisión de plazos máximos de ejecución activan dependencias internas dentro de ``tst_test.c`` que no se invocan en tests genéricos o síncronos simples. Al utilizar estas capacidades en ``hwnet_io01``, el núcleo del framework pasa a requerir formalmente el símbolo de inicialización de temporizadores (``tst_timer_test_setup``).
+3. **Naturaleza de los tests anteriores**:
+   Los tests previos del entorno operaban sobre subsistemas más simples que no requerían supervisión temporal avanzada ni la inicialización de comodines de red del framework. En consecuencia, sus estructuras de control no forzaban ninguna referencia cruzada hacia el subsistema de temporizadores, permitiendo que el enlazador resolviera los símbolos de manera limpia sin arrastrar el módulo huérfano ``tst_timer_test.o``.
+
+Esta divergencia confirma que el conflicto no surge de un defecto en la codificación del test, sino de la activación natural de los mecanismos de control temporal que el framework asocia a las pruebas de componentes de red y E/S compleja.

@@ -10,3 +10,4 @@ Conflicto de enlace en ``struct tst_test``
 
    struct_tst_test
    struct_tst_test2
+   symbolType

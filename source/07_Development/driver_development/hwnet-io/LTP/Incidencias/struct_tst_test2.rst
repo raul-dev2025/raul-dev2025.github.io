@@ -127,8 +127,19 @@ Conclusión de la Auditoría:
 Estrategia de Mitigación Propuesta
 ===================================
 
-Definir localmente una función stub vacía para ``tst_timer_test_setup`` dentro de
-``hwnet_io01.c`` satisface de forma inmediata la referencia de ``tst_test.o`` a
-nivel del primer fichero objeto. Esto evita que el enlazador busque dicho símbolo
-en ``libltp.a``, impidiendo la extracción de ``tst_timer_test.o`` y solucionando
-el choque de símbolos globales sin modificar la librería externa.
+* **Definir localmente una función stub vacía**:
+   para ``tst_timer_test_setup`` dentro de ``hwnet_io01.c`` satisface de forma inmediata la referencia de ``tst_test.o`` a nivel del primer fichero objeto. Esto evita que el enlazador busque dicho símbolo en ``libltp.a``, impidiendo la extracción de ``tst_timer_test.o`` y solucionando el choque de símbolos globales sin modificar la librería externa.
+
+   .. code-block:: C
+   
+      void tst_timer_test_setup(void) {}
+
+* **Auditoría y depuración de los campos de la estructura de prueba**:
+   Podemos analizar exhaustivamente qué miembro, bandera o parámetro dentro de la estructura de control del framework está activando la dependencia del subsistema de temporizadores en ``hwnet_io01``. Si dicho parámetro no es imprescindible para validar las operaciones de E/S y sockets del driver, su eliminación o ajuste en la definición del test cortaría la dependencia de raíz en el propio núcleo de LTP, evitando que se genere la referencia cruzada.
+   
+   ver :doc:`Auditoría y depuración <auditoriaStructura>`
+
+* **Manipulación controlada de la biblioteca estática local**:
+   En lugar de modificar el código fuente de la prueba con un *stub*, podríamos intervenir directamente sobre la copia local de la biblioteca estática del entorno de compilación. Mediante las herramientas del sistema para gestionar archivos de almacenamiento, se podría extraer el objeto conflictivo de la biblioteca, neutralizar o renombrar la estructura duplicada en su interior y volver a empaquetar el archivo estático. Esto aíslaría la solución en el entorno de dependencias del compilador y mantendría el código fuente del test completamente limpio.
+* **Control avanzado de símbolos y directivas del enlazador**:
+   Se puede evaluar el uso de banderas específicas del enlazador que permitan gestionar colisiones de símbolos globales de manera controlada, o bien aplicar atributos de visibilidad y enlace débil a nivel de compilación para alterar el comportamiento por defecto de la resolución estática de nombres, permitiendo que coexistan o se resuelvan de forma jerárquica sin generar errores fatales.
