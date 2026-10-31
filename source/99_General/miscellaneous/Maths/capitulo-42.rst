@@ -322,7 +322,10 @@ Se considera :math:`s_n = \frac{3n}{4n + 1}`. Entonces :math:`s_{n+1} = \frac{3(
 
 .. math::
 
-   s_{n+1} - s_n = \frac{3n + 3}{4n + 5} - \frac{3n}{4n + 1} = \frac{(12n^2 + 15n + 3) - (12n^2 + 15n)}{(4n + 5)(4n + 1)} = \frac{3}{(4n + 5)(4n + 1)} > 0
+   \begin{aligned}
+   s_{n+1} - s_n = \frac{3n + 3}{4n + 5} - \frac{3n}{4n + 1} = \\
+   \frac{(12n^2 + 15n + 3) - (12n^2 + 15n)}{(4n + 5)(4n + 1)} = \frac{3}{(4n + 5)(4n + 1)} > 0
+   \end{aligned}
 
 como :math:`4n + 5 > 0` y :math:`4n + 1 > 0`.
 
