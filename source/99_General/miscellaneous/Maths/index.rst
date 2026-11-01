@@ -29,6 +29,8 @@ Cálculo
    capitulo-43
    capitulo-48
    capitulo-49
+   capitulo-50
+   capitulo-54
    Ejercicios/index
    simbolos
 
