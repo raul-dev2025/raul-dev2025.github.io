@@ -53,6 +53,7 @@ Notación vectorial y topología de entornos
 
    \begin{aligned}
    &\mathbb{R}^n && \text{- (Ere ene) Espacio euclídeo } n\text{-dimensional (p. ej., } \mathbb{R}^2 \text{ o } \mathbb{R}^3\text{).} \\
+   &\forall && \text{- (para todo) Cuantificador universal en lógica matemática y teoría de conjuntos.} \\
    &\in && \text{- (pertenece a) Pertenencia a un conjunto o dominio analítico (p. ej., } (x, y) \in A\text{).} \\
    &\notin && \text{- (no pertenece a) No pertenencia a un conjunto o dominio analítico.} \\
    &\to && \text{- (tiende a) Tendencia o convergencia asintótica (p. ej., } (x, y) \to (a, b)\text{).} \\

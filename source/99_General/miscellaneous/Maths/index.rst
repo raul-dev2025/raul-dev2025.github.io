@@ -21,6 +21,7 @@ Cálculo
    capitulo-24
    capitulo-25
    capitulo-29
+   capitulo-30
    capitulo-35
    capitulo-38
    capitulo-39
