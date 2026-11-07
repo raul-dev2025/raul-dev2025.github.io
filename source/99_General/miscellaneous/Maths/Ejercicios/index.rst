@@ -6,4 +6,5 @@ Ejercicios
    :maxdepth: 1
 
    capitulo-e29
+   capitulo-e30
    capitulo-e38
