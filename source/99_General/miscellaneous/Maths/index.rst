@@ -23,6 +23,7 @@ Cálculo
    capitulo-29
    capitulo-30
    capitulo-35
+   capitulo-36
    capitulo-38
    capitulo-39
    capitulo-41

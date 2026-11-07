@@ -10,7 +10,9 @@ Concepto de sólido de revolución
 Un **sólido de revolución** se consigue al hacer girar una región plana alrededor de una recta coplanar fija denominada *eje de revolución*, la cual no interseca al interior de dicha región.
 
 
-.. important::
+.. _Coplanar:
+
+.. admonition:: Coplanar
    
    Diremos que dos o más objetos geométricos (como puntos, rectas o regiones) son coplanares si se encuentran contenidos exactamente dentro del mismo plano.
 
@@ -266,3 +268,6 @@ Sea un sólido tridimensional acotado en su totalidad entre los planos paralelos
 
 
 .. [*] Esta fórmula también se conoce como la fórmula de las tajadas, porque cada área de corte transversal :math:`A(x)` se obltiene cortando en tajadas el sólido.
+
+
+* :ref:`Ejercicios capítulo 30 <Ejercicios - 30>`

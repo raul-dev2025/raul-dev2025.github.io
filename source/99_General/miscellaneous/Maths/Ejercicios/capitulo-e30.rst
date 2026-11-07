@@ -2,10 +2,12 @@
 Ejercicios - 30
 ===============
 
-.. _fórmula del disco:
+.. _Ejercicios - 30:
 
 Demostración de la fórmula del disco
 ====================================
+
+.. _fórmula del disco:
 
 Se desea justificar formalmente la expresión analítica para el cálculo del volumen de un sólido de revolución rotado alrededor del eje :math:`x`:
 
@@ -58,4 +60,3 @@ Puesto que :math:`f(x)` es continua, la función :math:`[f(x)]^2` también es co
    \frac{V_i}{\pi \Delta x} = [f(x_i^*)]^2 \implies V_i = \pi [f(x_i^*)]^2 \Delta x
 
 Sum
-
