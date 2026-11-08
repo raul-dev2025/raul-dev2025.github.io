@@ -20,6 +20,8 @@ Cálculo
    capitulo-23
    capitulo-24
    capitulo-25
+   capitulo-26
+   capitulo-27
    capitulo-29
    capitulo-30
    capitulo-35

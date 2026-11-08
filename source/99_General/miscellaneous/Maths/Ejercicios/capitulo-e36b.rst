@@ -30,6 +30,8 @@ La fórmula inicial representa la **longitud rectilínea del segmento** en el pl
 
    L = \sqrt{(\Delta x)^2 + (\Delta y)^2}
 
+* :ref:`Aclaración. <Aclaracion Delta>`
+
 Al desplegarse en el espacio tridimensional, la envolvente generada constituye un tronco de cono. El área lateral :math:`A_L` de esta estructura equivale al producto del **perímetro medio de rotación** por la longitud de su generatriz :math:`L`:
 
 .. math::
