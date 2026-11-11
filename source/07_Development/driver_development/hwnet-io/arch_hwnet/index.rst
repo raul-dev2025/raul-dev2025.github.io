@@ -6,7 +6,7 @@ Especificación técnica detallada sobre la arquitectura interna, diseño de est
 Cubre los flujos de transmisión (TX) y recepción (RX), la gestión de memoria y búferes de socket (``sk_buff``).
 
 .. toctree::
-   :maxdepth: 2
+   :maxdepth: 1
 
    intro
    registro
