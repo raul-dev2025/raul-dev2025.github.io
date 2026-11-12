@@ -1,6 +1,6 @@
-===========================
-Gestión de Memoria, Limpiez
-===========================
+============================
+Gestión de Memoria, Limpieza
+============================
 
 Éste último bloque conceptual, abarca la resiliencia del controlador: la **Gestión de Memoria, Limpieza** (*Cleanup*) **y Tratamiento de Casos de Error**.
 

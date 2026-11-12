@@ -1,6 +1,7 @@
-=======================
-Fase 1 (Estabilización)
-=======================
+===========================
+Fase 1: Registro y limpieza
+===========================
+
 
 :author: Raúl Vílchez Ruiz
 :date: 2026-10-19
@@ -36,8 +37,8 @@ Evidencias de Compilación y Ciclo de Vida
 
 Como parte del proceso de pruebas y auditoría, se adjuntan los registros de compilación del módulo y las trazas del anillo del kernel correspondientes al cumplimiento de los primeros objetivos:
 
-* :download:`Log de Compilación: <../Logs/build_fase1.log>` Se verifica la correcta construcción del objeto binario ``hwnet_io.ko`` y sus metadatos BTF para el kernel en ejecución.
-* :download:`Trazas de Carga <../Logs/Mod_fase1.log>` ``(dmesg)`` Se comprueba la inserción exitosa del módulo out-of-tree y su comportamiento ante la descarga.
+* :download:`Log de Compilación: <../LTP/Logs/build_fase1.log>` Se verifica la correcta construcción del objeto binario ``hwnet_io.ko`` y sus metadatos BTF para el kernel en ejecución.
+* :download:`Trazas de Carga <../LTP/Logs/Mod_fase1.log>` ``(dmesg)`` Se comprueba la inserción exitosa del módulo out-of-tree y su comportamiento ante la descarga.
 
 Próximos Pasos: Validación de la Gestión de Colas
 =================================================

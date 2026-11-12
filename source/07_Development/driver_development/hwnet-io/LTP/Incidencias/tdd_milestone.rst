@@ -10,7 +10,7 @@ Validación de Pruebas TDD (hwnet_io01)
 
 Resumen del Logro Técnico
 -------------------------
-Tras numerosos intentos fallidos y persistentes problemas de compilación, se decidió crear una nueva rama en el repositorio de LTP (feature/build-opt-ltp), limpiar por completo los artefactos residuales y regenerar las herramientas ejecutando make autotools y ./configure en dicho repositorio. Gracias a este enfoque limpio y al aislamiento del entorno —utilizando LTP únicamente como fuente de cabeceras y librerías estáticas mediante un Makefile adaptado—, se ha conseguido resolver el error crónico y lograr una compilación y ejecución exitosa del test de integración hwnet_io01, dejando atrás el bug que bloqueaba el desarrollo TDD. Ver :download:`hwnet_io01.log <hwnet_io01.log>`.
+Tras numerosos intentos fallidos y persistentes problemas de compilación, se decidió crear una nueva rama en el repositorio de LTP (feature/build-opt-ltp), limpiar por completo los artefactos residuales y regenerar las herramientas ejecutando make autotools y ./configure en dicho repositorio. Gracias a este enfoque limpio y al aislamiento del entorno —utilizando LTP únicamente como fuente de cabeceras y librerías estáticas mediante un Makefile adaptado—, se ha conseguido resolver el error crónico y lograr una compilación y ejecución exitosa del test de integración hwnet_io01, dejando atrás el bug que bloqueaba el desarrollo TDD. Ver :download:`hwnet_io01.log </07_Development/driver_development/hwnet-io/LTP/Logs/hwnet_io01.log>`.
 
 .. list-table:: Parámetros Clave del Entorno de Pruebas
    :widths: 30 70

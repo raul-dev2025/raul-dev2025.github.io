@@ -7,15 +7,9 @@ Guía detallada sobre la estrategia de desarrollo guiado por pruebas y validaci�
 .. toctree::
    :maxdepth: 2
 
-   resumen
    codigoEstructurado
-
-
-.. toctree::
-   :maxdepth: 2
-   :caption: Plan de trabajo
-
-   Validacion/index
+   validación01
+   
 
 
 Incidencias
