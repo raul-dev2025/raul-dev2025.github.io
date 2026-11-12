@@ -11,5 +11,14 @@ Conflicto de enlace en ``struct tst_test``
    auditoriaStructura
    struct_tst_test
    struct_tst_test2
-   symbolType
    tdd_milestone
+
+
+Símbolos `nm`
+=============
+
+.. toctree::
+   :maxdepth: 2
+   
+   symbolType
+   
