@@ -8,8 +8,8 @@ Guía detallada sobre la estrategia de desarrollo guiado por pruebas y validaci�
    :maxdepth: 2
 
    codigoEstructurado
-   validación01
-   
+   validacion01
+   validacion02   
 
 
 Incidencias
