@@ -41,13 +41,14 @@ Flujo de Ejecución del Test
      - ``ioctl(sock, SIOCGIFFLAGS, &ifr)``
      - Consulta de forma pasiva los indicadores (flags) activos de ``hwnet_io``. Valida la respuesta del núcleo y captura errores mediante ``HWNET_IO_ERR_IOCTL_FAILED``.
    * - ``cleanup()``
-     - Liberación de recursos
-     - Cierra el descriptor del socket abierto y deja constancia del cierre limpio de la prueba.
-
+     - ``tst_res(TINFO, ...)``
+     - Hook de limpieza reservado como marcador de posición (*placeholder*) que actualmente solo emite una traza informativa, sin gestión activa de recursos.   
+   
+   
 Trazabilidad TDD y Próximos Pasos
 =================================
 
-La ejecución satisfactoria de ``hwnet_io01.c`` certifica el punto de partida de la **Fase 1** de la hoja de ruta. Para completar la cobertura de las operaciones ya definidas en ``hwnet_netdev_ops`` dentro de ``main.c``, las siguientes iteraciones de prueba deberán incorporar:
+La ejecución satisfactoria de ``hwnet_io01.c`` :download:`certifica <Logs/validacion01.log>` el punto de partida de la **Fase 1** de la hoja de ruta. Para completar la cobertura de las operaciones ya definidas en ``hwnet_netdev_ops`` dentro de ``main.c``, las siguientes iteraciones de prueba deberán incorporar:
 
 1. **Activación y desactivación de interfaz:** Escritura de flags mediante ``SIOCSIFFLAGS`` (``IFF_UP`` y ``~IFF_UP``) para ejercitar los callbacks ``hwnet_open()`` y ``hwnet_close()`` y el control de cola (``netif_start_queue`` / ``netif_stop_queue``).
 2. **Inspección de atributos Ethernet:** Lectura de la dirección MAC aleatoria asignada por ``eth_hw_addr_random()`` (``SIOCGIFHWADDR``) y del MTU configurado por ``ether_setup()`` (``SIOCGIFMTU``).
