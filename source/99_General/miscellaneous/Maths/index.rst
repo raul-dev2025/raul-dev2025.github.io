@@ -15,6 +15,7 @@ Cálculo
    capitulo-9
    capitulo-10
    capitulo-16
+   capitulo-17
    capitulo-21
    capitulo-22
    capitulo-23
@@ -24,6 +25,10 @@ Cálculo
    capitulo-27
    capitulo-29
    capitulo-30
+   capitulo-31
+   capitulo-32
+   capitulo-33
+   capitulo-34
    capitulo-35
    capitulo-36
    capitulo-38

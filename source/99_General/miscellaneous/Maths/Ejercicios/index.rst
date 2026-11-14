@@ -7,5 +7,7 @@ Ejercicios
 
    capitulo-e29
    capitulo-e30
+   capitulo-e32
+   capitulo-e33
    capitulo-e36
    capitulo-e38
