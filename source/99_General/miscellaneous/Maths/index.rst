@@ -23,6 +23,7 @@ Cálculo
    capitulo-25
    capitulo-26
    capitulo-27
+   capitulo-28
    capitulo-29
    capitulo-30
    capitulo-31
@@ -31,8 +32,10 @@ Cálculo
    capitulo-34
    capitulo-35
    capitulo-36
+   capitulo-37
    capitulo-38
    capitulo-39
+   capitulo-40
    capitulo-41
    capitulo-42
    capitulo-43
@@ -40,6 +43,7 @@ Cálculo
    capitulo-49
    capitulo-50
    capitulo-54
+   capitulo-58
    Ejercicios/index
    simbolos
 
