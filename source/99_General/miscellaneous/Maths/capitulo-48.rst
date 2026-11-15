@@ -113,7 +113,6 @@ Las derivadas parciales admiten interpretaciones geométricas simples en el espa
 
 Recíprocamente, la intersección de la superficie con un plano paralelo al plano :math:`yz` que contiene a :math:`P` determina la curva :math:`CPD`. En este caso, cuando :math:`P` se mueve a lo largo de :math:`CPD`, la variable :math:`y` varía mientras :math:`x` permanece constante; así, la derivada parcial :math:`\frac{\partial z}{\partial y}` en :math:`(x, y)` expresa la pendiente de la recta tangente a la curva :math:`CPD` en :math:`P`.
 
-
 .. figure:: /descargas/Math/fig48-1.jpg
    :alt: Puntos ejemplo uno
    :align: center
@@ -146,7 +145,7 @@ Bajo el supuesto de que las derivadas parciales mixtas :math:`f_{xy}` y :math:`f
 
 *(La demostración analítica correspondiente se aborda en el problema 30)*.
 
-EJEMPLO 6: Verificar el teorema 48.1 para :math:`f(x, y) = x^2(\operatorname{sen} yx)`.
+**EJEMPLO 6:** Verificar el teorema 48.1 para :math:`f(x, y) = x^2(\operatorname{sen} yx)`.
 
 .. math::
 
