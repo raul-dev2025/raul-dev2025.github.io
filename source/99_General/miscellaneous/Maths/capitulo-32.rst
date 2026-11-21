@@ -1,7 +1,8 @@
-=====================================================================================================
-Capítulo 32 - Técnicas de integración II: Integrandos trigonométricos y sustituciones trigonométricas
-=====================================================================================================
+========================================
+Capítulo 32 - Técnicas de integración II
+========================================
 
+**Técnicas de integración II: Integrandos trigonométricos y sustituciones trigonométricas**
 
 Integrandos trigonométricos
 ---------------------------
