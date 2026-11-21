@@ -37,7 +37,7 @@ Para que el subsistema de red del kernel sepa cómo interactuar con nuestra inte
 
 Una vez diseñado este flujo, el proceso de prueba manual consistirá en:
 
-1. Compilar y cargar el módulo (``insmod``).
+1. Compilar y cargar el módulo (``insmod``). Queda definido la característica "MTU", para la cuál se :download:`compila <../LTP/Logs/build_ko_mtu.log>` nuevamente el módulo.
 2. Comprobar que el comando ``ip link show hwnet_io`` lista correctamente la interfaz.
 3. Ejecutar ``ip link set dev hwnet_io up`` para validar que ``ndo_open`` responde sin errores.
 4. Inspeccionar las trazas del anillo del kernel con ``dmesg`` para certificar la ausencia de interbloqueos.
