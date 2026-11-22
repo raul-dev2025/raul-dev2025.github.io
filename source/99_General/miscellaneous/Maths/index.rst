@@ -39,6 +39,10 @@ Cálculo
    capitulo-41
    capitulo-42
    capitulo-43
+   capitulo-44
+   capitulo-45
+   capitulo-46
+   capitulo-47
    capitulo-48
    capitulo-49
    capitulo-50
