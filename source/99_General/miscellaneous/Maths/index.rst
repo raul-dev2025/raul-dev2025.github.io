@@ -14,8 +14,15 @@ Cálculo
    capitulo-8
    capitulo-9
    capitulo-10
+   capitulo-11
+   capitulo-12
+   capitulo-13
+   capitulo-14
    capitulo-16
    capitulo-17
+   capitulo-18
+   capitulo-19
+   capitulo-20
    capitulo-21
    capitulo-22
    capitulo-23
