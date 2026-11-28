@@ -2,6 +2,7 @@
 Capítulo 17 - Derivación de funciones trigonométricas
 =====================================================
 
+.. _capitulo 17:
 
 Continuidad de las funciones seno y coseno
 ------------------------------------------
@@ -71,6 +72,7 @@ Puesto que :math:`\operatorname{sen}(x + 2\pi) = \operatorname{sen} x`, la funci
 
 Mediante el criterio de la segunda derivada, dado que :math:`D^2(\operatorname{sen} x) = D(\cos x) = -\operatorname{sen} x`, se determina que en :math:`x = \frac{\pi}{2}` se presenta un valor máximo relativo, mientras que en :math:`x = \frac{3\pi}{2}` se ubica un mínimo relativo. Asimismo, la función es estrictamente creciente en los intervalos :math:`\left(0, \frac{\pi}{2}\right)` y :math:`\left(\frac{3\pi}{2}, 2\pi\right)`, y decreciente en el intervalo :math:`\left(\frac{\pi}{2}, \frac{3\pi}{2}\right)`. La concavidad es hacia abajo en el segundo cuadrante y hacia arriba en el tercero y cuarto, identificando puntos de inflexión en :math:`x = 0`, :math:`x = \pi` y :math:`x = 2\pi` (Figura 17-2).
 
+.. _figura17-2:
 
 .. figure:: /descargas/Math/Fig17-2.jpg
    :alt: Figura 17-2
