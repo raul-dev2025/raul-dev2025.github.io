@@ -20,13 +20,13 @@ Si se denota por :math:`u` la medida en grados del ángulo central :math:`\angle
 
 .. math::
 
-   1\text{ radián} = \frac{180}{\pi}\text{ grados} \quad \tag{(1)}
+   1\text{ radián} = \frac{180}{\pi}\text{ grados} \quad \tag{1}
 
 Adoptando la aproximación :math:`\pi \approx 3.14`, se deduce que :math:`1\text{ radián}` equivale aproximadamente a :math:`57.3\text{ grados}`. Por otra parte, al multiplicar ambos miembros de la ecuación (1) por el factor :math:`\frac{\pi}{180}`, se obtiene la conversión recíproca:
 
 .. math::
 
-   1\text{ grado} = \frac{\pi}{180}\text{ radianes} \quad \tag{(2)}
+   1\text{ grado} = \frac{\pi}{180}\text{ radianes} \quad \tag{2}
 
 En la tabla de la **Figura 16-2** se presentan las equivalencias en radianes correspondientes a diversas medidas angulares notables expresadas en grados sexagesimales:
 
@@ -55,7 +55,7 @@ Considérese ahora una circunferencia arbitraria de radio :math:`r` centrada en 
 
 .. math::
 
-   s = r\theta \quad \text{(3)}
+   s = r\theta \quad \tag{3}
 
 .. figure:: /descargas/Math/fig16-3.jpg
    :alt: Figura 16-3
