@@ -9,6 +9,10 @@ Cálculo
    :maxdepth: 1
 
    capitulo-1
+   capitulo-2
+   capitulo-3
+   capitulo-4
+   capitulo-5
    capitulo-6
    capitulo-7
    capitulo-8
@@ -18,6 +22,7 @@ Cálculo
    capitulo-12
    capitulo-13
    capitulo-14
+   capitulo-15
    capitulo-16
    capitulo-17
    capitulo-18
@@ -64,7 +69,6 @@ Cálculo
    capitulo-59
    Ejercicios/index
    simbolos
-
 
 
 **Cálculo - Frank Ayres, Jr. & Elliott Mendelson (4ª Ed)**
