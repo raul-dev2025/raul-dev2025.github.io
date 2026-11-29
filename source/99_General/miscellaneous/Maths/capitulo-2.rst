@@ -32,15 +32,6 @@ Considérese un punto arbitrario :math:`P` ubicado en el plano (véase la **Figu
 
 A modo de ejemplo ilustrativo, en la **Figura 2-2** se representan diversos puntos del plano cartesiano empleando exclusivamente coordenadas enteras por razones de claridad visual.
 
-
-
-
-
-
-
-
-
-
 .. figure:: /descargas/Math/fig2-2.jpg
    :alt: Figura 2-2
    :align: center
@@ -49,7 +40,9 @@ A modo de ejemplo ilustrativo, en la **Figura 2-2** se representan diversos punt
 
    Fig. 2-2
 
-* **Ejemplo (Ubicación de puntos mediante desplazamientos coordenados):** En el sistema de coordenadas ilustrado en la **Figura 2-3**, la localización de un punto a partir de su par ordenado se realiza mediante desplazamientos ortogonales desde el origen :math:`O`:
+.. rubric:: EJEMPLO
+
+**(Ubicación de puntos mediante desplazamientos coordenados):** En el sistema de coordenadas ilustrado en la **Figura 2-3**, la localización de un punto a partir de su par ordenado se realiza mediante desplazamientos ortogonales desde el origen :math:`O`:
 
   * Para situar el punto de coordenadas :math:`(2, 3)`, se parte del origen, se avanza dos unidades hacia la derecha y posteriormente tres unidades hacia arriba.
   * Para localizar el punto :math:`(-4, 2)`, se inicia en el origen, se desplaza cuatro unidades hacia la izquierda y luego dos unidades hacia arriba.
@@ -67,31 +60,21 @@ Una vez establecido un sistema de coordenadas rectangulares sobre el plano :math
 * El **cuadrante II** está integrado por todos los puntos cuya abscisa es negativa y cuya ordenada es positiva (:math:`x < 0` e :math:`y > 0`).
 * Los **cuadrantes III y IV** corresponden respectivamente a las regiones inferior izquierda (:math:`x < 0`, :math:`y < 0`) e inferior derecha (:math:`x > 0`, :math:`y < 0`), según se muestra en la **Figura 2-4**.
 
-Por su parte, los puntos situados sobre el eje :math:`x` presentan coordenadas de la forma :math:`(a, 0)`, mientras que los puntos pertenecientes al eje :math:`y` tienen coordenadas de la forma :math:`(0, b)`.
-
 .. figure:: /descargas/Math/fig2-3.jpg
    :alt: Figura 2-3
    :align: center
-   :width: 320px
+   :width: 290px
    :height: 250px
 
    Fig. 2-3
 
-
-
-
-
-
-
-
-
-
+Por su parte, los puntos situados sobre el eje :math:`x` presentan coordenadas de la forma :math:`(a, 0)`, mientras que los puntos pertenecientes al eje :math:`y` tienen coordenadas de la forma :math:`(0, b)`.
 
 
 .. figure:: /descargas/Math/fig2-4.jpg
    :alt: Figura 2-4
    :align: center
-   :width: 320px
+   :width: 290px
    :height: 250px
 
    Fig. 2-4
@@ -118,12 +101,87 @@ Para justificar esta formulación, considérese el punto auxiliar :math:`R` defi
 
    Fig. 2-5
 
+.. rubric:: EJEMPLO
+
+**(Cálculo de distancias entre puntos):**
+
+  * **(a)** La distancia entre los puntos :math:`(2, 5)` y :math:`(7, 17)` se obtiene aplicando la fórmula :math:`(2.1)`:
+
+    .. math::
+
+       \sqrt{(2 - 7)^2 + (5 - 17)^2} = \sqrt{(-5)^2 + (-12)^2} = \sqrt{25 + 144} = \sqrt{169} = 13
+
+  * **(b)** La distancia entre los puntos :math:`(1, 4)` y :math:`(5, 2)` viene dada por:
+
+    .. math::
+
+       \sqrt{(1 - 5)^2 + (4 - 2)^2} = \sqrt{(-4)^2 + (2)^2} = \sqrt{16 + 4} = \sqrt{20} = \sqrt{4}\sqrt{5} = 2\sqrt{5}
 
 
+Fórmulas del punto medio
+=========================
 
+El punto medio :math:`M(x, y)` que biseca al segmento rectilíneo delimitado por los extremos :math:`P_1(x_1, y_1)` y :math:`P_2(x_2, y_2)` posee coordenadas que corresponden al promedio aritmético de las coordenadas de dichos puntos extremos (véase la **Figura 2-6**):
 
+.. math::
 
+   x = \frac{x_1 + x_2}{2}, \quad y = \frac{y_1 + y_2}{2} \quad (2.2)
 
+Para justificar esta expresión, sean :math:`A`, :math:`B` y :math:`C` las proyecciones ortogonales de :math:`P_1`, :math:`M` y :math:`P_2` sobre el eje :math:`x`, cuyas abscisas respectivas son :math:`x_1`, :math:`x` y :math:`x_2`. Dado que las rectas proyectantes :math:`P_1 A`, :math:`MB` y :math:`P_2 C` son paralelas entre sí, los cocientes de los segmentos determinados guardan la igualdad :math:`\frac{\overline{P_1 M}}{\overline{MP_2}} = \frac{\overline{AB}}{\overline{BC}}`. Como :math:`M` es el punto medio, se verifica que :math:`\overline{P_1 M} = \overline{MP_2}` y, en consecuencia, :math:`\overline{AB} = \overline{BC}`. Expresando estas longitudes en función de las abscisas, se tiene :math:`\overline{AB} = x - x_1` y :math:`\overline{BC} = x_2 - x`, lo que conduce a la ecuación :math:`x - x_1 = x_2 - x`:
 
+.. math::
 
+   \begin{aligned}
+   x - x_1 &= x_2 - x \\
+   2x &= x_1 + x_2 \\
+   x &= \frac{x_1 + x_2}{2}
+   \end{aligned}
 
+*(Esta misma relación algebraica conserva su validez cuando el punto* :math:`P_2` *se sitúa a la izquierda de* :math:`P_1`*, caso en el cual* :math:`\overline{AB} = x_1 - x` *y* :math:`\overline{BC} = x - x_2`*.)* De manera totalmente análoga, proyectando sobre el eje :math:`y` se deduce la ordenada media :math:`y = \frac{y_1 + y_2}{2}`.
+
+.. figure:: /descargas/Math/fig2-6.jpg
+   :alt: Figura 2-6
+   :align: center
+   :width: 320px
+   :height: 250px
+
+   Fig. 2-6
+
+.. rubric:: EJEMPLO
+
+**(Determinación del punto medio):**
+
+  * **(a)** Las coordenadas del punto medio del segmento que une los puntos :math:`(2, 9)` y :math:`(4, 3)` son:
+
+    .. math::
+
+       \left(\frac{2 + 4}{2}, \frac{9 + 3}{2}\right) = (3, 6)
+
+  * **(b)** El punto equidistante entre :math:`(-5, 1)` y :math:`(1, 4)` viene determinado por:
+
+    .. math::
+
+       \left(\frac{-5 + 1}{2}, \frac{1 + 4}{2}\right) = \left(-2, \frac{5}{2}\right)
+
+Demostraciones de teoremas geométricos
+======================================
+
+La demostración de diversos teoremas propios de la geometría euclidiana puede abordarse de manera considerablemente más directa mediante el empleo de sistemas de coordenadas rectangulares que a través de deducciones puramente axiomáticas. Los razonamientos desarrollados mediante representaciones algebraicas y coordenadas reciben la denominación de **demostraciones analíticas**, en contraposición a aquellas fundamentadas exclusivamente en axiomas y teoremas previos, conocidas como **demostraciones sintéticas**.
+
+* **Ejemplo (Teorema de la base media de un triángulo):** Se demuestra analíticamente que la longitud del segmento rectilíneo que une los puntos medios de dos lados cualesquiera de un triángulo equivale exactamente a la mitad de la longitud del tercer lado. Para ello, se sitúa el triángulo sobre un sistema de coordenadas cartesianas de forma que el vértice :math:`A` coincida con el origen :math:`(0, 0)`, el tercer lado :math:`AB` descanse sobre el semieje positivo de abscisas y el vértice restante :math:`C` se ubique en el semiplano superior (:math:`y > 0`), tal como se ilustra en la **Figura 2-7**.
+
+  .. figure:: /descargas/Math/fig2-7.jpg
+     :alt: Figura 2-7
+     :align: center
+     :width: 320px
+     :height: 250px
+
+     Fig. 2-7
+
+  Denótese por :math:`b` la abscisa del vértice :math:`B` (de modo que :math:`\overline{AB} = b` y sus coordenadas son :math:`(b, 0)`), y asígnense al vértice :math:`C` las coordenadas generales :math:`(u, v)`. Sean :math:`M_1` y :math:`M_2` los puntos medios respectivos de los lados :math:`AC` y :math:`BC`. Aplicando las fórmulas del punto medio :math:`(2.2)`, las coordenadas de :math:`M_1` vienen dadas por :math:`\left(\frac{u}{2}, \frac{v}{2}\right)`, mientras que las de :math:`M_2` corresponden a :math:`\left(\frac{u + b}{2}, \frac{v}{2}\right)`. Empleando la fórmula de la distancia :math:`(2.1)` entre ambos puntos medios, se obtiene:
+
+  .. math::
+
+     \overline{M_1 M_2} = \sqrt{\left(\frac{u}{2} - \frac{u + b}{2}\right)^2 + \left(\frac{v}{2} - \frac{v}{2}\right)^2} = \sqrt{\left(-\frac{b}{2}\right)^2} = \frac{b}{2}
+
+  resultado que coincide precisamente con la mitad de la longitud del lado :math:`AB`.
