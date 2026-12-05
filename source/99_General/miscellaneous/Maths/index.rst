@@ -1,26 +1,44 @@
-===================================
+====================================
 Herramientas de Graficación y Maths
-===================================
+====================================
 
-Cálculo
-=======
+.. list-table::
+   :widths: 20 80
+   :header-rows: 1
+
+   * - Módulo
+     - Descripción
+   * - Gnuplot
+     - Guías de introducción, uso y ejemplos de representación gráfica de funciones.
+   * - Notación
+     - Referencia de símbolos matemáticos y convenciones del proyecto.
+
+
+Contenidos de la Sección
+========================
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Documentos Disponibles:
+
+   gnuPlot-intro
+   gnuPlot-usage
+   GNU_Plot.rst
+   mathSymbols
+   newOrigin2
+
+
+Índice de Capítulos y Unidades
+==============================
 
 .. toctree::
    :maxdepth: 1
+   :caption: Unidades de Estudio:
 
    capitulo-1
-   capitulo-6
-   capitulo-7
-   capitulo-8
-   capitulo-9
-   capitulo-10
    capitulo-16
-   capitulo-21
-   capitulo-22
-   capitulo-23
-   capitulo-24
-   capitulo-25
-   capitulo-35
+
+
 
 
 **Cálculo - Frank Ayres, Jr. & Elliott Mendelson (4ª Ed)**
@@ -37,28 +55,3 @@ Cálculo
      - Frank Ayres, Jr. y Elliott Mendelson.
    * - Contenido
      - Desarrollo teórico, teoremas, demostraciones y resolución de ejercicios prácticos.
-
------
-
-Contenidos de la Sección
-========================
-
-.. toctree::
-   :maxdepth: 2
-
-   gnuPlot-intro
-   gnuPlot-usage
-   GNU_Plot.rst
-   mathSymbols
-   newOrigin2
-
-.. list-table::
-   :widths: 20 80
-   :header-rows: 1
-
-   * - Módulo
-     - Descripción
-   * - Gnuplot
-     - Guías de introducción, uso y ejemplos de representación gráfica de funciones.
-   * - Notación
-     - Referencia de símbolos matemáticos y convenciones del proyecto.
