@@ -1,0 +1,191 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hoja del Plan de Implementación (Tools/net-preflight-check.sh) &mdash; TecnicoSistemas (v2.2.0) 2.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=193045fc" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/simulation.png"/>
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/js/theme.js?v=0e654b99"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Resumen" href="redLanLTP.html" />
+    <link rel="prev" title="Modo de empleo: Scripts de Integración CI" href="modoDeEmpleo.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+  <div class="wy-side-nav-search" style="background: #2980B9">
+    <a href="https://raulvilchez.org/" class="icon icon-home" title="Técnico de Sistemas">TécnicoSistemas</a>
+
+    <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" />
+    </form>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/Hub/academico/index.html">Técnico Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/Hub/profesional/index.html">Sistema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/Hub/desarrollo/index.html">Development</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../01_Hardware/index.html">Índice de Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../02_Kernel/index.html">Kernel documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../03_Operating_Systems/index.html">Índice de Sistemas Operativos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../04_System_Administration/index.html">Índice de Administración de Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../05_Networking/index.html">Índice de Redes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../06_Software_and_Applications/index.html">Índice de Software, Aplicaciones y Supuestos</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">Índice de Desarrollo</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../../index.html#driver-development">driver_development</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../../index.html">Driver Development</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../Foundry/index.html">Foundry: Laboratorio de Compilación y Kernel Space</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../hwbus-io/index.html">HwBus-IO</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html">HwNet-IO</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../watcherDocs/index.html">Watcher Docs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../drv_refs/index.html">Driver references</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../index.html#scripts">scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/miscellaneous/index.html">Unordered Topics</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/siglas.html">Siglas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../changelog.html">Release Notes &amp; Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">TecnicoSistemas (v2.2.0)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Índice de Desarrollo</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Driver Development</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">HwNet-IO</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Continuous Integration/Continuous Development</a></li>
+      <li class="breadcrumb-item active">Hoja del Plan de Implementación (<code class="docutils literal notranslate"><span class="pre">Tools/net-preflight-check.sh</span></code>)</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/07_Development/driver_development/hwnet-io/ci-cd/net-preflight-check.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="hoja-del-plan-de-implementacion-tools-net-preflight-check-sh">
+<h1>Hoja del Plan de Implementación (<code class="docutils literal notranslate"><span class="pre">Tools/net-preflight-check.sh</span></code>)<a class="headerlink" href="#hoja-del-plan-de-implementacion-tools-net-preflight-check-sh" title="Link to this heading"></a></h1>
+<section id="punto-1-carga-e-inspeccion-del-manifiesto">
+<h2>Punto 1: Carga e Inspección del Manifiesto<a class="headerlink" href="#punto-1-carga-e-inspeccion-del-manifiesto" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Recibir el archivo de manifiesto como argumento obligatorio (<code class="docutils literal notranslate"><span class="pre">MANIFEST_FILE=&quot;${1}&quot;</span></code>).</p></li>
+<li><p>Validar su existencia y realizar el <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">&quot;${MANIFEST_FILE}&quot;</span></code>.</p></li>
+<li><p>Extraer las variables necesarias pasadas por el manifiesto:</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TEST_IFACE</span></code> (interfaz a inspeccionar, ej. <code class="docutils literal notranslate"><span class="pre">enp11s0</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ROUTER_IP</span></code> (IP remota a validar L3).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TARGET_NET_CLASS</span></code> (clase esperada: <code class="docutils literal notranslate"><span class="pre">A</span></code>, <code class="docutils literal notranslate"><span class="pre">B</span></code>, <code class="docutils literal notranslate"><span class="pre">C</span></code>, <code class="docutils literal notranslate"><span class="pre">D</span></code>, <code class="docutils literal notranslate"><span class="pre">E</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TARGET_NET_PREFIX</span></code> (prefijo o subred asignada).</p></li>
+</ul>
+</section>
+<section id="punto-2-descubrimiento-l3-dinamico-en-el-sandbox">
+<h2>Punto 2: Descubrimiento L3 Dinámico en el Sandbox<a class="headerlink" href="#punto-2-descubrimiento-l3-dinamico-en-el-sandbox" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Inspeccionar la interfaz <code class="docutils literal notranslate"><span class="pre">TEST_IFACE</span></code> mediante <code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">-4</span> <span class="pre">addr</span> <span class="pre">show</span> <span class="pre">dev</span> <span class="pre">...</span></code> para extraer la IP asignada por DHCP (<code class="docutils literal notranslate"><span class="pre">SANDBOX_IP</span></code>).</p></li>
+<li><p>En caso de no detectar IP válida en la interfaz, abortar con error (<code class="docutils literal notranslate"><span class="pre">exit</span> <span class="pre">1</span></code>).</p></li>
+</ul>
+</section>
+<section id="punto-3-validaciones-por-clase-de-red-y-rango-de-bits">
+<h2>Punto 3: Validaciones por Clase de Red y Rango de Bits<a class="headerlink" href="#punto-3-validaciones-por-clase-de-red-y-rango-de-bits" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Extraer el primer octeto de <code class="docutils literal notranslate"><span class="pre">SANDBOX_IP</span></code>.</p></li>
+<li><p>Validar la pertenencia a la clase declarada en <code class="docutils literal notranslate"><span class="pre">TARGET_NET_CLASS</span></code>:</p></li>
+<li><p><strong>Clase A:</strong> primer octeto <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">128</span></code> (bit de peso alto <code class="docutils literal notranslate"><span class="pre">0</span></code>).</p></li>
+<li><p><strong>Clase B:</strong> primer octeto entre <code class="docutils literal notranslate"><span class="pre">128</span></code> y <code class="docutils literal notranslate"><span class="pre">191</span></code> (bits <code class="docutils literal notranslate"><span class="pre">10</span></code>).</p></li>
+<li><p><strong>Clase C:</strong> primer octeto entre <code class="docutils literal notranslate"><span class="pre">192</span></code> y <code class="docutils literal notranslate"><span class="pre">223</span></code> (bits <code class="docutils literal notranslate"><span class="pre">110</span></code>).</p></li>
+<li><p><strong>Clase D:</strong> primer octeto entre <code class="docutils literal notranslate"><span class="pre">224</span></code> y <code class="docutils literal notranslate"><span class="pre">239</span></code> (bits <code class="docutils literal notranslate"><span class="pre">1110</span></code>).</p></li>
+<li><p><strong>Clase E:</strong> primer octeto entre <code class="docutils literal notranslate"><span class="pre">240</span></code> y <code class="docutils literal notranslate"><span class="pre">254</span></code> (bits <code class="docutils literal notranslate"><span class="pre">11110</span></code>).</p></li>
+<li><p>Verificar que la IP pertenece al prefijo dinámico definido en <code class="docutils literal notranslate"><span class="pre">TARGET_NET_PREFIX</span></code>.</p></li>
+</ul>
+</section>
+<section id="punto-4-verificacion-de-conectividad-l3-pre-flight-check">
+<h2>Punto 4: Verificación de Conectividad L3 (<em>Pre-flight Check</em>)<a class="headerlink" href="#punto-4-verificacion-de-conectividad-l3-pre-flight-check" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Lanzar la prueba de conectividad hacia el extremo remoto:</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span>-W<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">ROUTER_IP</span><span class="si">}</span><span class="s2">&quot;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Si el <code class="docutils literal notranslate"><span class="pre">ping</span></code> falla, emitir diagnóstico y abortar (<code class="docutils literal notranslate"><span class="pre">exit</span> <span class="pre">1</span></code>).</p></li>
+</ul>
+</section>
+<section id="punto-5-asentamiento-de-la-ip-en-el-manifiesto">
+<h2>Punto 5: Asentamiento de la IP en el Manifiesto<a class="headerlink" href="#punto-5-asentamiento-de-la-ip-en-el-manifiesto" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Una vez superadas todas las aserciones, escribir/actualizar la variable <code class="docutils literal notranslate"><span class="pre">SANDBOX_IP</span></code> dentro del manifiesto <code class="docutils literal notranslate"><span class="pre">${MANIFEST_FILE}</span></code> para su posterior lectura en la suite LTP o análisis de logs.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="modoDeEmpleo.html" class="btn btn-neutral float-left" title="Modo de empleo: Scripts de Integración CI" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="redLanLTP.html" class="btn btn-neutral float-right" title="Resumen" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Raul Vilchez.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

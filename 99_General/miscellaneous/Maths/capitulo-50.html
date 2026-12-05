@@ -1,0 +1,532 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capítulo 50 - Vectores en el espacio &mdash; TecnicoSistemas (v2.2.0) 2.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=193045fc" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/simulation.png"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../../_static/js/theme.js?v=0e654b99"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Capítulo 51 - Superficies y curvas en el espacio" href="capitulo-51.html" />
+    <link rel="prev" title="Capítulo 49 - Diferencial total y diferenciabilidad" href="capitulo-49.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+  <div class="wy-side-nav-search" style="background: #2980B9">
+    <a href="https://raulvilchez.org/" class="icon icon-home" title="Técnico de Sistemas">TécnicoSistemas</a>
+
+    <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" />
+    </form>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/academico/index.html">Técnico Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/profesional/index.html">Sistema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/desarrollo/index.html">Development</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../01_Hardware/index.html">Índice de Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../02_Kernel/index.html">Kernel documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../03_Operating_Systems/index.html">Índice de Sistemas Operativos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../04_System_Administration/index.html">Índice de Administración de Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../05_Networking/index.html">Índice de Redes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../06_Software_and_Applications/index.html">Índice de Software, Aplicaciones y Supuestos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../07_Development/index.html">Índice de Desarrollo</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Unordered Topics</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../gitTrackNoStage.html">Tracking Untracked Files Without Staging Them</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gitSplitHunks.html">Splitting Files into Smaller Hunks for Staging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stagedLogs.html">Viewing the Log of Staged Changes in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stashedTask.html">Viewing Stashed Changes in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stashingFiles.html">Stashing Files Independently in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gitIssue.html">How to Open a GitHub Issue for LTP Kernel Headers Problem</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Herramientas de Graficación y Maths</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="index.html#calculo">Cálculo</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="capitulo-1.html">Capítulo 1 - Sistemas de coordenadas lineales. Valor absoluto. Desigualdades</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-2.html">Capítulo 2 - Sistemas de coordenadas rectangulares</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-3.html">Capítulo 3 - Rectas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-4.html">Capítulo 4 - Círculos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-5.html">Capítulo 5 - Ecuaciones y sus gráficas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-6.html">Capítulo 6 - Funciones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-7.html">Capítulo 7 - Límites</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-8.html">Capítulo 8 - Continuidad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-9.html">Capítulo 9 - La derivada</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-10.html">Capítulo 10 - Reglas para derivar funciones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-11.html">Capítulo 11 - Derivación implícita</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-12.html">Capítulo 12 - Rectas tangentes y normales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-13.html">Capítulo 13 - Teorema del valor medio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-14.html">Capítulo 14 - Valores máximos y mínimos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-15.html">Capítulo 15 - Dibujo de curvas. Concavidad. Simetría</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-16.html">Capítulo 16 - Repaso de Trigonometría</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-17.html">Capítulo 17 - Derivación de funciones trigonométricas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-18.html">Capítulo 18 - Funciones trigonométricas inversas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-19.html">Capítulo 19 - Movimiento rectilíneo y circular</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-20.html">Capítulo 20 - Razones o tasas de cambio relacionadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-21.html">Capítulo 21 - Diferenciales. Método de Newton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-22.html">Capítulo 22 - Antiderivadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-23.html">Capítulo 23 - La integral definida. Área bajo una curva</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-24.html">Capítulo 24 - Teorema fundamental del cálculo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-25.html">Capítulo 25 - El logaritmo natural</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-26.html">Capítulo 26 - Funciones exponenciales y logarítmicas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-27.html">Capítulo 27 - Regla de L’Hôpital</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-28.html">Capítulo 28 - Crecimiento y decrecimiento exponencial</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-29.html">Capítulo 29 - Área y longitud de arco</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-30.html">Capítulo 30 - Aplicaciones de integración II: Volumen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-31.html">Capítulo 31 - Técnicas de integración I: Integración por partes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-32.html">Capítulo 32 - Técnicas de integración II</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-33.html">Capítulo 33 - Técnicas de integración III: Fracciones parciales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-34.html">Capítulo 34 - Sustituciones misceláneas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-35.html">Capítulo 35 - Integrales impropias</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-36.html">Capítulo 36 - Área de una superficie de revolución</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-37.html">Capítulo 37 - Representación paramétrica de curvas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-38.html">Capítulo 38 - Curvatura</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-39.html">Capítulo 39 - Vectores en un plano</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-40.html">Capítulo 40 - Movimiento curvilíneo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-41.html">Capítulo 41 - Coordenadas polares</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-42.html">Capítulo 42 - Sucesiones infinitas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-43.html">Capítulo 43 - Series infinitas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-44.html">Capítulo 44 - Series con términos positivos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-45.html">Capítulo 45 - Series alternadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-46.html">Capítulo 46 - Series de potencias</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-47.html">Capítulo 47 - Series de Taylor y Maclaurin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-48.html">Capítulo 48 - Derivadas parciales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-49.html">Capítulo 49 - Diferencial total y diferenciabilidad</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Capítulo 50 - Vectores en el espacio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-51.html">Capítulo 51 - Superficies y curvas en el espacio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-52.html">Capítulo 52 - Derivadas direccionales. Valores máximo y mínimo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-53.html">Capítulo 53 - Derivación e integración de vectores</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-54.html">Capítulo 54 - Integrales dobles e iteradas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-55.html">Capítulo 55 - Centroides y momentos de inercia de áreas planas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-56.html">Capítulo 56 - Integración doble aplicada al volumen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-57.html">Capítulo 57 - Integrales triples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-58.html">Capítulo 58 - Masas de densidad variable</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-59.html">Capítulo 59 - Ecuaciones diferenciales de primer y sefundo orden</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Ejercicios/index.html">Ejercicios</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simbolos.html">Símbolos matemáticos</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#contenidos-de-la-seccion">Contenidos de la Sección</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../aws-overview.html">AWS (Amazon Web Services)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mailDrafts.html">Saving Draft Emails with the <code class="docutils literal notranslate"><span class="pre">mail</span></code> Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mailCmds.html">Linux Mail Command Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pathTruncator.html">Integrating Path Truncation into Read the Docs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../regexNotation.html">REGEX notation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_diffCounter.html">How to Get a Resumed (Counter) Output Using <code class="docutils literal notranslate"><span class="pre">diff</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verticalS.html">Vertical Space in reStructuredText</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeToLog.html">What Happens When You Pipe a Build Process to <code class="docutils literal notranslate"><span class="pre">less</span></code>: Processor Impact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardening-timedate-summary.html">Network Debugging Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardening-timedate.html">Network Connectivity Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../keyboard_debug.html">Debugging Linux Keyboard Ctrl Key Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../commitTypes.html">Tipos de Commits Estándar</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../siglas.html">Siglas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../changelog.html">Release Notes &amp; Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">TecnicoSistemas (v2.2.0)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Unordered Topics</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Herramientas de Graficación y Maths</a></li>
+      <li class="breadcrumb-item active">Capítulo 50 - Vectores en el espacio</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/99_General/miscellaneous/Maths/capitulo-50.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="capitulo-50-vectores-en-el-espacio">
+<h1>Capítulo 50 - Vectores en el espacio<a class="headerlink" href="#capitulo-50-vectores-en-el-espacio" title="Link to this heading"></a></h1>
+<section id="vectores-en-el-espacio">
+<h2>Vectores en el espacio<a class="headerlink" href="#vectores-en-el-espacio" title="Link to this heading"></a></h2>
+<p>Al igual que en el estudio desarrollado para el plano (<a class="reference internal" href="capitulo-39.html"><span class="doc">ver capítulo 39</span></a>), un vector en el espacio tridimensional se define formalmente como una magnitud física o geométrica caracterizada por tener tanto una magnitud cuantitativa como una dirección específica.</p>
+<figure class="align-left" id="id1">
+<a class="reference internal image-reference" href="../../../_images/fig50-1.jpg"><img alt="Sacacorchos" src="../../../_images/fig50-1.jpg" style="width: 300px; height: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 50-1</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-right" id="id2">
+<a class="reference internal image-reference" href="../../../_images/fig50-2.jpg"><img alt="Octantes" src="../../../_images/fig50-2.jpg" style="width: 300px; height: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 50-2</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><strong>Tríada o sistema de coordenadas dextrógiro:</strong> Se dice que tres vectores <span class="math notranslate nohighlight">\(\mathbf{a}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{b}\)</span> y <span class="math notranslate nohighlight">\(\mathbf{c}\)</span>, que no se encuentren en un mismo plano ni sean paralelos entre sí y que además compartan un punto de aplicación común, forman un sistema de giro hacia la derecha (dextrógiro) o tríada si el vector <span class="math notranslate nohighlight">\(\mathbf{c}\)</span> posee la dirección exacta en la que avanza un sacacorchos estándar al ser girado a lo largo del ángulo más pequeño comprendido desde <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> hacia <span class="math notranslate nohighlight">\(\mathbf{b}\)</span>. Como consecuencia geométrica, al observar desde un punto situado sobre la línea de acción de <span class="math notranslate nohighlight">\(\mathbf{c}\)</span>, la rotación angular descrita desde <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> hasta <span class="math notranslate nohighlight">\(\mathbf{b}\)</span> se percibe en sentido contrario al de las manecillas del reloj.</p>
+</div>
+<section id="sistema-de-coordenadas-rectangulares-y-octantes">
+<h3>Sistema de coordenadas rectangulares y octantes<a class="headerlink" href="#sistema-de-coordenadas-rectangulares-y-octantes" title="Link to this heading"></a></h3>
+<p>Para el análisis analítico, se adopta un sistema de coordenadas rectangular orientado a derechas (dextrógiro) en el espacio, denotando mediante <span class="math notranslate nohighlight">\(\mathbf{i}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{j}\)</span> y <span class="math notranslate nohighlight">\(\mathbf{k}\)</span> a los vectores unitarios canónicos alineados en la dirección de los semiejes positivos <span class="math notranslate nohighlight">\(x\)</span>, <span class="math notranslate nohighlight">\(y\)</span> y <span class="math notranslate nohighlight">\(z\)</span>, respectivamente.</p>
+<p>La intersección mutua de los tres planos coordenados divide todo el espacio tridimensional en ocho regiones espaciales distintas conocidas como <strong>octantes</strong>. A modo de caracterización analítica, el <strong>primer octante</strong> queda constituido por el conjunto de todos los puntos <span class="math notranslate nohighlight">\((x, y, z)\)</span> del espacio cuyas coordenadas satisfacen simultáneamente las condiciones de positividad estricta:</p>
+<div class="math notranslate nohighlight">
+\[x &gt; 0, \quad y &gt; 0, \quad z &gt; 0\]</div>
+</section>
+<section id="descomposicion-canonica-y-representacion-vectorial">
+<h3>Descomposición canónica y representación vectorial<a class="headerlink" href="#descomposicion-canonica-y-representacion-vectorial" title="Link to this heading"></a></h3>
+<p>Siguiendo los mismos principios algebraicos establecidos en el capítulo 39 para sistemas bidimensionales, cualquier vector arbitrario <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> en el espacio tridimensional puede ser expresado de manera unívoca mediante una combinación lineal de sus componentes escalares y los vectores unitarios rectangulares fundamentales:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{a} = a_1 \mathbf{i} + a_2 \mathbf{j} + a_3 \mathbf{k}\]</div>
+</section>
+</section>
+<section id="vector-de-posicion-y-algebra-tridimensional">
+<h2>Vector de posición y álgebra tridimensional<a class="headerlink" href="#vector-de-posicion-y-algebra-tridimensional" title="Link to this heading"></a></h2>
+<p>Dado un punto cualquiera <span class="math notranslate nohighlight">\(P(x, y, z)\)</span> en el espacio tridimensional (véase la figura 50-2), se define su <strong>vector de posición</strong> <span class="math notranslate nohighlight">\(\mathbf{r}\)</span> como aquel segmento orientado que se extiende desde el origen coordenado <span class="math notranslate nohighlight">\(O\)</span> hasta la ubicación de <span class="math notranslate nohighlight">\(P\)</span>. Analíticamente, este vector se descompone mediante la relación:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{r} = \vec{OP} = x\mathbf{i} + y\mathbf{j} + z\mathbf{k} \tag{50.1}\]</div>
+<p>Las operaciones algebraicas fundamentales entre vectores en el espacio tridimensional extienden de forma natural las propiedades estudiadas en espacios bidimensionales, adaptándose a la terna de componentes ortogonales. Sean <span class="math notranslate nohighlight">\(\mathbf{a} = a_1\mathbf{i} + a_2\mathbf{j} + a_3\mathbf{k}\)</span> y <span class="math notranslate nohighlight">\(\mathbf{b} = b_1\mathbf{i} + b_2\mathbf{j} + b_3\mathbf{k}\)</span> dos vectores en <span class="math notranslate nohighlight">\(\mathbb{R}^3\)</span>, sus propiedades operatorias quedan formalizadas del modo siguiente:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+&amp;k\mathbf{a} = ka_1\mathbf{i} + ka_2\mathbf{j} + ka_3\mathbf{k} \quad \text{para cualquier escalar } k \\
+&amp;\mathbf{a} = \mathbf{b} \iff a_1 = b_1, \; a_2 = b_2, \; a_3 = b_3 \\
+&amp;\mathbf{a} \pm \mathbf{b} = (a_1 \pm b_1)\mathbf{i} + (a_2 \pm b_2)\mathbf{j} + (a_3 \pm b_3)\mathbf{k} \\
+&amp;\mathbf{a} \cdot \mathbf{b} = |\mathbf{a}| |\mathbf{b}| \cos \theta \quad \text{donde } \theta \text{ representa el ángulo menor entre } \mathbf{a} \text{ y } \mathbf{b} \\
+&amp;\mathbf{i} \cdot \mathbf{i} = \mathbf{j} \cdot \mathbf{j} = \mathbf{k} \cdot \mathbf{k} = 1 \quad \text{y} \quad \mathbf{i} \cdot \mathbf{j} = \mathbf{j} \cdot \mathbf{k} = \mathbf{k} \cdot \mathbf{i} = 0 \\
+&amp;|\mathbf{a}| = \sqrt{\mathbf{a} \cdot \mathbf{a}} = \sqrt{a_1^2 + a_2^2 + a_3^2} \\
+&amp;\mathbf{a} \cdot \mathbf{b} = 0 \quad \text{si } \mathbf{a} = \mathbf{0}, \; \mathbf{b} = \mathbf{0}, \; \text{o si los vectores son ortogonales}
+\end{aligned}\end{split}\]</div>
+<section id="modulo-del-vector-de-posicion-y-distancia-metrica">
+<h3>Módulo del vector de posición y distancia métrica<a class="headerlink" href="#modulo-del-vector-de-posicion-y-distancia-metrica" title="Link to this heading"></a></h3>
+<p>A partir de la expresión (50.1), el módulo o norma euclídea del vector de posición <span class="math notranslate nohighlight">\(\mathbf{r}\)</span> se determina mediante la contracción escalar de sí mismo:</p>
+<div class="math notranslate nohighlight">
+\[|\mathbf{r}| = \sqrt{\mathbf{r} \cdot \mathbf{r}} = \sqrt{x^2 + y^2 + z^2} \tag{50.2}\]</div>
+<p>Esta magnitud representa geométricamente la longitud del segmento radial que une el origen con el punto <span class="math notranslate nohighlight">\(P(x, y, z)\)</span>. Asimismo, dados dos puntos arbitrarios en el espacio <span class="math notranslate nohighlight">\(P_1(x_1, y_1, z_1)\)</span> y <span class="math notranslate nohighlight">\(P_2(x_2, y_2, z_2)\)</span> (véase la figura 50-3), el vector que los conecta se define analíticamente por la diferencia de sus coordenadas cartesianas:</p>
+<div class="math notranslate nohighlight">
+\[\vec{P_1 P_2} = (x_2 - x_1)\mathbf{i} + (y_2 - y_1)\mathbf{j} + (z_2 - z_1)\mathbf{k}\]</div>
+<p>Calculando la norma de este vector diferencia, se obtiene la expresión métrica para la distancia euclídea entre dos puntos en el espacio tridimensional:</p>
+<div class="math notranslate nohighlight">
+\[|\vec{P_1 P_2}| = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2} \tag{50.3}\]</div>
+<figure class="align-left" id="id3">
+<a class="reference internal image-reference" href="../../../_images/fig50-3.jpg"><img alt="Vectores" src="../../../_images/fig50-3.jpg" style="width: 200px; height: 150px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 50-3</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-right" id="id4">
+<a class="reference internal image-reference" href="../../../_images/fig50-4.jpg"><img alt="Vectores paralelos" src="../../../_images/fig50-4.jpg" style="width: 200px; height: 150px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 50-4</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="line-block">
+<div class="line"><br /></div>
+<div class="line"><br /></div>
+<div class="line"><br /></div>
+<div class="line"><br /></div>
+<div class="line"><br /></div>
+<div class="line"><br /></div>
+<div class="line"><br /></div>
+<div class="line"><br /></div>
+<div class="line"><br /></div>
+</div>
+</section>
+<section id="cosenos-directores-de-un-vector">
+<h3>Cosenos directores de un vector<a class="headerlink" href="#cosenos-directores-de-un-vector" title="Link to this heading"></a></h3>
+<p>Sean <span class="math notranslate nohighlight">\(\mathbf{a} = a_1\mathbf{i} + a_2\mathbf{j} + a_3\mathbf{k}\)</span> y los vectores unitarios canónicos correspondientes a los ejes coordenados <span class="math notranslate nohighlight">\(x\)</span>, <span class="math notranslate nohighlight">\(y\)</span> y <span class="math notranslate nohighlight">\(z\)</span> (véase la figura 50-4). Al denotar mediante <span class="math notranslate nohighlight">\(\alpha\)</span>, <span class="math notranslate nohighlight">\(\beta\)</span> y <span class="math notranslate nohighlight">\(\gamma\)</span> a los ángulos directores que forma el vector <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> con cada uno de los ejes positivos, se obtienen las siguientes relaciones mediante el producto escalar:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+&amp;\mathbf{i} \cdot \mathbf{a} = |\mathbf{i}||\mathbf{a}|\cos\alpha \implies \cos\alpha = \frac{\mathbf{i} \cdot \mathbf{a}}{|\mathbf{a}|} = \frac{a_1}{|\mathbf{a}|} \\
+&amp;\mathbf{j} \cdot \mathbf{a} = |\mathbf{j}||\mathbf{a}|\cos\beta \implies \cos\beta = \frac{\mathbf{j} \cdot \mathbf{a}}{|\mathbf{a}|} = \frac{a_2}{|\mathbf{a}|} \\
+&amp;\mathbf{k} \cdot \mathbf{a} = |\mathbf{k}||\mathbf{a}|\cos\gamma \implies \cos\gamma = \frac{\mathbf{k} \cdot \mathbf{a}}{|\mathbf{a}|} = \frac{a_3}{|\mathbf{a}|}
+\end{aligned}\end{split}\]</div>
+<p>Estos valores <span class="math notranslate nohighlight">\(\cos\alpha\)</span>, <span class="math notranslate nohighlight">\(\cos\beta\)</span> y <span class="math notranslate nohighlight">\(\cos\gamma\)</span> constituyen los <strong>cosenos directores</strong> del vector <span class="math notranslate nohighlight">\(\mathbf{a}\)</span>. Como consecuencia geométrica directa, se satisface la identidad fundamental:</p>
+<div class="math notranslate nohighlight">
+\[\cos^2\alpha + \cos^2\beta + \cos^2\gamma = \frac{a_1^2 + a_2^2 + a_3^2}{|\mathbf{a}|^2} = 1\]</div>
+</section>
+<section id="vector-perpendicular-a-dos-vectores-y-determinante">
+<h3>Vector perpendicular a dos vectores y determinante<a class="headerlink" href="#vector-perpendicular-a-dos-vectores-y-determinante" title="Link to this heading"></a></h3>
+<p>Para el desarrollo algebraico posterior, se presupone el conocimiento de la resolución de determinantes de orden 2 y orden 3. En particular, un determinante de orden 3 se evalúa mediante su expansión a lo largo de la primera fila:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{vmatrix}
+a &amp; b &amp; c \\
+d &amp; e &amp; f \\
+g &amp; h &amp; i
+\end{vmatrix} = a \begin{vmatrix} e &amp; f \\ h &amp; i \end{vmatrix} - b \begin{vmatrix} d &amp; f \\ g &amp; i \end{vmatrix} + c \begin{vmatrix} d &amp; e \\ g &amp; h \end{vmatrix} = aehi \dots \text{(desarrollo por cofactores)}\end{split}\]</div>
+<p>Sean dos vectores no paralelos con un punto de aplicación común <span class="math notranslate nohighlight">\(P\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\mathbf{a} &amp;= a_1\mathbf{i} + a_2\mathbf{j} + a_3\mathbf{k} \\
+\mathbf{b} &amp;= b_1\mathbf{i} + b_2\mathbf{j} + b_3\mathbf{k}
+\end{aligned}\end{split}\]</div>
+<p>Mediante un operador formal en forma de determinante simbólico, se define un vector <span class="math notranslate nohighlight">\(\mathbf{c}\)</span> que resulta simultáneamente ortogonal (perpendicular) tanto a <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> como a <span class="math notranslate nohighlight">\(\mathbf{b}\)</span>, y por ende, al plano que contiene a ambos vectores:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\mathbf{c} = \begin{vmatrix}
+\mathbf{i} &amp; \mathbf{j} &amp; \mathbf{k} \\
+a_1 &amp; a_2 &amp; a_3 \\
+b_1 &amp; b_2 &amp; b_3
+\end{vmatrix} = \begin{vmatrix} a_2 &amp; a_3 \\ b_2 &amp; b_3 \end{vmatrix}\mathbf{i} - \begin{vmatrix} a_1 &amp; a_3 \\ b_1 &amp; b_3 \end{vmatrix}\mathbf{j} + \begin{vmatrix} a_1 &amp; a_2 \\ b_1 &amp; b_2 \end{vmatrix}\mathbf{k}\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{50.4}\]</div>
+</section>
+<section id="producto-vectorial-o-producto-cruz">
+<h3>Producto vectorial o producto cruz<a class="headerlink" href="#producto-vectorial-o-producto-cruz" title="Link to this heading"></a></h3>
+<p>Si los vectores <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> y <span class="math notranslate nohighlight">\(\mathbf{b}\)</span> fuesen colineales (paralelos), la relación (50.4) arrojaría un vector nulo <span class="math notranslate nohighlight">\(\mathbf{c} = \mathbf{0}\)</span>.</p>
+<p>El <strong>producto vectorial</strong> (o producto cruz) entre dos vectores <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> y <span class="math notranslate nohighlight">\(\mathbf{b}\)</span> se define formalmente como un nuevo vector <span class="math notranslate nohighlight">\(\mathbf{a} \times \mathbf{b}\)</span> cuyo módulo representa el área del paralelogramo construido con dichos vectores:</p>
+<div class="math notranslate nohighlight">
+\[|\mathbf{a} \times \mathbf{b}| = |\mathbf{a}| |\mathbf{b}| \operatorname{sen}\theta \tag{50.5}\]</div>
+<p>Su dirección es perpendicular al plano determinado por <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> y <span class="math notranslate nohighlight">\(\mathbf{b}\)</span>, orientada de modo que la terna <span class="math notranslate nohighlight">\((\mathbf{a}, \mathbf{b}, \mathbf{a} \times \mathbf{b})\)</span> conforme un sistema dextrógiro en el punto de aplicación <span class="math notranslate nohighlight">\(P\)</span>. Analíticamente se expresa como:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{a} \times \mathbf{b} = (| \mathbf{a} | | \mathbf{b} | \operatorname{sen}\theta) \mathbf{n} \tag{50.6}\]</div>
+<p>donde <span class="math notranslate nohighlight">\(\mathbf{n}\)</span> es el vector unitario normal que apunta en la dirección de avance del producto vectorial.</p>
+</section>
+<section id="propiedades-algebraicas-del-producto-vectorial">
+<h3>Propiedades algebraicas del producto vectorial<a class="headerlink" href="#propiedades-algebraicas-del-producto-vectorial" title="Link to this heading"></a></h3>
+<p>Tal como se demuestra analíticamente en el problema 6, la magnitud del producto vectorial <span class="math notranslate nohighlight">\(|\mathbf{a} \times \mathbf{b}| = |\mathbf{a}| |\mathbf{b}| \operatorname{sen}\theta\)</span> representa el área del paralelogramo construido con dichos vectores adyacentes. En consecuencia, si los vectores <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> y <span class="math notranslate nohighlight">\(\mathbf{b}\)</span> son paralelos, el ángulo comprendido satisface <span class="math notranslate nohighlight">\(\theta = 0\)</span> o bien <span class="math notranslate nohighlight">\(\theta = \pi\)</span>, lo que anula el producto vectorial:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{a} \times \mathbf{b} = \mathbf{0} \tag{50.7}\]</div>
+<figure class="align-center" id="id5">
+<a class="reference internal image-reference" href="../../../_images/fig50-5.jpg"><img alt="Vectores" src="../../../_images/fig50-5.jpg" style="width: 200px; height: 150px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 50-5</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Como caso particular de esta propiedad, el producto vectorial de cualquier vector unitario canónico consigo mismo resulta idénticamente nulo:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{i} \times \mathbf{i} = \mathbf{j} \times \mathbf{j} = \mathbf{k} \times \mathbf{k} = \mathbf{0} \tag{50.7b}\]</div>
+<p>En la representación geométrica (figura 50-5), si se invierte el orden operativo entre los vectores <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> y <span class="math notranslate nohighlight">\(\mathbf{b}\)</span>, el vector normal unitario <span class="math notranslate nohighlight">\(\mathbf{n}\)</span> experimenta una inversión de sentido, debiendo ser reemplazado por su opuesto <span class="math notranslate nohighlight">\(-\mathbf{n}\)</span>. De ello se deduce la propiedad anticonmutativa del producto vectorial:</p>
+<div class="math notranslate nohighlight" id="equation-50-8">
+<span class="eqno">(1)<a class="headerlink" href="#equation-50-8" title="Link to this equation"></a></span>\[\mathbf{b} \times \mathbf{a} = -(\mathbf{a} \times \mathbf{b}) \tag{50.8}\]</div>
+<p>Considerando un sistema de coordenadas dextrógiro tridimensional, las relaciones multiplicativas entre los vectores unitarios canónicos <span class="math notranslate nohighlight">\(\mathbf{i}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{j}\)</span> y <span class="math notranslate nohighlight">\(\mathbf{k}\)</span> se estructuran de manera cíclica:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+&amp;\mathbf{i} \times \mathbf{j} = \mathbf{k}, \quad \mathbf{j} \times \mathbf{k} = \mathbf{i}, \quad \mathbf{k} \times \mathbf{i} = \mathbf{j} \\
+&amp;\mathbf{j} \times \mathbf{i} = -\mathbf{k}, \quad \mathbf{k} \times \mathbf{j} = -\mathbf{i}, \quad \mathbf{i} \times \mathbf{k} = -\mathbf{j}
+\end{aligned}\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{50.9}\]</div>
+</section>
+<section id="leyes-distributivas-y-asociativas">
+<h3>Leyes distributivas y asociativas<a class="headerlink" href="#leyes-distributivas-y-asociativas" title="Link to this heading"></a></h3>
+<p>Mediante el desarrollo formal del problema 8, se verifica que para cualesquiera vectores <span class="math notranslate nohighlight">\(\mathbf{a}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{b}\)</span> y <span class="math notranslate nohighlight">\(\mathbf{c}\)</span> en el espacio, se cumple la ley distributiva del producto vectorial respecto a la suma vectorial:</p>
+<div class="math notranslate nohighlight">
+\[(\mathbf{a} + \mathbf{b}) \times \mathbf{c} = (\mathbf{a} \times \mathbf{c}) + (\mathbf{b} \times \mathbf{c}) \tag{50.10}\]</div>
+<p>Asimismo, multiplicando la expresión (50.10) por <span class="math notranslate nohighlight">\(-1\)</span> y aplicando la identidad anticonmutativa (50.8), se obtiene la ley distributiva asociada por la izquierda:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{c} \times (\mathbf{a} + \mathbf{b}) = (\mathbf{c} \times \mathbf{a}) + (\mathbf{c} \times \mathbf{b}) \tag{50.11}\]</div>
+<p>De manera análoga, para la expansión de productos entre binomios vectoriales, se satisfacen las reglas de distribución algebraica habituales:</p>
+<div class="math notranslate nohighlight">
+\[(\mathbf{a} + \mathbf{b}) \times (\mathbf{c} + \mathbf{d}) = \mathbf{a} \times \mathbf{c} + \mathbf{a} \times \mathbf{d} + \mathbf{b} \times \mathbf{c} + \mathbf{b} \times \mathbf{d} \tag{50.12}\]</div>
+</section>
+<section id="triple-producto-escalar">
+<h3>Triple producto escalar<a class="headerlink" href="#triple-producto-escalar" title="Link to this heading"></a></h3>
+<p>Sean <span class="math notranslate nohighlight">\(\mathbf{a}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{b}\)</span> y <span class="math notranslate nohighlight">\(\mathbf{c}\)</span> tres vectores en el espacio tridimensional (véase el análisis de los problemas 9 y 10). Al denotar mediante <span class="math notranslate nohighlight">\(\theta\)</span> al ángulo menor comprendido entre los vectores <span class="math notranslate nohighlight">\(\mathbf{b}\)</span> y <span class="math notranslate nohighlight">\(\mathbf{c}\)</span>, y mediante <span class="math notranslate nohighlight">\(\phi\)</span> al ángulo formado entre el vector <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> y el vector resultante <span class="math notranslate nohighlight">\(\mathbf{b} \times \mathbf{c}\)</span>, el <strong>triple producto escalar</strong> se define formalmente como la combinación analítica:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\mathbf{b} \times \mathbf{c} = \begin{vmatrix}
+i &amp; j &amp; k \\
+a_1 &amp; a_2 &amp; a_3 \\
+b_1 &amp; b_2 &amp; b_3
+\end{vmatrix}\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{50.13}\]</div>
+<p>Geométricamente, el valor absoluto de esta operación representa el <strong>volumen del paralelepípedo</strong> construido a partir de los tres vectores concurrentes. Mediante el desarrollo en determinantes de orden 3, se demuestra formalmente (véase el problema 11) que esta operación se calcula a través de la matriz de componentes:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\mathbf{a} \cdot (\mathbf{b} \times \mathbf{c}) = \begin{vmatrix}
+a_1 &amp; a_2 &amp; a_3 \\
+b_1 &amp; b_2 &amp; b_3 \\
+c_1 &amp; c_2 &amp; c_3
+\end{vmatrix} = (\mathbf{a} \times \mathbf{b}) \cdot \mathbf{c}\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{50.14}\]</div>
+</section>
+<section id="permutacion-ciclica-y-propiedad-coplanar-del-triple-producto-escalar">
+<h3>Permutación cíclica y propiedad coplanar del triple producto escalar<a class="headerlink" href="#permutacion-ciclica-y-propiedad-coplanar-del-triple-producto-escalar" title="Link to this heading"></a></h3>
+<p>Mediante las propiedades algebraicas de los determinantes (tales como la permuta de filas), el triple producto escalar mantiene su valor absoluto y signo bajo permutaciones cíclicas de sus vectores constituyentes:</p>
+<figure class="align-center" id="id6">
+<a class="reference internal image-reference" href="../../../_images/fig50-6.jpg"><img alt="Vectores" src="../../../_images/fig50-6.jpg" style="width: 200px; height: 150px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 50-6</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="math notranslate nohighlight">
+\[\begin{split}\mathbf{c} \cdot (\mathbf{a} \times \mathbf{b}) = \begin{vmatrix} c_1 &amp; c_2 &amp; c_3 \\ a_1 &amp; a_2 &amp; a_3 \\ b_1 &amp; b_2 &amp; b_3 \end{vmatrix} = \begin{vmatrix} a_1 &amp; a_2 &amp; a_3 \\ b_1 &amp; b_2 &amp; b_3 \\ c_1 &amp; c_2 &amp; c_3 \end{vmatrix} = \mathbf{a} \cdot (\mathbf{b} \times \mathbf{c})\end{split}\]</div>
+<p>así como:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\mathbf{b} \cdot (\mathbf{a} \times \mathbf{c}) = \begin{vmatrix} b_1 &amp; b_2 &amp; b_3 \\ a_1 &amp; a_2 &amp; a_3 \\ c_1 &amp; c_2 &amp; c_3 \end{vmatrix} = -\begin{vmatrix} a_1 &amp; a_2 &amp; a_3 \\ b_1 &amp; b_2 &amp; b_3 \\ c_1 &amp; c_2 &amp; c_3 \end{vmatrix} = -\mathbf{a} \cdot (\mathbf{b} \times \mathbf{c})\end{split}\]</div>
+<p>De este modo se establecen las identidades equivalentes para las permutaciones cíclicas y anticonmutativas:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{a} \cdot (\mathbf{b} \times \mathbf{c}) = \mathbf{c} \cdot (\mathbf{a} \times \mathbf{b}) = \mathbf{b} \cdot (\mathbf{c} \times \mathbf{a})\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{50.15}\]</div>
+<p>y</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{a} \cdot (\mathbf{b} \times \mathbf{c}) = -\mathbf{b} \cdot (\mathbf{a} \times \mathbf{c}) = -\mathbf{c} \cdot (\mathbf{b} \times \mathbf{a}) = -\mathbf{a} \cdot (\mathbf{c} \times \mathbf{b})\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{50.16}\]</div>
+<p>Dado que la magnitud <span class="math notranslate nohighlight">\(\mathbf{a} \cdot (\mathbf{b} \times \mathbf{c})\)</span> representa geométricamente el volumen del paralelepípedo delimitado por los vectores, se concluye que tres vectores <span class="math notranslate nohighlight">\(\mathbf{a}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{b}\)</span> y <span class="math notranslate nohighlight">\(\mathbf{c}\)</span> son coplanares si y sólo si su triple producto escalar es nulo, es decir, <span class="math notranslate nohighlight">\(\mathbf{a} \cdot (\mathbf{b} \times \mathbf{c}) = 0\)</span>.</p>
+<p>En lo respectivo al uso de parentesis, en la expresión <span class="math notranslate nohighlight">\(\mathbf{a} \cdot (\mathbf{b} \times \mathbf{c})\)</span> la agrupación es implícita, pues <span class="math notranslate nohighlight">\((\mathbf{a} \cdot \mathbf{b}) \times \mathbf{c}\)</span> carece de sentido analítico al pretender efectuar un producto vectorial entre un escalar y un vector (véase el problema 12).</p>
+</section>
+<section id="triple-producto-vectorial">
+<h3>Triple producto vectorial<a class="headerlink" href="#triple-producto-vectorial" title="Link to this heading"></a></h3>
+<p>La combinación de dos productos vectoriales sucesivos sobre tres vectores genera el <strong>triple producto vectorial</strong>. Como se demuestra formalmente en el problema 13, esta operación se reduce a una combinación lineal de los vectores que forman el producto interno:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{a} \times (\mathbf{b} \times \mathbf{c}) = (\mathbf{a} \cdot \mathbf{c})\mathbf{b} - (\mathbf{a} \cdot \mathbf{b})\mathbf{c}\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{50.17}\]</div>
+<p>De manera equivalente, si la asociación se establece sobre los dos primeros vectores, se satisface la identidad:</p>
+<div class="math notranslate nohighlight">
+\[(\mathbf{a} \times \mathbf{b}) \times \mathbf{c} = (\mathbf{a} \cdot \mathbf{c})\mathbf{b} - (\mathbf{b} \cdot \mathbf{c})\mathbf{a}\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{50.18}\]</div>
+<p>Con la salvedad de los casos en que el vector <span class="math notranslate nohighlight">\(\mathbf{b}\)</span> sea perpendicular tanto a <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> como a <span class="math notranslate nohighlight">\(\mathbf{c}\)</span>, el triple producto vectorial no satisface la propiedad asociativa, siendo en general <span class="math notranslate nohighlight">\(\mathbf{a} \times (\mathbf{b} \times \mathbf{c}) \neq (\mathbf{a} \times \mathbf{b}) \times \mathbf{c}\)</span>.</p>
+</section>
+<section id="ecuacion-vectorial-de-la-linea-recta">
+<h3>Ecuación vectorial de la línea recta<a class="headerlink" href="#ecuacion-vectorial-de-la-linea-recta" title="Link to this heading"></a></h3>
+<p>Una recta en el espacio tridimensional que transita por un punto conocido <span class="math notranslate nohighlight">\(P_0(x_0, y_0, z_0)\)</span> se define formalmente como el lugar geométrico de todos los puntos <span class="math notranslate nohighlight">\(P(x, y, z)\)</span> tales que el vector <span class="math notranslate nohighlight">\(\vec{P_0 P}\)</span> resulta paralelo a un vector director dado <span class="math notranslate nohighlight">\(\mathbf{a} = a_1\mathbf{i} + a_2\mathbf{j} + a_3\mathbf{k}\)</span> (véase la figura 50-7).</p>
+<p>Sean <span class="math notranslate nohighlight">\(\mathbf{r}_0\)</span> y <span class="math notranslate nohighlight">\(\mathbf{r}\)</span> los vectores de posición correspondientes a <span class="math notranslate nohighlight">\(P_0\)</span> y <span class="math notranslate nohighlight">\(P\)</span> respectivamente, la condición de paralelismo se expresa analíticamente mediante un parámetro escalar <span class="math notranslate nohighlight">\(k\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{r} - \mathbf{r}_0 = k\mathbf{a}\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{50.19}\]</div>
+<p>Al expresar el vector diferencia <span class="math notranslate nohighlight">\(\vec{P_0 P}\)</span> como <span class="math notranslate nohighlight">\(\mathbf{r} - \mathbf{r}_0 = (x - x_0)\mathbf{i} + (y - y_0)\mathbf{j} + (z - z_0)\mathbf{k}\)</span> y sustituirlo en la ecuación (50.19), se obtiene la forma vectorial expandida:</p>
+<div class="math notranslate nohighlight">
+\[(x - x_0)\mathbf{i} + (y - y_0)\mathbf{j} + (z - z_0)\mathbf{k} = k(a_1\mathbf{i} + a_2\mathbf{j} + a_3\mathbf{k})\]</div>
+<p>Igualando las componentes rectangulares correspondientes a cada uno de los vectores unitarios fundamentales, se derivan las ecuaciones escalares:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+x - x_0 &amp;= k a_1 \\
+y - y_0 &amp;= k a_2 \\
+z - z_0 &amp;= k a_3
+\end{aligned}\end{split}\]</div>
+</section>
+<section id="ecuaciones-simetricas-y-numeros-directores-de-la-recta">
+<h3>Ecuaciones simétricas y números directores de la recta<a class="headerlink" href="#ecuaciones-simetricas-y-numeros-directores-de-la-recta" title="Link to this heading"></a></h3>
+<figure class="align-left" id="id7">
+<a class="reference internal image-reference" href="../../../_images/fig50-7.jpg"><img alt="Vectores" src="../../../_images/fig50-7.jpg" style="width: 200px; height: 150px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 50-7</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Despejando el parámetro escalar <span class="math notranslate nohighlight">\(k\)</span> en cada una de las relaciones obtenidas precedentemente e igualando los resultados, se deduce la representación analítica conocida como las <strong>ecuaciones simétricas</strong> de la recta en coordenadas cartesianas:</p>
+<div class="math notranslate nohighlight">
+\[\frac{x - x_0}{a_1} = \frac{y - y_0}{a_2} = \frac{z - z_0}{a_3}\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{50.20}\]</div>
+<p>En esta formulación, el conjunto de componentes escalares <span class="math notranslate nohighlight">\([a_1, a_2, a_3]\)</span> recibe la denominación de <strong>números directores</strong> de la recta, mientras que la terna normalizada dada por:</p>
+<div class="math notranslate nohighlight">
+\[\left[ \frac{a_1}{|\mathbf{a}|}, \frac{a_2}{|\mathbf{a}|}, \frac{a_3}{|\mathbf{a}|} \right]\]</div>
+<p>corresponde a los <strong>cosenos directores</strong> asociados a su dirección espacial.</p>
+<p>En el supuesto de que alguna de las componentes del vector director se anule (por ejemplo, <span class="math notranslate nohighlight">\(a_1 = 0\)</span> con <span class="math notranslate nohighlight">\(a_2, a_3 \neq 0\)</span>), el numerador correspondiente en la igualdad (50.20) debe ser igualmente nulo. En tal situación, la recta queda caracterizada por el sistema de ecuaciones discontinuas:</p>
+<div class="math notranslate nohighlight">
+\[x - x_0 = 0 \quad \text{y} \quad \frac{y - y_0}{a_2} = \frac{z - z_0}{a_3}\]</div>
+</section>
+<section id="ecuacion-general-del-plano-en-el-espacio">
+<h3>Ecuación general del plano en el espacio<a class="headerlink" href="#ecuacion-general-del-plano-en-el-espacio" title="Link to this heading"></a></h3>
+<p>Un plano en el espacio tridimensional que contiene a un punto fijo de referencia <span class="math notranslate nohighlight">\(P_0(x_0, y_0, z_0)\)</span> se define analíticamente como el lugar geométrico constituido por todas las rectas que transitan por <span class="math notranslate nohighlight">\(P_0\)</span> y son ortogonales a un vector dado de dirección normal <span class="math notranslate nohighlight">\(\mathbf{a} = A\mathbf{i} + B\mathbf{j} + C\mathbf{k}\)</span> (véase la figura 50-8).</p>
+<p>Si <span class="math notranslate nohighlight">\(P(x, y, z)\)</span> es un punto arbitrario perteneciente al plano, el vector posición relativo viene dado por <span class="math notranslate nohighlight">\(\vec{P_0 P} = \mathbf{r} - \mathbf{r}_0\)</span>. La condición de ortogonalidad entre el vector diferencia y el vector normal exige que su producto escalar se anule idénticamente, constituyendo la <strong>ecuación vectorial del plano</strong>:</p>
+<div class="math notranslate nohighlight">
+\[(\mathbf{r} - \mathbf{r}_0) \cdot \mathbf{a} = 0\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{50.21}\]</div>
+<figure class="align-center" id="id8">
+<a class="reference internal image-reference" href="../../../_images/fig50-8.jpg"><img alt="Vectores" src="../../../_images/fig50-8.jpg" style="width: 200px; height: 150px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 50-8</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Expresando dicha relación en coordenadas cartesianas mediante sus componentes escalares, se obtiene la forma desarrollada:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+[(x - x_0)\mathbf{i} + (y - y_0)\mathbf{j} + (z - z_0)\mathbf{k}] \cdot (A\mathbf{i} + B\mathbf{j} + C\mathbf{k}) &amp;= 0 \\
+A(x - x_0) + B(y - y_0) + C(z - z_0) &amp;= 0
+\end{aligned}\end{split}\]</div>
+<p>Reagrupando los términos independientes y definiendo la constante escalar <span class="math notranslate nohighlight">\(D = -(Ax_0 + By_0 + Cz_0)\)</span>, se llega a la <strong>ecuación general o implícita del plano</strong> en el espacio tridimensional:</p>
+<div class="math notranslate nohighlight">
+\[Ax + By + Cz + D = 0\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{50.22}\]</div>
+</section>
+<section id="caracterizacion-de-la-superficie-plana-y-caracter-reciproco">
+<h3>Caracterización de la superficie plana y carácter recíproco<a class="headerlink" href="#caracterizacion-de-la-superficie-plana-y-caracter-reciproco" title="Link to this heading"></a></h3>
+<p>Recíprocamente, si se considera un punto de referencia <span class="math notranslate nohighlight">\(P_0(x_0, y_0, z_0)\)</span> contenido en la superficie descrita por la ecuación cartesiana lineal <span class="math notranslate nohighlight">\(Ax + By + Cz + D = 0\)</span>, se satisface de manera idéntica que:</p>
+<div class="math notranslate nohighlight">
+\[Ax_0 + By_0 + Cz_0 + D = 0\]</div>
+<p>Restando de forma directa la segunda igualdad de la primera, la constante <span class="math notranslate nohighlight">\(D\)</span> se elimina algebraicamente, obteniéndose la expresión equivalente:</p>
+<div class="math notranslate nohighlight">
+\[A(x - x_0) + B(y - y_0) + C(z - z_0) = (A\mathbf{i} + B\mathbf{j} + C\mathbf{k}) \cdot [(x - x_0)\mathbf{i} + (y - y_0)\mathbf{j} + (z - z_0)\mathbf{k}] = 0\]</div>
+<p>Dado que el vector constante de coeficientes <span class="math notranslate nohighlight">\(A\mathbf{i} + B\mathbf{j} + C\mathbf{k}\)</span> es ortogonal y perpendicular en todo punto a la superficie construida por los vectores posición relativos, se concluye formalmente que toda ecuación de primer grado en tres variables representa un plano en el espacio tridimensional.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="capitulo-49.html" class="btn btn-neutral float-left" title="Capítulo 49 - Diferencial total y diferenciabilidad" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="capitulo-51.html" class="btn btn-neutral float-right" title="Capítulo 51 - Superficies y curvas en el espacio" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Raul Vilchez.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

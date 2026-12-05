@@ -1,0 +1,307 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capítulo 48 - Derivadas parciales &mdash; TecnicoSistemas (v2.2.0) 2.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=193045fc" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/simulation.png"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../../_static/js/theme.js?v=0e654b99"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Capítulo 49 - Diferencial total y diferenciabilidad" href="capitulo-49.html" />
+    <link rel="prev" title="Capítulo 47 - Series de Taylor y Maclaurin" href="capitulo-47.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+  <div class="wy-side-nav-search" style="background: #2980B9">
+    <a href="https://raulvilchez.org/" class="icon icon-home" title="Técnico de Sistemas">TécnicoSistemas</a>
+
+    <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" />
+    </form>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/academico/index.html">Técnico Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/profesional/index.html">Sistema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/desarrollo/index.html">Development</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../01_Hardware/index.html">Índice de Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../02_Kernel/index.html">Kernel documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../03_Operating_Systems/index.html">Índice de Sistemas Operativos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../04_System_Administration/index.html">Índice de Administración de Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../05_Networking/index.html">Índice de Redes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../06_Software_and_Applications/index.html">Índice de Software, Aplicaciones y Supuestos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../07_Development/index.html">Índice de Desarrollo</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Unordered Topics</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../gitTrackNoStage.html">Tracking Untracked Files Without Staging Them</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gitSplitHunks.html">Splitting Files into Smaller Hunks for Staging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stagedLogs.html">Viewing the Log of Staged Changes in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stashedTask.html">Viewing Stashed Changes in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stashingFiles.html">Stashing Files Independently in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gitIssue.html">How to Open a GitHub Issue for LTP Kernel Headers Problem</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Herramientas de Graficación y Maths</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="index.html#calculo">Cálculo</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="capitulo-1.html">Capítulo 1 - Sistemas de coordenadas lineales. Valor absoluto. Desigualdades</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-2.html">Capítulo 2 - Sistemas de coordenadas rectangulares</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-3.html">Capítulo 3 - Rectas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-4.html">Capítulo 4 - Círculos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-5.html">Capítulo 5 - Ecuaciones y sus gráficas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-6.html">Capítulo 6 - Funciones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-7.html">Capítulo 7 - Límites</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-8.html">Capítulo 8 - Continuidad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-9.html">Capítulo 9 - La derivada</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-10.html">Capítulo 10 - Reglas para derivar funciones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-11.html">Capítulo 11 - Derivación implícita</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-12.html">Capítulo 12 - Rectas tangentes y normales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-13.html">Capítulo 13 - Teorema del valor medio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-14.html">Capítulo 14 - Valores máximos y mínimos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-15.html">Capítulo 15 - Dibujo de curvas. Concavidad. Simetría</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-16.html">Capítulo 16 - Repaso de Trigonometría</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-17.html">Capítulo 17 - Derivación de funciones trigonométricas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-18.html">Capítulo 18 - Funciones trigonométricas inversas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-19.html">Capítulo 19 - Movimiento rectilíneo y circular</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-20.html">Capítulo 20 - Razones o tasas de cambio relacionadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-21.html">Capítulo 21 - Diferenciales. Método de Newton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-22.html">Capítulo 22 - Antiderivadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-23.html">Capítulo 23 - La integral definida. Área bajo una curva</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-24.html">Capítulo 24 - Teorema fundamental del cálculo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-25.html">Capítulo 25 - El logaritmo natural</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-26.html">Capítulo 26 - Funciones exponenciales y logarítmicas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-27.html">Capítulo 27 - Regla de L’Hôpital</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-28.html">Capítulo 28 - Crecimiento y decrecimiento exponencial</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-29.html">Capítulo 29 - Área y longitud de arco</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-30.html">Capítulo 30 - Aplicaciones de integración II: Volumen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-31.html">Capítulo 31 - Técnicas de integración I: Integración por partes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-32.html">Capítulo 32 - Técnicas de integración II</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-33.html">Capítulo 33 - Técnicas de integración III: Fracciones parciales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-34.html">Capítulo 34 - Sustituciones misceláneas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-35.html">Capítulo 35 - Integrales impropias</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-36.html">Capítulo 36 - Área de una superficie de revolución</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-37.html">Capítulo 37 - Representación paramétrica de curvas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-38.html">Capítulo 38 - Curvatura</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-39.html">Capítulo 39 - Vectores en un plano</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-40.html">Capítulo 40 - Movimiento curvilíneo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-41.html">Capítulo 41 - Coordenadas polares</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-42.html">Capítulo 42 - Sucesiones infinitas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-43.html">Capítulo 43 - Series infinitas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-44.html">Capítulo 44 - Series con términos positivos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-45.html">Capítulo 45 - Series alternadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-46.html">Capítulo 46 - Series de potencias</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-47.html">Capítulo 47 - Series de Taylor y Maclaurin</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Capítulo 48 - Derivadas parciales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-49.html">Capítulo 49 - Diferencial total y diferenciabilidad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-50.html">Capítulo 50 - Vectores en el espacio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-51.html">Capítulo 51 - Superficies y curvas en el espacio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-52.html">Capítulo 52 - Derivadas direccionales. Valores máximo y mínimo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-53.html">Capítulo 53 - Derivación e integración de vectores</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-54.html">Capítulo 54 - Integrales dobles e iteradas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-55.html">Capítulo 55 - Centroides y momentos de inercia de áreas planas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-56.html">Capítulo 56 - Integración doble aplicada al volumen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-57.html">Capítulo 57 - Integrales triples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-58.html">Capítulo 58 - Masas de densidad variable</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-59.html">Capítulo 59 - Ecuaciones diferenciales de primer y sefundo orden</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Ejercicios/index.html">Ejercicios</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simbolos.html">Símbolos matemáticos</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#contenidos-de-la-seccion">Contenidos de la Sección</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../aws-overview.html">AWS (Amazon Web Services)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mailDrafts.html">Saving Draft Emails with the <code class="docutils literal notranslate"><span class="pre">mail</span></code> Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mailCmds.html">Linux Mail Command Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pathTruncator.html">Integrating Path Truncation into Read the Docs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../regexNotation.html">REGEX notation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_diffCounter.html">How to Get a Resumed (Counter) Output Using <code class="docutils literal notranslate"><span class="pre">diff</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verticalS.html">Vertical Space in reStructuredText</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeToLog.html">What Happens When You Pipe a Build Process to <code class="docutils literal notranslate"><span class="pre">less</span></code>: Processor Impact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardening-timedate-summary.html">Network Debugging Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardening-timedate.html">Network Connectivity Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../keyboard_debug.html">Debugging Linux Keyboard Ctrl Key Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../commitTypes.html">Tipos de Commits Estándar</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../siglas.html">Siglas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../changelog.html">Release Notes &amp; Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">TecnicoSistemas (v2.2.0)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Unordered Topics</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Herramientas de Graficación y Maths</a></li>
+      <li class="breadcrumb-item active">Capítulo 48 - Derivadas parciales</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/99_General/miscellaneous/Maths/capitulo-48.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="capitulo-48-derivadas-parciales">
+<h1>Capítulo 48 - Derivadas parciales<a class="headerlink" href="#capitulo-48-derivadas-parciales" title="Link to this heading"></a></h1>
+<section id="funciones-de-varias-variables">
+<h2>Funciones de varias variables<a class="headerlink" href="#funciones-de-varias-variables" title="Link to this heading"></a></h2>
+<p>Cuando a cada par ordenado <span class="math notranslate nohighlight">\((x, y)\)</span> perteneciente a una región del plano cartesiano se le asocia un único valor real <span class="math notranslate nohighlight">\(z\)</span>, se establece que <span class="math notranslate nohighlight">\(z\)</span> queda determinado como una función <span class="math notranslate nohighlight">\(z = f(x, y)\)</span> dependiente de las variables independientes <span class="math notranslate nohighlight">\(x\)</span> e <span class="math notranslate nohighlight">\(y\)</span>. El lugar geométrico constituido por la totalidad de los puntos <span class="math notranslate nohighlight">\((x, y, z)\)</span> del espacio tridimensional que verifican la ecuación <span class="math notranslate nohighlight">\(z = f(x, y)\)</span> define una superficie.</p>
+<p>De forma análoga, es posible extender esta definición a funciones de tres o más variables independientes del tipo <span class="math notranslate nohighlight">\(w = f(x, y, z, \dots)\)</span>, aun cuando en tales casos se carezca de una representación geométrica directa.</p>
+<p>Si bien se presentan marcadas diferencias conceptuales entre el cálculo en una y en dos variables, la extensión hacia funciones de tres o más variables plantea diferencias principalmente de grado. Por este motivo, la exposición analítica se centrará primordialmente en el análisis de funciones de dos variables independientes.</p>
+</section>
+<section id="limites">
+<h2>Límites<a class="headerlink" href="#limites" title="Link to this heading"></a></h2>
+<p>En el entorno bidimensional, se define como <strong>disco abierto</strong> centrado en <span class="math notranslate nohighlight">\((a, b)\)</span> al conjunto de puntos <span class="math notranslate nohighlight">\((x, y)\)</span> cuya distancia euclídea al centro es estrictamente menor que un radio determinado <span class="math notranslate nohighlight">\(\delta &gt; 0\)</span>, es decir, aquellos que satisfacen <span class="math notranslate nohighlight">\(\sqrt{(x - a)^2 + (y - b)^2} &lt; \delta\)</span>. Por su parte, un <strong>disco perforado</strong> (o arandela) alrededor de <span class="math notranslate nohighlight">\((a, b)\)</span> corresponde a dicho disco abierto del cual se ha excluido explícitamente su punto central <span class="math notranslate nohighlight">\((a, b)\)</span>.</p>
+<p>Sea <span class="math notranslate nohighlight">\(f\)</span> una función de dos variables y supóngase la existencia de puntos en su dominio arbitrariamente cercanos al par <span class="math notranslate nohighlight">\((a, b)\)</span>. Expresar que la función <span class="math notranslate nohighlight">\(f(x, y)\)</span> posee límite <span class="math notranslate nohighlight">\(L\)</span> cuando el punto <span class="math notranslate nohighlight">\((x, y)\)</span> tiende a <span class="math notranslate nohighlight">\((a, b)\)</span> significa intuitivamente que los valores de <span class="math notranslate nohighlight">\(f(x, y)\)</span> se aproximan a <span class="math notranslate nohighlight">\(L\)</span> tanto como se desee siempre que <span class="math notranslate nohighlight">\((x, y)\)</span> se encuentre lo suficientemente próximo a <span class="math notranslate nohighlight">\((a, b)\)</span>.</p>
+<p>De manera formal, se establece que:</p>
+<div class="math notranslate nohighlight">
+\[\lim_{(x, y) \to (a, b)} f(x, y) = L\]</div>
+<p>si y solo si para todo <span class="math notranslate nohighlight">\(\epsilon &gt; 0\)</span> existe un correspondiente <span class="math notranslate nohighlight">\(\delta &gt; 0\)</span> tal que para cualquier par <span class="math notranslate nohighlight">\((x, y)\)</span> perteneciente al dominio de la función ubicado en el disco perforado de radio <span class="math notranslate nohighlight">\(\delta\)</span>, se verifica la desigualdad <span class="math notranslate nohighlight">\(|f(x, y) - L| &lt; \epsilon\)</span>. Esto equivale formalmente a afirmar que:</p>
+<div class="math notranslate nohighlight">
+\[0 &lt; \sqrt{(x - a)^2 + (y - b)^2} &lt; \delta \implies |f(x, y) - L| &lt; \epsilon\]</div>
+<p>para todo <span class="math notranslate nohighlight">\((x, y)\)</span> en el dominio de <span class="math notranslate nohighlight">\(f\)</span>. Cabe destacar que en esta definición no se presupone que la función se encuentre necesariamente definida en el propio punto <span class="math notranslate nohighlight">\((a, b)\)</span>.</p>
+<p>Las propiedades operativas fundamentales de los límites para funciones de una sola variable independientes (teoremas 7.1 a 7.6) resultan plenamente aplicables en este contexto multinivel mediante demostraciones análogas.</p>
+<p><strong>EJEMPLO 1:</strong> Al utilizar estas leyes estándar para los límites, se observa que</p>
+<div class="math notranslate nohighlight">
+\[\lim_{(x, y) \to (3, 1)} \left(\frac{3x y^2}{7 + y} + \frac{1}{2} x y\right) = \frac{3(3)(1)}{7 + 1} + \frac{1}{2}(3)(1) = \frac{9}{8} + \frac{3}{2} = \frac{21}{8}\]</div>
+<p><strong>EJEMPLO 2:</strong> En algunos casos estas leyes estándar no son suficientes.</p>
+<p>Se demuestra que <span class="math notranslate nohighlight">\(\lim_{(x, y) \to (0, 0)} \frac{3x y^2}{x^2 + y^2} = 0\)</span>. Las reglas sobre límites generales darían <span class="math notranslate nohighlight">\(\frac{0}{0}\)</span>, que es indeterminado. De esta manera, es necesario un argumento más involucrado. Se asume que <span class="math notranslate nohighlight">\(\epsilon &gt; 0\)</span>. Ahora,</p>
+<div class="math notranslate nohighlight">
+\[\left| \frac{3x y^2}{x^2 + y^2} - 0 \right| = \left| \frac{3x y^2}{x^2 + y^2} \right| = 3|x| \left| \frac{y^2}{x^2 + y^2} \right| \leq 3|x| \leq 3\sqrt{x^2 + y^2} &lt; 3\delta = \epsilon\]</div>
+<p>si se selecciona <span class="math notranslate nohighlight">\(\delta = \epsilon / 3\)</span> y se asume que <span class="math notranslate nohighlight">\(0 &lt; \sqrt{x^2 + y^2} &lt; \delta\)</span>.</p>
+<div class="admonition-acotacion-del-cociente admonition">
+<p class="admonition-title">Acotación del cociente</p>
+<p>Como cualquier número al cuadrado no es negativo, se cumple que el numerador es siempre menor o igual que el denominador <span class="math notranslate nohighlight">\(y^2 \leq x^2 + y^2\)</span>. Por lo tanto, la fracción <span class="math notranslate nohighlight">\(\frac{y^2}{x^2 + y^2}\)</span> nunca supera el valor de <span class="math notranslate nohighlight">\(1\)</span>. Esto permite acotar la expresión eliminando dicho factor <span class="math notranslate nohighlight">\(3|x| (1) = 3|x|\)</span></p>
+</div>
+<p><strong>EJEMPLO 3:</strong> Se demuestra que <span class="math notranslate nohighlight">\(\lim_{(x, y) \to (0, 0)} \frac{x^2 - y^2}{x^2 + y^2}\)</span> no existe.</p>
+<p>Sea <span class="math notranslate nohighlight">\((x, y) \to (0, 0)\)</span> a lo largo del eje x, donde <span class="math notranslate nohighlight">\(y = 0\)</span>. Entonces, <span class="math notranslate nohighlight">\(\frac{x^2 - y^2}{x^2 + y^2} = \frac{x^2}{x^2} = 1\)</span>. Entonces, el límite a lo largo del eje x es 1. Ahora sea <span class="math notranslate nohighlight">\((x, y) \to (0, 0)\)</span> a lo largo del eje y, donde <span class="math notranslate nohighlight">\(x = 0\)</span>. Entonces <span class="math notranslate nohighlight">\(\frac{x^2 - y^2}{x^2 + y^2} = \frac{-y^2}{y^2} = -1\)</span>. Luego, el límite a lo largo del eje y es <span class="math notranslate nohighlight">\(-1\)</span>. Por tanto, no puede haber límite común cuando <span class="math notranslate nohighlight">\((1)\)</span> tiende a <span class="math notranslate nohighlight">\((0, 0)\)</span> y el límite no existe.</p>
+<p><strong>EJEMPLO 4:</strong> Se demuestra que <span class="math notranslate nohighlight">\(\lim_{(x, y) \to (0, 0)} \left(\frac{x^2 - y^2}{x^2 + y^2}\right)^2\)</span> no existe.</p>
+<p>Aquí, no se puede utilizar el mismo argumento que en el ejemplo 3, porque <span class="math notranslate nohighlight">\(\left(\frac{x^2 - y^2}{x^2 + y^2}\right)^2\)</span> tiende a 1 cuando <span class="math notranslate nohighlight">\((x, y)\)</span> tiende a <span class="math notranslate nohighlight">\((0, 0)\)</span> tanto a lo largo del eje x como del eje y. Sin embargo, si <span class="math notranslate nohighlight">\((x, y)\)</span> tienden a <span class="math notranslate nohighlight">\((0, 0)\)</span> a lo largo de la recta <span class="math notranslate nohighlight">\(y = x\)</span>. Entonces <span class="math notranslate nohighlight">\(\left(\frac{x^2 - y^2}{x^2 + y^2}\right)^2 = \left(\frac{x^2 - x^2}{x^2 + x^2}\right)^2 = 0\)</span>. Entonces <span class="math notranslate nohighlight">\(\left(\frac{x^2 - y^2}{x^2 + y^2}\right)^2 \to 0\)</span> a lo largo de <span class="math notranslate nohighlight">\(y = x\)</span>. Como esto es diferente del límite 1 aproximado a lo largo del eje x, no existe límite cuando <span class="math notranslate nohighlight">\((x, y) \to (0, 0)\)</span>.</p>
+</section>
+<section id="continuidad">
+<h2>Continuidad<a class="headerlink" href="#continuidad" title="Link to this heading"></a></h2>
+<p>Sea <span class="math notranslate nohighlight">\(f\)</span> una función de dos variables y se asume que hay puntos en el dominio de <span class="math notranslate nohighlight">\(f\)</span> arbitrariamente próximos a <span class="math notranslate nohighlight">\((a, b)\)</span>. Entonces <span class="math notranslate nohighlight">\(f\)</span> es <strong>continua</strong> en <span class="math notranslate nohighlight">\((a, b)\)</span> si y sólo si <span class="math notranslate nohighlight">\(f\)</span> está definida en <span class="math notranslate nohighlight">\((a, b)\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\lim_{(x, y) \to (a, b)} f(x, y) \text{ existe, y } \lim_{(x, y) \to (a, b)} f(x, y) = f(a, b)\]</div>
+<p>Se dice que <span class="math notranslate nohighlight">\(f\)</span> es continua en un conjunto <span class="math notranslate nohighlight">\(A\)</span> si <span class="math notranslate nohighlight">\(f\)</span> es continua en cada punto de <span class="math notranslate nohighlight">\(A\)</span>.</p>
+<p>Esta es una generalización a dos variables de la definición de continuidad para las funciones de una variable. Las propiedades básicas de las funciones continuas de una variable (teorema 8.1) se transfieren fácilmente a dos variables. Además, todo polinomio en dos variables, tales que <span class="math notranslate nohighlight">\(7x^5 - 3x y^3 - y^4 + 2x y^2 + 5\)</span>, es continuo en todos los puntos. Toda función continua de una variable también es continua como función de dos variables.</p>
+<p>Las nociones de límite y continuidad tienen generalizaciones obvias a funciones de tres o más variables.</p>
+</section>
+<section id="derivadas-parciales">
+<h2>Derivadas parciales<a class="headerlink" href="#derivadas-parciales" title="Link to this heading"></a></h2>
+<p>Sea <span class="math notranslate nohighlight">\(z = f(x, y)\)</span> una función de dos variables. Si la variable <span class="math notranslate nohighlight">\(x\)</span> varía mientras que <span class="math notranslate nohighlight">\(y\)</span> permanece fija en un valor determinado, la función <span class="math notranslate nohighlight">\(z\)</span> se comporta operativamente como una función de una sola variable (<span class="math notranslate nohighlight">\(x\)</span>). En este contexto, su derivada con respecto a <span class="math notranslate nohighlight">\(x\)</span> se define mediante el límite:</p>
+<div class="math notranslate nohighlight">
+\[\lim_{\Delta x \to 0} \frac{f(x + \Delta x, y) - f(x, y)}{\Delta x}\]</div>
+<p>Este valor se denomina <strong>primera derivada parcial</strong> de <span class="math notranslate nohighlight">\(f\)</span> respecto a <span class="math notranslate nohighlight">\(x\)</span>, y se denota formalmente por <span class="math notranslate nohighlight">\(f_x(x, y)\)</span>, <span class="math notranslate nohighlight">\(\frac{\partial z}{\partial x}\)</span> o <span class="math notranslate nohighlight">\(\frac{\partial f}{\partial x}\)</span>.</p>
+<p>De manera análoga, si la variable <span class="math notranslate nohighlight">\(y\)</span> varía manteniendo a <span class="math notranslate nohighlight">\(x\)</span> constante, la <strong>derivada parcial de :math:`f` con respecto a :math:`y`</strong> viene dada por:</p>
+<div class="math notranslate nohighlight">
+\[f_y(x, y) = \frac{\partial z}{\partial y} = \frac{\partial f}{\partial y} = \lim_{\Delta y \to 0} \frac{f(x, y + \Delta y) - f(x, y)}{\Delta y}\]</div>
+<p>Metodológicamente, para evaluar <span class="math notranslate nohighlight">\(f_x\)</span> se trata a <span class="math notranslate nohighlight">\(y\)</span> temporalmente como un parámetro constante, y de forma simétrica, al calcular <span class="math notranslate nohighlight">\(f_y\)</span> se considera a <span class="math notranslate nohighlight">\(x\)</span> como constante.</p>
+<p><strong>EJEMPLO 5:</strong> Sea <span class="math notranslate nohighlight">\(f(x, y) = x^2 \operatorname{sen} y\)</span>. Sus derivadas parciales de primer orden son:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}f_x(x, y) &amp;= 2x \operatorname{sen} y \\
+f_y(x, y) &amp;= x^2 \cos y\end{split}\]</div>
+<section id="interpretacion-geometrica">
+<h3>Interpretación geométrica<a class="headerlink" href="#interpretacion-geometrica" title="Link to this heading"></a></h3>
+<p>Las derivadas parciales admiten interpretaciones geométricas simples en el espacio tridimensional. Al considerar la superficie definida por <span class="math notranslate nohighlight">\(z = f(x, y)\)</span>, el corte con el plano vertical paralelo al plano <span class="math notranslate nohighlight">\(xz\)</span> que pasa por el punto <span class="math notranslate nohighlight">\(P(x, y, z)\)</span> genera una curva trazada sobre la superficie (curva <span class="math notranslate nohighlight">\(APB\)</span> en la Fig. 48-1). A medida que el punto <span class="math notranslate nohighlight">\(P\)</span> se desplaza a lo largo de esta curva, <span class="math notranslate nohighlight">\(x\)</span> varía mientras <span class="math notranslate nohighlight">\(y\)</span> permanece fija. La derivada parcial <span class="math notranslate nohighlight">\(\frac{\partial z}{\partial x}\)</span> evaluada en <span class="math notranslate nohighlight">\((x, y)\)</span> representa la pendiente de la recta tangente a la curva <span class="math notranslate nohighlight">\(APB\)</span> en el punto <span class="math notranslate nohighlight">\(P\)</span>.</p>
+<p>Recíprocamente, la intersección de la superficie con un plano paralelo al plano <span class="math notranslate nohighlight">\(yz\)</span> que contiene a <span class="math notranslate nohighlight">\(P\)</span> determina la curva <span class="math notranslate nohighlight">\(CPD\)</span>. En este caso, cuando <span class="math notranslate nohighlight">\(P\)</span> se mueve a lo largo de <span class="math notranslate nohighlight">\(CPD\)</span>, la variable <span class="math notranslate nohighlight">\(y\)</span> varía mientras <span class="math notranslate nohighlight">\(x\)</span> permanece constante; así, la derivada parcial <span class="math notranslate nohighlight">\(\frac{\partial z}{\partial y}\)</span> en <span class="math notranslate nohighlight">\((x, y)\)</span> expresa la pendiente de la recta tangente a la curva <span class="math notranslate nohighlight">\(CPD\)</span> en <span class="math notranslate nohighlight">\(P\)</span>.</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../../../_images/fig48-1.jpg"><img alt="Puntos ejemplo uno" src="../../../_images/fig48-1.jpg" style="width: 250px; height: 150px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 48-1</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="derivadas-parciales-de-orden-superior">
+<h2>Derivadas parciales de orden superior<a class="headerlink" href="#derivadas-parciales-de-orden-superior" title="Link to this heading"></a></h2>
+<p>Dado que las derivadas parciales de primer orden <span class="math notranslate nohighlight">\(\frac{\partial z}{\partial x}\)</span> y <span class="math notranslate nohighlight">\(\frac{\partial z}{\partial y}\)</span> son a su vez funciones de <span class="math notranslate nohighlight">\(x\)</span> e <span class="math notranslate nohighlight">\(y\)</span>, es posible calcular sus correspondientes derivadas parciales con respecto a ambas variables.</p>
+<p>A partir de <span class="math notranslate nohighlight">\(\frac{\partial z}{\partial x}\)</span> se obtienen:</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial^2 z}{\partial x^2} = f_{xx}(x, y) = \frac{\partial}{\partial x}\left(\frac{\partial z}{\partial x}\right) \quad \text{y} \quad \frac{\partial^2 z}{\partial y \partial x} = f_{xy}(x, y) = \frac{\partial}{\partial y}\left(\frac{\partial z}{\partial x}\right)\]</div>
+<p>De igual manera, a partir de <span class="math notranslate nohighlight">\(\frac{\partial z}{\partial y}\)</span> se derivan…</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial^2 z}{\partial y^2} = f_{yy}(x, y) = \frac{\partial}{\partial y}\left(\frac{\partial z}{\partial y}\right) \quad \text{y} \quad \frac{\partial^2 z}{\partial x \partial y} = f_{yx}(x, y) = \frac{\partial}{\partial x}\left(\frac{\partial z}{\partial y}\right)\]</div>
+<section id="teorema-48-1">
+<h3>Teorema 48.1<a class="headerlink" href="#teorema-48-1" title="Link to this heading"></a></h3>
+<p>Bajo el supuesto de que las derivadas parciales mixtas <span class="math notranslate nohighlight">\(f_{xy}\)</span> y <span class="math notranslate nohighlight">\(f_{yx}\)</span> existen y son continuas dentro de un disco abierto determinado, se satisface la igualdad <span class="math notranslate nohighlight">\(f_{xy} = f_{yx}\)</span> en cada punto perteneciente a dicho disco.</p>
+<p><em>(La demostración analítica correspondiente se aborda en el problema 30)</em>.</p>
+<p><strong>EJEMPLO 6:</strong> Verificar el teorema 48.1 para <span class="math notranslate nohighlight">\(f(x, y) = x^2(\operatorname{sen} yx)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}f_x(x, y) &amp;= x^2(\cos yx)(y) + 2x(\operatorname{sen} yx) = x[x y(\cos yx) + 2\operatorname{sen} yx] \\
+f_{yx}(x, y) &amp;= x^2[\cos yx(1) + (- \operatorname{sen} yx)(x)(y)] + x(\cos yx)(x) + 2(\cos yx)(x) \\
+&amp;= x^2[1 - x y \operatorname{sen} yx + 3\cos yx] \\
+f_y(x, y) &amp;= x^2(-\operatorname{sen} yx)(y) + 3x^2 \cos yx = x^2[-x y \operatorname{sen} yx + 3\cos yx]\end{split}\]</div>
+<p>Las derivadas parciales pueden extenderse formalmente a funciones de tres o más variables independientes, cumpliéndose un análogo al teorema 48.1 para dos ordenamientos cualesquiera de subíndices dados. Asimismo, se observa que las derivadas parciales pueden no existir en aquellos puntos donde los límites correspondientes no estén definidos.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="capitulo-47.html" class="btn btn-neutral float-left" title="Capítulo 47 - Series de Taylor y Maclaurin" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="capitulo-49.html" class="btn btn-neutral float-right" title="Capítulo 49 - Diferencial total y diferenciabilidad" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Raul Vilchez.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

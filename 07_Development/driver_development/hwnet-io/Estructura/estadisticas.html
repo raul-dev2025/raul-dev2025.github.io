@@ -1,0 +1,222 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estadísticas nativas/NetFilter &mdash; TecnicoSistemas (v2.2.0) 2.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=193045fc" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/simulation.png"/>
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/js/theme.js?v=0e654b99"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Funciones Básicas" href="funciones.html" />
+    <link rel="prev" title="Gestión de Memoria, Limpieza" href="memManagement.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+  <div class="wy-side-nav-search" style="background: #2980B9">
+    <a href="https://raulvilchez.org/" class="icon icon-home" title="Técnico de Sistemas">TécnicoSistemas</a>
+
+    <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" />
+    </form>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/Hub/academico/index.html">Técnico Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/Hub/profesional/index.html">Sistema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/Hub/desarrollo/index.html">Development</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../01_Hardware/index.html">Índice de Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../02_Kernel/index.html">Kernel documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../03_Operating_Systems/index.html">Índice de Sistemas Operativos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../04_System_Administration/index.html">Índice de Administración de Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../05_Networking/index.html">Índice de Redes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../06_Software_and_Applications/index.html">Índice de Software, Aplicaciones y Supuestos</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">Índice de Desarrollo</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../../index.html#driver-development">driver_development</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../../index.html">Driver Development</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../Foundry/index.html">Foundry: Laboratorio de Compilación y Kernel Space</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../hwbus-io/index.html">HwBus-IO</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html">HwNet-IO</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../watcherDocs/index.html">Watcher Docs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../drv_refs/index.html">Driver references</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../index.html#scripts">scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/miscellaneous/index.html">Unordered Topics</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/siglas.html">Siglas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../changelog.html">Release Notes &amp; Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">TecnicoSistemas (v2.2.0)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Índice de Desarrollo</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Driver Development</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">HwNet-IO</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Estructura del Controlador, HwNet-IO</a></li>
+      <li class="breadcrumb-item active">Estadísticas nativas/NetFilter</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/07_Development/driver_development/hwnet-io/Estructura/estadisticas.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="estadisticas-nativas-netfilter">
+<h1>Estadísticas nativas/NetFilter<a class="headerlink" href="#estadisticas-nativas-netfilter" title="Link to this heading"></a></h1>
+<section id="estadisticas-de-la-interfaz-propia-nativas-e-implicitas">
+<h2>1. Estadísticas de la Interfaz Propia (Nativas e Implícitas)<a class="headerlink" href="#estadisticas-de-la-interfaz-propia-nativas-e-implicitas" title="Link to this heading"></a></h2>
+<p>Este bloque agrupa los datos que el controlador gestiona de forma inherente por el simple hecho de existir como un dispositivo de red virtual. Se exponen de manera implícita (por ejemplo, a través de las estructuras estándar del kernel consultables mediante herramientas como <cite>ip -s link</cite> o nodos dedicados).</p>
+<section id="enumeracion-de-datos-estadisticos-nativos">
+<h3>Enumeración de datos estadísticos nativos<a class="headerlink" href="#enumeracion-de-datos-estadisticos-nativos" title="Link to this heading"></a></h3>
+<ul>
+<li><p><strong>Volumen de Tráfico Transmitido:</strong></p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Número total de paquetes salientes procesados (<cite>tx_packets</cite>).</p></li>
+<li><p>Volumen total de bytes transmitidos (<cite>tx_bytes</cite>).</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p><strong>Volumen de Tráfico Recibido:</strong></p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Número total de paquetes entrantes entregados al stack (<cite>rx_packets</cite>).</p></li>
+<li><p>Volumen total de bytes recibidos (<cite>rx_bytes</cite>).</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p><strong>Contadores de Errores y Descartes en Interfaz:</strong></p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Paquetes descartados por falta de memoria o búferes agotados (<cite>tx_dropped</cite>, <cite>rx_dropped</cite>).</p></li>
+<li><p>Errores de transmisión o recepción a nivel de enlace (<cite>tx_errors</cite>, <cite>rx_errors</cite>).</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p><strong>Métricas de Filtrado Local (Aplicación de Reglas):</strong></p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Contador de paquetes aceptados por las reglas del archivo externo evaluadas en la interfaz.</p></li>
+<li><p>Contador de paquetes bloqueados (<em>dropped</em>) o rechazados por coincidencia con una regla de denegación local.</p></li>
+</ul>
+</div></blockquote>
+</li>
+</ul>
+</section>
+</section>
+<section id="estadisticas-globales-netfilter-bajo-demanda">
+<h2>2. Estadísticas Globales (Netfilter - Bajo Demanda)<a class="headerlink" href="#estadisticas-globales-netfilter-bajo-demanda" title="Link to this heading"></a></h2>
+<p>Este grupo recopila la información transversal del sistema cuando el administrador decide activar el modo de análisis global. Al no limitarse a la interfaz <cite>hwnet_io</cite>, maneja un volumen de datos más amplio y contextual.</p>
+<section id="enumeracion-de-datos-estadisticos-globales">
+<h3>Enumeración de datos estadísticos globales<a class="headerlink" href="#enumeracion-de-datos-estadisticos-globales" title="Link to this heading"></a></h3>
+<ul>
+<li><p><strong>Intercepción por Ganchos</strong> (<em>Hooks</em>):</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Número de paquetes evaluados en los puntos de entrada (<em>Pre-Routing</em>) y salida (<em>Post-Routing</em>).</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p><strong>Métricas de Traducción de Direcciones (NAT):</strong></p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Conteo de paquetes inspeccionados antes y después de sufrir modificaciones de IP/puerto por el subsistema NAT.</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p><strong>Trazas de Auditoría del Sistema:</strong></p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Registro de eventos anómalos globales detectados fuera del ámbito de la interfaz virtual.</p></li>
+</ul>
+</div></blockquote>
+</li>
+</ul>
+</section>
+</section>
+<section id="modo-de-operacion-y-exclusividad">
+<h2>3. Modo de Operación y Exclusividad<a class="headerlink" href="#modo-de-operacion-y-exclusividad" title="Link to this heading"></a></h2>
+<p>¿Son excluyentes? ¿Funciona uno mientras el otro está apagado?</p>
+<ul class="simple">
+<li><p><strong>No son estrictamente excluyentes a nivel de arquitectura del kernel, pero sí en su ejecución por diseño:</strong> Un sistema de red puede tener interfaces virtuales operando mientras Netfilter procesa el tráfico general. Sin embargo, para cumplir con el objetivo de rendimiento y control, <strong>el modo por defecto debe ser exclusivamente local</strong>.</p></li>
+<li><p><strong>Modo de Operación por Defecto (Aislamiento de Interfaz):</strong> El driver arranca con el análisis global desactivado. El camino rápido (<em>fast-path</em>) procesa únicamente los búferes que cruzan <cite>hwnet_io</cite> aplicando las reglas del archivo de texto local. En este estado, los ganchos de Netfilter no están registrados o devuelven un código de paso inmediato (<em>NF_ACCEPT</em>) sin consumir ciclos de CPU en inspecciones globales.</p></li>
+<li><p><strong>Modo de Operación Extendido (Bajo Demanda Global):</strong> Mediante una orden explícita del administrador de red (escribiendo un parámetro de activación en la superficie de control del driver), se cargan e inscriben los ganchos de Netfilter en el núcleo. En ese momento, el controlador pasa a un modo de supervisión extendida.</p></li>
+</ul>
+<p>Al finalizar la auditoría global, el administrador puede desactivar el modo extendido, liberando los ganchos y devolviendo al driver a su estado nativo de alta velocidad.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="memManagement.html" class="btn btn-neutral float-left" title="Gestión de Memoria, Limpieza" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="funciones.html" class="btn btn-neutral float-right" title="Funciones Básicas" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Raul Vilchez.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

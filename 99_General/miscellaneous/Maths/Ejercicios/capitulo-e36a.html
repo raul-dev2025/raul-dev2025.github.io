@@ -1,0 +1,159 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Desglose geométrico y analítico de la expresión &mdash; TecnicoSistemas (v2.2.0) 2.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=193045fc" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/simulation.png"/>
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../../../_static/js/theme.js?v=0e654b99"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+  <div class="wy-side-nav-search" style="background: #2980B9">
+    <a href="https://raulvilchez.org/" class="icon icon-home" title="Técnico de Sistemas">TécnicoSistemas</a>
+
+    <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" />
+    </form>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../Hub/academico/index.html">Técnico Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Hub/profesional/index.html">Sistema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Hub/desarrollo/index.html">Development</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../01_Hardware/index.html">Índice de Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../02_Kernel/index.html">Kernel documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../03_Operating_Systems/index.html">Índice de Sistemas Operativos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../04_System_Administration/index.html">Índice de Administración de Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../05_Networking/index.html">Índice de Redes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../06_Software_and_Applications/index.html">Índice de Software, Aplicaciones y Supuestos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../07_Development/index.html">Índice de Desarrollo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">Unordered Topics</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../siglas.html">Siglas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../changelog.html">Release Notes &amp; Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">TecnicoSistemas (v2.2.0)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Desglose geométrico y analítico de la expresión</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/99_General/miscellaneous/Maths/Ejercicios/capitulo-e36a.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="desglose-geometrico-y-analitico-de-la-expresion">
+<span id="desglose-geometrico"></span><h1>Desglose geométrico y analítico de la expresión<a class="headerlink" href="#desglose-geometrico-y-analitico-de-la-expresion" title="Link to this heading"></a></h1>
+<p>Para comprender con rigor la fundamentación geométrica de la deducción, se analiza en detalle la estructura de la igualdad:</p>
+<div class="math notranslate nohighlight">
+\[\pi (f(x_{k-1}) + f(x_k)) \sqrt{(\Delta x)^2 + (\Delta y)^2} = 2\pi \left( \frac{f(x_{k-1}) + f(x_k)}{2} \right) \sqrt{(\Delta x)^2 + (\Delta y)^2}\]</div>
+<section id="estructura-geometrica-el-tronco-de-cono">
+<h2>Estructura geométrica: el tronco de cono<a class="headerlink" href="#estructura-geometrica-el-tronco-de-cono" title="Link to this heading"></a></h2>
+<p>Al hacer rotar alrededor del eje <span class="math notranslate nohighlight">\(x\)</span> el segmento rectilíneo que une los puntos <span class="math notranslate nohighlight">\((x_{k-1}, f(x_{k-1}))\)</span> y <span class="math notranslate nohighlight">\((x_k, f(x_k))\)</span>, el elemento tridimensional engendrado corresponde a un <strong>tronco de cono recto</strong>.</p>
+<p>En la geometría elemental, el área lateral <span class="math notranslate nohighlight">\(A_L\)</span> de un tronco de cono de radios de base <span class="math notranslate nohighlight">\(r_1\)</span> y <span class="math notranslate nohighlight">\(r_2\)</span> y generatriz <span class="math notranslate nohighlight">\(L\)</span> se expresa como:</p>
+<div class="math notranslate nohighlight">
+\[A_L = \pi (r_1 + r_2) L\]</div>
+</section>
+<section id="identificacion-de-las-variables-geometricas">
+<h2>Identificación de las variables geométricas<a class="headerlink" href="#identificacion-de-las-variables-geometricas" title="Link to this heading"></a></h2>
+<p>Al vincular las magnitudes continuas del problema de cálculo con las dimensiones de la tajada cónica:</p>
+<ul>
+<li><p><strong>Radios de las bases</strong> (<span class="math notranslate nohighlight">\(r_1\)</span> <strong>y</strong> <span class="math notranslate nohighlight">\(r_2\)</span>): Representan las ordenadas de la función en los extremos del subintervalo <span class="math notranslate nohighlight">\([x_{k-1}, x_k]\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[r_1 = y_{k-1} = f(x_{k-1}) \quad \text{y} \quad r_2 = y_k = f(x_k)\]</div>
+</li>
+<li><p><strong>Longitud de la generatriz</strong> (<span class="math notranslate nohighlight">\(L\)</span>): Corresponde a la distancia euclídea del segmento, actuando como la hipotenusa del triángulo rectángulo diferencial:</p>
+<div class="math notranslate nohighlight">
+\[L = \sqrt{(\Delta x)^2 + (\Delta y)^2}\]</div>
+</li>
+</ul>
+<p>Sustituyendo estos componentes en la expresión del área lateral se obtiene el miembro izquierdo de la relación:</p>
+<div class="math notranslate nohighlight">
+\[A_L = \pi \big( f(x_{k-1}) + f(x_k) \big) \sqrt{(\Delta x)^2 + (\Delta y)^2}\]</div>
+<ul class="simple">
+<li><p><a class="reference internal" href="capitulo-e36b.html#la-constante-pi"><span class="std std-ref">la constante π y el perímetro circular</span></a></p></li>
+</ul>
+</section>
+<section id="transformacion-al-promedio-forma-de-riemann">
+<h2>Transformación al promedio (forma de Riemann)<a class="headerlink" href="#transformacion-al-promedio-forma-de-riemann" title="Link to this heading"></a></h2>
+<p>El paso al miembro derecho de la igualdad constituye una reordenación algebraica orientada a explicitar la <strong>media aritmética de los radios</strong> (radio medio <span class="math notranslate nohighlight">\(\bar{r}\)</span>):</p>
+<div class="math notranslate nohighlight">
+\[\bar{r} = \frac{f(x_{k-1}) + f(x_k)}{2}\]</div>
+<p>De este modo, al multiplicar y dividir simultáneamente por el factor <span class="math notranslate nohighlight">\(2\)</span>, el área lateral adopta la estructura estándar <span class="math notranslate nohighlight">\(2\pi \cdot \bar{r} \cdot L\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[A_L = 2\pi \left( \frac{f(x_{k-1}) + f(x_k)}{2} \right) \sqrt{(\Delta x)^2 + (\Delta y)^2}\]</div>
+<p>Puesto que <span class="math notranslate nohighlight">\(f(x)\)</span> es una función continua, el Teorema del Valor Intermedio garantiza la existencia de al menos un punto <span class="math notranslate nohighlight">\(x_k^* \in (x_{k-1}, x_k)\)</span> tal que <span class="math notranslate nohighlight">\(f(x_k^*) = \bar{r}\)</span>, lo que permite formalizar la construcción de la suma de Riemann y su posterior convergencia a la integral definida del área de superficie.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Raul Vilchez.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

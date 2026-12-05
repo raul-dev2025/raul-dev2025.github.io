@@ -1,0 +1,394 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capítulo 30 - Aplicaciones de integración II: Volumen &mdash; TecnicoSistemas (v2.2.0) 2.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=193045fc" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/simulation.png"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../../_static/js/theme.js?v=0e654b99"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Capítulo 31 - Técnicas de integración I: Integración por partes" href="capitulo-31.html" />
+    <link rel="prev" title="Capítulo 29 - Área y longitud de arco" href="capitulo-29.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+  <div class="wy-side-nav-search" style="background: #2980B9">
+    <a href="https://raulvilchez.org/" class="icon icon-home" title="Técnico de Sistemas">TécnicoSistemas</a>
+
+    <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" />
+    </form>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/academico/index.html">Técnico Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/profesional/index.html">Sistema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/desarrollo/index.html">Development</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../01_Hardware/index.html">Índice de Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../02_Kernel/index.html">Kernel documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../03_Operating_Systems/index.html">Índice de Sistemas Operativos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../04_System_Administration/index.html">Índice de Administración de Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../05_Networking/index.html">Índice de Redes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../06_Software_and_Applications/index.html">Índice de Software, Aplicaciones y Supuestos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../07_Development/index.html">Índice de Desarrollo</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Unordered Topics</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../gitTrackNoStage.html">Tracking Untracked Files Without Staging Them</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gitSplitHunks.html">Splitting Files into Smaller Hunks for Staging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stagedLogs.html">Viewing the Log of Staged Changes in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stashedTask.html">Viewing Stashed Changes in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stashingFiles.html">Stashing Files Independently in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gitIssue.html">How to Open a GitHub Issue for LTP Kernel Headers Problem</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Herramientas de Graficación y Maths</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="index.html#calculo">Cálculo</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="capitulo-1.html">Capítulo 1 - Sistemas de coordenadas lineales. Valor absoluto. Desigualdades</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-2.html">Capítulo 2 - Sistemas de coordenadas rectangulares</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-3.html">Capítulo 3 - Rectas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-4.html">Capítulo 4 - Círculos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-5.html">Capítulo 5 - Ecuaciones y sus gráficas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-6.html">Capítulo 6 - Funciones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-7.html">Capítulo 7 - Límites</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-8.html">Capítulo 8 - Continuidad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-9.html">Capítulo 9 - La derivada</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-10.html">Capítulo 10 - Reglas para derivar funciones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-11.html">Capítulo 11 - Derivación implícita</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-12.html">Capítulo 12 - Rectas tangentes y normales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-13.html">Capítulo 13 - Teorema del valor medio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-14.html">Capítulo 14 - Valores máximos y mínimos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-15.html">Capítulo 15 - Dibujo de curvas. Concavidad. Simetría</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-16.html">Capítulo 16 - Repaso de Trigonometría</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-17.html">Capítulo 17 - Derivación de funciones trigonométricas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-18.html">Capítulo 18 - Funciones trigonométricas inversas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-19.html">Capítulo 19 - Movimiento rectilíneo y circular</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-20.html">Capítulo 20 - Razones o tasas de cambio relacionadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-21.html">Capítulo 21 - Diferenciales. Método de Newton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-22.html">Capítulo 22 - Antiderivadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-23.html">Capítulo 23 - La integral definida. Área bajo una curva</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-24.html">Capítulo 24 - Teorema fundamental del cálculo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-25.html">Capítulo 25 - El logaritmo natural</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-26.html">Capítulo 26 - Funciones exponenciales y logarítmicas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-27.html">Capítulo 27 - Regla de L’Hôpital</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-28.html">Capítulo 28 - Crecimiento y decrecimiento exponencial</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-29.html">Capítulo 29 - Área y longitud de arco</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Capítulo 30 - Aplicaciones de integración II: Volumen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-31.html">Capítulo 31 - Técnicas de integración I: Integración por partes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-32.html">Capítulo 32 - Técnicas de integración II</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-33.html">Capítulo 33 - Técnicas de integración III: Fracciones parciales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-34.html">Capítulo 34 - Sustituciones misceláneas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-35.html">Capítulo 35 - Integrales impropias</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-36.html">Capítulo 36 - Área de una superficie de revolución</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-37.html">Capítulo 37 - Representación paramétrica de curvas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-38.html">Capítulo 38 - Curvatura</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-39.html">Capítulo 39 - Vectores en un plano</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-40.html">Capítulo 40 - Movimiento curvilíneo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-41.html">Capítulo 41 - Coordenadas polares</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-42.html">Capítulo 42 - Sucesiones infinitas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-43.html">Capítulo 43 - Series infinitas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-44.html">Capítulo 44 - Series con términos positivos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-45.html">Capítulo 45 - Series alternadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-46.html">Capítulo 46 - Series de potencias</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-47.html">Capítulo 47 - Series de Taylor y Maclaurin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-48.html">Capítulo 48 - Derivadas parciales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-49.html">Capítulo 49 - Diferencial total y diferenciabilidad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-50.html">Capítulo 50 - Vectores en el espacio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-51.html">Capítulo 51 - Superficies y curvas en el espacio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-52.html">Capítulo 52 - Derivadas direccionales. Valores máximo y mínimo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-53.html">Capítulo 53 - Derivación e integración de vectores</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-54.html">Capítulo 54 - Integrales dobles e iteradas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-55.html">Capítulo 55 - Centroides y momentos de inercia de áreas planas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-56.html">Capítulo 56 - Integración doble aplicada al volumen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-57.html">Capítulo 57 - Integrales triples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-58.html">Capítulo 58 - Masas de densidad variable</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-59.html">Capítulo 59 - Ecuaciones diferenciales de primer y sefundo orden</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Ejercicios/index.html">Ejercicios</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simbolos.html">Símbolos matemáticos</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#contenidos-de-la-seccion">Contenidos de la Sección</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../aws-overview.html">AWS (Amazon Web Services)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mailDrafts.html">Saving Draft Emails with the <code class="docutils literal notranslate"><span class="pre">mail</span></code> Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mailCmds.html">Linux Mail Command Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pathTruncator.html">Integrating Path Truncation into Read the Docs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../regexNotation.html">REGEX notation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_diffCounter.html">How to Get a Resumed (Counter) Output Using <code class="docutils literal notranslate"><span class="pre">diff</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verticalS.html">Vertical Space in reStructuredText</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeToLog.html">What Happens When You Pipe a Build Process to <code class="docutils literal notranslate"><span class="pre">less</span></code>: Processor Impact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardening-timedate-summary.html">Network Debugging Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardening-timedate.html">Network Connectivity Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../keyboard_debug.html">Debugging Linux Keyboard Ctrl Key Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../commitTypes.html">Tipos de Commits Estándar</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../siglas.html">Siglas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../changelog.html">Release Notes &amp; Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">TecnicoSistemas (v2.2.0)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Unordered Topics</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Herramientas de Graficación y Maths</a></li>
+      <li class="breadcrumb-item active">Capítulo 30 - Aplicaciones de integración II: Volumen</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/99_General/miscellaneous/Maths/capitulo-30.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="capitulo-30-aplicaciones-de-integracion-ii-volumen">
+<h1>Capítulo 30 - Aplicaciones de integración II: Volumen<a class="headerlink" href="#capitulo-30-aplicaciones-de-integracion-ii-volumen" title="Link to this heading"></a></h1>
+<section id="concepto-de-solido-de-revolucion">
+<h2>Concepto de sólido de revolución<a class="headerlink" href="#concepto-de-solido-de-revolucion" title="Link to this heading"></a></h2>
+<p>Un <strong>sólido de revolución</strong> se consigue al hacer girar una región plana alrededor de una recta coplanar fija denominada <em>eje de revolución</em>, la cual no interseca al interior de dicha región.</p>
+<div class="admonition-coplanar admonition" id="coplanar">
+<p class="admonition-title">Coplanar</p>
+<p>Diremos que dos o más objetos geométricos (como puntos, rectas o regiones) son coplanares si se encuentran contenidos exactamente dentro del mismo plano.</p>
+</div>
+<p>Sea <span class="math notranslate nohighlight">\(f\)</span> una función continua y no negativa (<span class="math notranslate nohighlight">\(f(x) \geq 0\)</span>) definida en el intervalo cerrado <span class="math notranslate nohighlight">\(a \leq x \leq b\)</span>. Considérese la región plana <span class="math notranslate nohighlight">\(R\)</span> delimitada superiormente por la curva <span class="math notranslate nohighlight">\(y = f(x)\)</span>, inferiormente por el eje <span class="math notranslate nohighlight">\(x\)</span>, y lateralmente por las rectas verticales <span class="math notranslate nohighlight">\(x = a\)</span> y <span class="math notranslate nohighlight">\(x = b\)</span> (véase la figura 30-1). Al hacer rotar la región <span class="math notranslate nohighlight">\(R\)</span> en torno al eje <span class="math notranslate nohighlight">\(x\)</span>, se genera un sólido tridimensional de revolución.</p>
+<figure class="align-center" id="id3">
+<a class="reference internal image-reference" href="../../../_images/fig30-1.jpg"><img alt="Region R de un sólido" src="../../../_images/fig30-1.jpg" style="width: 300px; height: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 30-1</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="formula-del-disco">
+<h2>Fórmula del disco<a class="headerlink" href="#formula-del-disco" title="Link to this heading"></a></h2>
+<p>El volumen <span class="math notranslate nohighlight">\(V\)</span> del sólido de revolución generado al girar la región <span class="math notranslate nohighlight">\(R\)</span> alrededor del eje <span class="math notranslate nohighlight">\(x\)</span> viene determinado por la <strong>fórmula del disco</strong>:</p>
+<div class="math notranslate nohighlight">
+\[V = \pi \int_{a}^{b} [f(x)]^2 \, dx = \pi \int_{a}^{b} y^2 \, dx \tag{fórmula del disco}\]</div>
+</section>
+<section id="rotacion-alrededor-del-eje-y-formula-del-disco">
+<h2>Rotación alrededor del eje y (Fórmula del disco)<a class="headerlink" href="#rotacion-alrededor-del-eje-y-formula-del-disco" title="Link to this heading"></a></h2>
+<figure class="align-center" id="id4">
+<a class="reference internal image-reference" href="../../../_images/fig30-2.jpg"><img alt="Cono, cilindro, esfera" src="../../../_images/fig30-2.jpg" style="width: 600px; height: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 30-2</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>De manera análoga, cuando el eje de rotación coincide con el eje <span class="math notranslate nohighlight">\(y\)</span>, la región plana queda comprendida entre el eje <span class="math notranslate nohighlight">\(y\)</span>, la curva representada analíticamente por <span class="math notranslate nohighlight">\(x = g(y)\)</span> y las rectas horizontales <span class="math notranslate nohighlight">\(y = c\)</span> e <span class="math notranslate nohighlight">\(y = d\)</span> (véase la figura 30-3). Ver <a class="reference internal" href="Ejercicios/capitulo-e30.html#formula-del-disco"><span class="std std-ref">problema 9</span></a>.</p>
+<p>El volumen <span class="math notranslate nohighlight">\(V\)</span> del sólido de revolución resultante se determina integrando con respecto a la variable <span class="math notranslate nohighlight">\(y\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[V = \pi \int_{c}^{d} [g(y)]^2 \, dy = \pi \int_{c}^{d} x^2 \, dy \tag{fórmula del disco}\]</div>
+<figure class="align-center" id="id5">
+<a class="reference internal image-reference" href="../../../_images/fig30-3.jpg"><img alt="Volumen V del sólido" src="../../../_images/fig30-3.jpg" style="width: 180px; height: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 30-3</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="aplicacion-practica-de-la-formula-del-disco">
+<h2>Aplicación práctica de la fórmula del disco<a class="headerlink" href="#aplicacion-practica-de-la-formula-del-disco" title="Link to this heading"></a></h2>
+<p>Considerando la región plana situada en el primer cuadrante delimitada por la parábola <span class="math notranslate nohighlight">\(y^2 = 8x\)</span> y la recta vertical <span class="math notranslate nohighlight">\(x = 2\)</span> (véase la figura 30-4), el volumen <span class="math notranslate nohighlight">\(V\)</span> del sólido generado al hacer rotar dicha región en torno al eje <span class="math notranslate nohighlight">\(x\)</span> se determina evaluando la integral de revolución mediante la fórmula del disco:</p>
+<div class="math notranslate nohighlight">
+\[V = \pi \int_{0}^{2} y^2 \, dx = \pi \int_{0}^{2} 8x \, dx = \pi \left[ 4x^2 \right]_{0}^{2} = \pi(16 - 0) = 16\pi\]</div>
+<figure class="align-center" id="id6">
+<a class="reference internal image-reference" href="../../../_images/fig30-4.jpg"><img alt="Ejemplo 1" src="../../../_images/fig30-4.jpg" style="width: 200px; height: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 30-4</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="calculo-de-volumen-mediante-rotacion-alrededor-del-eje-y">
+<h2>Cálculo de volumen mediante rotación alrededor del eje y<a class="headerlink" href="#calculo-de-volumen-mediante-rotacion-alrededor-del-eje-y" title="Link to this heading"></a></h2>
+<p>Al considerar un sólido de revolución generado por la rotación alrededor del eje <span class="math notranslate nohighlight">\(y\)</span> de la región delimitada por la parábola <span class="math notranslate nohighlight">\(y = 4x^2\)</span> y las rectas <span class="math notranslate nohighlight">\(x = 0\)</span> e <span class="math notranslate nohighlight">\(y = 16\)</span> (véase la figura 30-5), la integración se efectúa a lo largo del eje <span class="math notranslate nohighlight">\(y\)</span> aplicando la fórmula del disco:</p>
+<div class="math notranslate nohighlight">
+\[V = \pi \int_{0}^{16} x^2 \, dy = \pi \int_{0}^{16} \frac{y}{4} \, dy = \frac{\pi}{8} \left[ y^2 \right]_{0}^{16} = \frac{\pi}{8}(256 - 0) = 32\pi\]</div>
+<figure class="align-center" id="id7">
+<a class="reference internal image-reference" href="../../../_images/fig30-5.jpg"><img alt="Ejemplo 2" src="../../../_images/fig30-5.jpg" style="width: 200px; height: 230px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 30-5</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="metodo-de-las-arandelas-o-washer">
+<h2>Método de las arandelas (o Washer)<a class="headerlink" href="#metodo-de-las-arandelas-o-washer" title="Link to this heading"></a></h2>
+<p>Sean <span class="math notranslate nohighlight">\(f\)</span> y <span class="math notranslate nohighlight">\(g\)</span> dos funciones continuas tales que <span class="math notranslate nohighlight">\(0 \leq g(x) \leq f(x)\)</span> para todo <span class="math notranslate nohighlight">\(x\)</span> en el intervalo <span class="math notranslate nohighlight">\(a \leq x \leq b\)</span>. Considérese la región plana delimitada superiormente por <span class="math notranslate nohighlight">\(y = f(x)\)</span>, inferiormente por <span class="math notranslate nohighlight">\(y = g(x)\)</span>, y lateralmente por las rectas <span class="math notranslate nohighlight">\(x = a\)</span> y <span class="math notranslate nohighlight">\(x = b\)</span> (véase la figura 30-6).</p>
+<p>El volumen <span class="math notranslate nohighlight">\(V\)</span> del sólido de revolución obtenido al hacer girar esta región en torno al eje <span class="math notranslate nohighlight">\(x\)</span> se expresa mediante la <strong>fórmula de las arandelas</strong>:</p>
+<div class="math notranslate nohighlight">
+\[V = \pi \int_{a}^{b} \left[ [f(x)]^2 - [g(x)]^2 \right] dx\]</div>
+<figure class="align-center" id="id8">
+<a class="reference internal image-reference" href="../../../_images/fig30-6.jpg"><img alt="Ejemplo 1" src="../../../_images/fig30-6.jpg" style="width: 230px; height: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 30-6</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Esta formulación se justifica analíticamente mediante la diferencia de los volúmenes obtenidos por los sólidos de revolución generados por las regiones situadas bajo <span class="math notranslate nohighlight">\(f(x)\)</span> y <span class="math notranslate nohighlight">\(g(x)\)</span> respectivamente, dando lugar a secciones transversales con geometría en forma de arandela (disco con perforación concéntrica).</p>
+</section>
+<section id="rotacion-respecto-al-eje-y-mediante-el-metodo-de-las-arandelas">
+<h2>Rotación respecto al eje y mediante el método de las arandelas<a class="headerlink" href="#rotacion-respecto-al-eje-y-mediante-el-metodo-de-las-arandelas" title="Link to this heading"></a></h2>
+<p>De modo análogo, cuando la región plana limitada por las curvas <span class="math notranslate nohighlight">\(x = f(y)\)</span> y <span class="math notranslate nohighlight">\(x = g(y)\)</span> entre las ordenadas <span class="math notranslate nohighlight">\(y = c\)</span> e <span class="math notranslate nohighlight">\(y = d\)</span> (con <span class="math notranslate nohighlight">\(0 \leq g(y) \leq f(y)\)</span>) rota en torno al eje <span class="math notranslate nohighlight">\(y\)</span>, el volumen <span class="math notranslate nohighlight">\(V\)</span> del sólido resultante se expresa mediante la formulación equivalente en la variable <span class="math notranslate nohighlight">\(y\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[V = \pi \int_{c}^{d} \left[ [f(y)]^2 - [g(y)]^2 \right] dy \tag{fórmula de arandelas}\]</div>
+</section>
+<section id="calculo-de-volumen-con-fronteras-curvas-compuestas">
+<h2>Cálculo de volumen con fronteras curvas compuestas<a class="headerlink" href="#calculo-de-volumen-con-fronteras-curvas-compuestas" title="Link to this heading"></a></h2>
+<p>Al considerar el sólido de revolución engendrado al hacer girar en torno al eje <span class="math notranslate nohighlight">\(x\)</span> la región acotada por la curva superior <span class="math notranslate nohighlight">\(y = 16\)</span>, la curva inferior <span class="math notranslate nohighlight">\(y = 4x^2\)</span>, la recta <span class="math notranslate nohighlight">\(x = 0\)</span> y la frontera <span class="math notranslate nohighlight">\(y = 16\)</span> (misma región descrita en el problema anterior), la aplicación directa de la fórmula de las arandelas sobre el eje <span class="math notranslate nohighlight">\(x\)</span> conduce a la evaluación de la integral:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+V &amp;= \pi \int_{0}^{2} \left[ (16)^2 - (4x^2)^2 \right] dx = \pi \int_{0}^{2} \left( 256 - 16x^4 \right) dx \\
+  &amp;= \pi \left[ 256x - \frac{16}{5}x^5 \right]_{0}^{2} = \pi \left( 512 - \frac{512}{5} \right) = \frac{2048\pi}{5}
+\end{aligned}\end{split}\]</div>
+</section>
+<section id="metodo-de-capas-cilindricas-o-cascarones">
+<h2>Método de capas cilíndricas (o cascarones)<a class="headerlink" href="#metodo-de-capas-cilindricas-o-cascarones" title="Link to this heading"></a></h2>
+<p>Sea <span class="math notranslate nohighlight">\(R\)</span> una región plana delimitada por la curva <span class="math notranslate nohighlight">\(y = f(x)\)</span> (con <span class="math notranslate nohighlight">\(f(x) \geq 0\)</span>), el eje <span class="math notranslate nohighlight">\(x\)</span>, y las rectas verticales <span class="math notranslate nohighlight">\(x = a\)</span> y <span class="math notranslate nohighlight">\(x = b\)</span> (donde <span class="math notranslate nohighlight">\(0 \leq a &lt; b\)</span>) (véase la figura 30-7).</p>
+<p>Al hacer girar esta región en torno al eje <span class="math notranslate nohighlight">\(y\)</span>, la rotación de un elemento diferencial de área genera una envolvente o capa cilíndrica de radio medio <span class="math notranslate nohighlight">\(x\)</span>, altura <span class="math notranslate nohighlight">\(f(x)\)</span> y espesor diferencial <span class="math notranslate nohighlight">\(dx\)</span>. La integración de estos elementos transversales concéntricos determina el volumen total <span class="math notranslate nohighlight">\(V\)</span> mediante la <strong>fórmula de capas cilíndricas</strong>:</p>
+<div class="math notranslate nohighlight">
+\[V = 2\pi \int_{a}^{b} x f(x) \, dx = 2\pi \int_{a}^{b} x y \, dx\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{fórmula de capas cilíndricas}\]</div>
+<figure class="align-center" id="id9">
+<a class="reference internal image-reference" href="../../../_images/fig30-7.jpg"><img alt="Método de capas cilíndricas" src="../../../_images/fig30-7.jpg" style="width: 230px; height: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 30-7</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Por simetría analítica, si los roles de las variables se invierten —es decir, cuando una región <span class="math notranslate nohighlight">\(R\)</span> delimitada por <span class="math notranslate nohighlight">\(x = f(y)\)</span> en el primer cuadrante entre <span class="math notranslate nohighlight">\(y = c\)</span> e <span class="math notranslate nohighlight">\(y = d\)</span> efectúa una revolución completa en torno al eje <span class="math notranslate nohighlight">\(x\)</span>—, el volumen <span class="math notranslate nohighlight">\(V\)</span> adopta la representación dual respectiva:</p>
+<div class="math notranslate nohighlight">
+\[V = 2\pi \int_{c}^{d} y f(y) \, dy = 2\pi \int_{c}^{d} y x \, dy\]</div>
+</section>
+<section id="determinacion-del-volumen-mediante-capas-en-el-eje-y">
+<h2>Determinación del volumen mediante capas en el eje y<a class="headerlink" href="#determinacion-del-volumen-mediante-capas-en-el-eje-y" title="Link to this heading"></a></h2>
+<p>Considérese el sólido generado al girar en torno al eje <span class="math notranslate nohighlight">\(y\)</span> la región plana comprendida superiormente por la parábola <span class="math notranslate nohighlight">\(y = 2x^2\)</span>, inferiormente por el eje <span class="math notranslate nohighlight">\(x\)</span>, y lateralmente por las rectas <span class="math notranslate nohighlight">\(x = 0\)</span> y <span class="math notranslate nohighlight">\(x = 5\)</span>.</p>
+<p>Empleando la fórmula de capas cilíndricas, el volumen <span class="math notranslate nohighlight">\(V\)</span> del sólido de revolución se obtiene evaluando la integral definida a lo largo del intervalo <span class="math notranslate nohighlight">\([0, 5]\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[V = 2\pi \int_{0}^{5} x y \, dx = 2\pi \int_{0}^{5} x (2x^2) \, dx = 4\pi \int_{0}^{5} x^3 \, dx = \pi \left[ x^4 \right]_{0}^{5} = 625\pi\]</div>
+</section>
+<section id="diferencia-de-la-formula-de-capas">
+<h2>Diferencia de la fórmula de capas<a class="headerlink" href="#diferencia-de-la-formula-de-capas" title="Link to this heading"></a></h2>
+<p>Cuando la región del primer cuadrante se encuentra acotada entre dos curvas <span class="math notranslate nohighlight">\(y = f(x)\)</span> y <span class="math notranslate nohighlight">\(y = g(g)\)</span> tales que <span class="math notranslate nohighlight">\(0 \leq g(x) \leq f(x)\)</span> en el intervalo <span class="math notranslate nohighlight">\([a, b]\)</span> con <span class="math notranslate nohighlight">\(a \geq 0\)</span>, el volumen del sólido de revolución generado al girar dicha región alrededor del eje <span class="math notranslate nohighlight">\(y\)</span> se deduce a partir de la diferencia entre los volúmenes de las capas externas e internas:</p>
+<div class="math notranslate nohighlight">
+\[V = 2\pi \int_{a}^{b} x [f(x) - g(x)] \, dx\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{diferencia de la fórmula de capas}\]</div>
+</section>
+<section id="integracion-por-capas-entre-curvas-compuestas">
+<h2>Integración por capas entre curvas compuestas<a class="headerlink" href="#integracion-por-capas-entre-curvas-compuestas" title="Link to this heading"></a></h2>
+<p>Considérese la región plana delimitada superiormente por <span class="math notranslate nohighlight">\(y = x^2\)</span> e inferiormente por <span class="math notranslate nohighlight">\(y = x^3\)</span> entre <span class="math notranslate nohighlight">\(x = 0\)</span> y <span class="math notranslate nohighlight">\(x = 1\)</span>. Al hacer girar esta superficie alrededor del eje <span class="math notranslate nohighlight">\(y\)</span>, la aplicación de la diferencia de la fórmula de capas conduce a la integral:</p>
+<div class="math notranslate nohighlight">
+\[V = 2\pi \int_{0}^{1} x(x^2 - x^3) \, dx = 2\pi \int_{0}^{1} (x^3 - x^4) \, dx = 2\pi \left[ \frac{1}{4}x^4 - \frac{1}{5}x^5 \right]_{0}^{1} = 2\pi \left( \frac{1}{4} - \frac{1}{5} \right) = \frac{\pi}{10}\]</div>
+</section>
+<section id="formula-por-seccion-transversal-metodo-de-las-tajadas">
+<h2>Fórmula por sección transversal (método de las tajadas) <a class="footnote-reference brackets" href="#id2" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>*<span class="fn-bracket">]</span></a><a class="headerlink" href="#formula-por-seccion-transversal-metodo-de-las-tajadas" title="Link to this heading"></a></h2>
+<p>Sea un sólido tridimensional comprendido en su totalidad entre los planos paralelos <span class="math notranslate nohighlight">\(x = a\)</span> y <span class="math notranslate nohighlight">\(x = b\)</span>. Si para cada valor de <span class="math notranslate nohighlight">\(x\)</span> en el intervalo <span class="math notranslate nohighlight">\(a \leq x \leq b\)</span>, el plano perpendicular al eje <span class="math notranslate nohighlight">\(x\)</span> interseca al sólido según una sección transversal plana de área conocida <span class="math notranslate nohighlight">\(A(x)\)</span> (véase la figura 30-8), el volumen total <span class="math notranslate nohighlight">\(V\)</span> del sólido se obtiene mediante la suma continua de dichas secciones:</p>
+<div class="math notranslate nohighlight">
+\[V = \int_{a}^{b} A(x) \, dx\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{fórmula por sección transversal}\]</div>
+<figure class="align-center" id="id10">
+<a class="reference internal image-reference" href="../../../_images/fig30-8.jpg"><img alt="Método de capas cilíndricas" src="../../../_images/fig30-8.jpg" style="width: 300px; height: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 30-8</span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="volumen-de-un-solido-con-secciones-transversales-conocidas">
+<h2>Volumen de un sólido con secciones transversales conocidas<a class="headerlink" href="#volumen-de-un-solido-con-secciones-transversales-conocidas" title="Link to this heading"></a></h2>
+<p>Se considera un sólido constituido sobre una longitud <span class="math notranslate nohighlight">\(h\)</span> a lo largo del eje <span class="math notranslate nohighlight">\(x\)</span>, extendiéndose desde el origen <span class="math notranslate nohighlight">\(O\)</span>. Si cada sección transversal perpendicular al eje <span class="math notranslate nohighlight">\(x\)</span>, situada a una distancia <span class="math notranslate nohighlight">\(x\)</span>, corresponde a un disco circular de radio <span class="math notranslate nohighlight">\(\sqrt{x}\)</span>, la función del área transversal viene dada por <span class="math notranslate nohighlight">\(A(x) = \pi (\sqrt{x})^2 = \pi x\)</span>.</p>
+<p>Aplicando la fórmula por sección transversal, el volumen <span class="math notranslate nohighlight">\(V\)</span> del sólido resultante equivale a:</p>
+<div class="math notranslate nohighlight">
+\[V = \int_{0}^{h} A(x) \, dx = \int_{0}^{h} \pi x \, dx = \pi \left[ \frac{x^2}{2} \right]_{0}^{h} = \frac{\pi h^2}{2}\]</div>
+<p>Sea un sólido tridimensional acotado en su totalidad entre los planos paralelos <span class="math notranslate nohighlight">\(x = a\)</span> y <span class="math notranslate nohighlight">\(x = b\)</span>. Si para cada valor de <span class="math notranslate nohighlight">\(x\)</span> en el intervalo <span class="math notranslate nohighlight">\(a \le x \le b\)</span>, el plano perpendicular al eje <span class="math notranslate nohighlight">\(x\)</span> interseca al sólido según una sección transversal plana de área conocida <span class="math notranslate nohighlight">\(A(x)\)</span> (véase la figura 30-8), el volumen total <span class="math notranslate nohighlight">\(V\)</span> del sólido se obtiene mediante la integración continua de dichas áreas transversales:</p>
+<div class="math notranslate nohighlight">
+\[V = \int_{a}^{b} A(x) \, dx = \int_{0}^{h} \pi x \, dx = \frac{\pi}{2} x^2 \bigg|_0^h = \frac{\pi h^2}{2}\]</div>
+<figure class="align-center" id="id11">
+<a class="reference internal image-reference" href="../../../_images/fig30-9.jpg"><img alt="Integración area transversal" src="../../../_images/fig30-9.jpg" style="width: 200px; height: 150px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 30-9</span><a class="headerlink" href="#id11" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="id2" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">*</a><span class="fn-bracket">]</span></span>
+<p>Esta fórmula también se conoce como la fórmula de las tajadas, porque cada área de corte transversal <span class="math notranslate nohighlight">\(A(x)\)</span> se obltiene cortando en tajadas el sólido.</p>
+</aside>
+</aside>
+<ul class="simple">
+<li><p><a class="reference internal" href="Ejercicios/capitulo-e30.html#id1"><span class="std std-ref">Ejercicios capítulo 30</span></a></p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="capitulo-29.html" class="btn btn-neutral float-left" title="Capítulo 29 - Área y longitud de arco" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="capitulo-31.html" class="btn btn-neutral float-right" title="Capítulo 31 - Técnicas de integración I: Integración por partes" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Raul Vilchez.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

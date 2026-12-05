@@ -1,0 +1,581 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capítulo 39 - Vectores en un plano &mdash; TecnicoSistemas (v2.2.0) 2.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=193045fc" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/simulation.png"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../../_static/js/theme.js?v=0e654b99"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Capítulo 40 - Movimiento curvilíneo" href="capitulo-40.html" />
+    <link rel="prev" title="Capítulo 38 - Curvatura" href="capitulo-38.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+  <div class="wy-side-nav-search" style="background: #2980B9">
+    <a href="https://raulvilchez.org/" class="icon icon-home" title="Técnico de Sistemas">TécnicoSistemas</a>
+
+    <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" />
+    </form>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/academico/index.html">Técnico Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/profesional/index.html">Sistema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/desarrollo/index.html">Development</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../01_Hardware/index.html">Índice de Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../02_Kernel/index.html">Kernel documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../03_Operating_Systems/index.html">Índice de Sistemas Operativos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../04_System_Administration/index.html">Índice de Administración de Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../05_Networking/index.html">Índice de Redes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../06_Software_and_Applications/index.html">Índice de Software, Aplicaciones y Supuestos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../07_Development/index.html">Índice de Desarrollo</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Unordered Topics</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../gitTrackNoStage.html">Tracking Untracked Files Without Staging Them</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gitSplitHunks.html">Splitting Files into Smaller Hunks for Staging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stagedLogs.html">Viewing the Log of Staged Changes in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stashedTask.html">Viewing Stashed Changes in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stashingFiles.html">Stashing Files Independently in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gitIssue.html">How to Open a GitHub Issue for LTP Kernel Headers Problem</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Herramientas de Graficación y Maths</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="index.html#calculo">Cálculo</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="capitulo-1.html">Capítulo 1 - Sistemas de coordenadas lineales. Valor absoluto. Desigualdades</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-2.html">Capítulo 2 - Sistemas de coordenadas rectangulares</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-3.html">Capítulo 3 - Rectas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-4.html">Capítulo 4 - Círculos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-5.html">Capítulo 5 - Ecuaciones y sus gráficas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-6.html">Capítulo 6 - Funciones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-7.html">Capítulo 7 - Límites</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-8.html">Capítulo 8 - Continuidad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-9.html">Capítulo 9 - La derivada</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-10.html">Capítulo 10 - Reglas para derivar funciones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-11.html">Capítulo 11 - Derivación implícita</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-12.html">Capítulo 12 - Rectas tangentes y normales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-13.html">Capítulo 13 - Teorema del valor medio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-14.html">Capítulo 14 - Valores máximos y mínimos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-15.html">Capítulo 15 - Dibujo de curvas. Concavidad. Simetría</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-16.html">Capítulo 16 - Repaso de Trigonometría</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-17.html">Capítulo 17 - Derivación de funciones trigonométricas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-18.html">Capítulo 18 - Funciones trigonométricas inversas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-19.html">Capítulo 19 - Movimiento rectilíneo y circular</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-20.html">Capítulo 20 - Razones o tasas de cambio relacionadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-21.html">Capítulo 21 - Diferenciales. Método de Newton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-22.html">Capítulo 22 - Antiderivadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-23.html">Capítulo 23 - La integral definida. Área bajo una curva</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-24.html">Capítulo 24 - Teorema fundamental del cálculo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-25.html">Capítulo 25 - El logaritmo natural</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-26.html">Capítulo 26 - Funciones exponenciales y logarítmicas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-27.html">Capítulo 27 - Regla de L’Hôpital</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-28.html">Capítulo 28 - Crecimiento y decrecimiento exponencial</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-29.html">Capítulo 29 - Área y longitud de arco</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-30.html">Capítulo 30 - Aplicaciones de integración II: Volumen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-31.html">Capítulo 31 - Técnicas de integración I: Integración por partes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-32.html">Capítulo 32 - Técnicas de integración II</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-33.html">Capítulo 33 - Técnicas de integración III: Fracciones parciales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-34.html">Capítulo 34 - Sustituciones misceláneas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-35.html">Capítulo 35 - Integrales impropias</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-36.html">Capítulo 36 - Área de una superficie de revolución</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-37.html">Capítulo 37 - Representación paramétrica de curvas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-38.html">Capítulo 38 - Curvatura</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Capítulo 39 - Vectores en un plano</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-40.html">Capítulo 40 - Movimiento curvilíneo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-41.html">Capítulo 41 - Coordenadas polares</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-42.html">Capítulo 42 - Sucesiones infinitas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-43.html">Capítulo 43 - Series infinitas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-44.html">Capítulo 44 - Series con términos positivos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-45.html">Capítulo 45 - Series alternadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-46.html">Capítulo 46 - Series de potencias</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-47.html">Capítulo 47 - Series de Taylor y Maclaurin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-48.html">Capítulo 48 - Derivadas parciales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-49.html">Capítulo 49 - Diferencial total y diferenciabilidad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-50.html">Capítulo 50 - Vectores en el espacio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-51.html">Capítulo 51 - Superficies y curvas en el espacio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-52.html">Capítulo 52 - Derivadas direccionales. Valores máximo y mínimo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-53.html">Capítulo 53 - Derivación e integración de vectores</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-54.html">Capítulo 54 - Integrales dobles e iteradas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-55.html">Capítulo 55 - Centroides y momentos de inercia de áreas planas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-56.html">Capítulo 56 - Integración doble aplicada al volumen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-57.html">Capítulo 57 - Integrales triples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-58.html">Capítulo 58 - Masas de densidad variable</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-59.html">Capítulo 59 - Ecuaciones diferenciales de primer y sefundo orden</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Ejercicios/index.html">Ejercicios</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simbolos.html">Símbolos matemáticos</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#contenidos-de-la-seccion">Contenidos de la Sección</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../aws-overview.html">AWS (Amazon Web Services)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mailDrafts.html">Saving Draft Emails with the <code class="docutils literal notranslate"><span class="pre">mail</span></code> Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mailCmds.html">Linux Mail Command Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pathTruncator.html">Integrating Path Truncation into Read the Docs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../regexNotation.html">REGEX notation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_diffCounter.html">How to Get a Resumed (Counter) Output Using <code class="docutils literal notranslate"><span class="pre">diff</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verticalS.html">Vertical Space in reStructuredText</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeToLog.html">What Happens When You Pipe a Build Process to <code class="docutils literal notranslate"><span class="pre">less</span></code>: Processor Impact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardening-timedate-summary.html">Network Debugging Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardening-timedate.html">Network Connectivity Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../keyboard_debug.html">Debugging Linux Keyboard Ctrl Key Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../commitTypes.html">Tipos de Commits Estándar</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../siglas.html">Siglas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../changelog.html">Release Notes &amp; Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">TecnicoSistemas (v2.2.0)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Unordered Topics</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Herramientas de Graficación y Maths</a></li>
+      <li class="breadcrumb-item active">Capítulo 39 - Vectores en un plano</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/99_General/miscellaneous/Maths/capitulo-39.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="capitulo-39-vectores-en-un-plano">
+<h1>Capítulo 39 - Vectores en un plano<a class="headerlink" href="#capitulo-39-vectores-en-un-plano" title="Link to this heading"></a></h1>
+<section id="escalares-y-vectores">
+<h2>Escalares y Vectores<a class="headerlink" href="#escalares-y-vectores" title="Link to this heading"></a></h2>
+<p>En las aplicaciones físicas y matemáticas se distinguen dos tipos fundamentales de magnitudes:</p>
+<ul class="simple">
+<li><p><strong>Escalares:</strong> Cantidades que quedan completamente definidas mediante un número real y su correspondiente unidad de medida (por ejemplo: el tiempo, la temperatura o la rapidez).</p></li>
+<li><p><strong>Vectores:</strong> Magnitudes que poseen tanto módulo (longitud o magnitud) como dirección y sentido (por ejemplo: la fuerza, la velocidad y la aceleración).</p></li>
+</ul>
+<section id="representacion-y-notacion">
+<h3>Representación y notación<a class="headerlink" href="#representacion-y-notacion" title="Link to this heading"></a></h3>
+<p>Geometricamente, un vector en el plano se representa mediante un segmento de recta dirigido (una flecha). La orientación de la flecha fija la dirección y el sentido dentro del plano, mientras que la longitud del segmento determina el módulo del vector.</p>
+<ul class="simple">
+<li><p><strong>Escalares:</strong> Se denotan mediante letras minúsculas ordinarias en cursiva (<span class="math notranslate nohighlight">\(a, b, c, \dots\)</span>).</p></li>
+<li><p><strong>Vectores:</strong> Se identifican mediante letras minúsculas en negrita (<span class="math notranslate nohighlight">\(\mathbf{a}, \mathbf{b}, \mathbf{c}, \dots\)</span>) o mediante los puntos extremos que los delimitan con una notación de origen a extremo, como <span class="math notranslate nohighlight">\(\mathbf{OP}\)</span> (donde el vector se desplaza desde el punto de origen <span class="math notranslate nohighlight">\(O\)</span> hasta el punto final <span class="math notranslate nohighlight">\(P\)</span>).</p></li>
+<li><p><strong>Módulo:</strong> La magnitud o longitud de un vector <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> o <span class="math notranslate nohighlight">\(\mathbf{OP}\)</span> se representa formalmente por <span class="math notranslate nohighlight">\(|\mathbf{a}|\)</span> o <span class="math notranslate nohighlight">\(|\mathbf{OP}|\)</span>.</p></li>
+</ul>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../../../_images/fig39-1.jpg"><img alt="Vectores" src="../../../_images/fig39-1.jpg" style="width: 600px; height: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 39-1</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="igualdad-negativo-y-multiplicacion-por-un-escalar">
+<h2>Igualdad, Negativo y Multiplicación por un Escalar<a class="headerlink" href="#igualdad-negativo-y-multiplicacion-por-un-escalar" title="Link to this heading"></a></h2>
+<section id="igualdad-de-vectores">
+<h3>Igualdad de vectores<a class="headerlink" href="#igualdad-de-vectores" title="Link to this heading"></a></h3>
+<p>Dos vectores <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> y <span class="math notranslate nohighlight">\(\mathbf{b}\)</span> se consideran iguales (<span class="math notranslate nohighlight">\(\mathbf{a} = \mathbf{b}\)</span>) si y solo si presentan el mismo módulo, la misma dirección y el mismo sentido.</p>
+</section>
+<section id="vector-opuesto-o-negativo">
+<h3>Vector opuesto o negativo<a class="headerlink" href="#vector-opuesto-o-negativo" title="Link to this heading"></a></h3>
+<p>El negativo de un vector <span class="math notranslate nohighlight">\(\mathbf{a}\)</span>, denotado como <span class="math notranslate nohighlight">\(-\mathbf{a}\)</span>, es aquel vector que posee la misma magnitud que <span class="math notranslate nohighlight">\(\mathbf{a}\)</span>, pero cuyo sentido es el opuesto, ver figura 39-1 (a).</p>
+</section>
+<section id="producto-de-un-vector-por-un-escalar">
+<h3>Producto de un vector por un escalar<a class="headerlink" href="#producto-de-un-vector-por-un-escalar" title="Link to this heading"></a></h3>
+<p>Dado un vector <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> y un número real <span class="math notranslate nohighlight">\(k\)</span>:</p>
+<ul class="simple">
+<li><p>Si <span class="math notranslate nohighlight">\(k &gt; 0\)</span>, el vector <span class="math notranslate nohighlight">\(k\mathbf{a}\)</span> tiene la misma dirección y sentido que <span class="math notranslate nohighlight">\(\mathbf{a}\)</span>, con una magnitud correspondiente a <span class="math notranslate nohighlight">\(k\)</span> veces el módulo de <span class="math notranslate nohighlight">\(\mathbf{a}\)</span>.</p></li>
+<li><p>Si <span class="math notranslate nohighlight">\(k &lt; 0\)</span>, el vector <span class="math notranslate nohighlight">\(k\mathbf{a}\)</span> posee sentido opuesto al de <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> y su magnitud equivale a <span class="math notranslate nohighlight">\(|k|\)</span> veces el módulo de <span class="math notranslate nohighlight">\(\mathbf{a}\)</span>.</p></li>
+</ul>
+</section>
+<section id="vector-nulo">
+<h3>Vector nulo<a class="headerlink" href="#vector-nulo" title="Link to this heading"></a></h3>
+<p>Se define el vector cero o vector nulo <span class="math notranslate nohighlight">\(\mathbf{0}\)</span> como un vector cuyo módulo(magnitud o longitud) es igual a 0 y carece de dirección definida. Se cumplen las siguientes propiedades fundamentales:</p>
+<div class="math notranslate nohighlight">
+\[-\mathbf{0} = \mathbf{0}, \quad 0\mathbf{a} = \mathbf{0}, \quad k\mathbf{0} = \mathbf{0}\]</div>
+</section>
+</section>
+<section id="suma-y-diferencia-de-dos-vectores">
+<h2>Suma y Diferencia de dos Vectores<a class="headerlink" href="#suma-y-diferencia-de-dos-vectores" title="Link to this heading"></a></h2>
+<p>Un vector libre en el plano puede trasladarse mediante desplazamientos paralelos sin alterar ni su magnitud ni su dirección. Dados dos vectores <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> y <span class="math notranslate nohighlight">\(\mathbf{b}\)</span>, la suma <span class="math notranslate nohighlight">\(\mathbf{a} + \mathbf{b}\)</span> se puede determinar mediante dos procedimientos geométricamente equivalentes:</p>
+<ol class="arabic simple">
+<li><p><strong>Método del triángulo:</strong> Se posiciona el punto inicial del vector <span class="math notranslate nohighlight">\(\mathbf{b}\)</span> sobre el punto terminal o extremo del vector <span class="math notranslate nohighlight">\(\mathbf{a}\)</span>. El vector resultante <span class="math notranslate nohighlight">\(\mathbf{a} + \mathbf{b}\)</span> es el segmento dirigido que une el punto inicial de <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> con el punto terminal de <span class="math notranslate nohighlight">\(\mathbf{b}\)</span>.</p></li>
+<li><p><strong>Método del paralelogramo:</strong> Se ubican ambos vectores con un punto inicial común <span class="math notranslate nohighlight">\(P\)</span>. Al completar el paralelogramo <span class="math notranslate nohighlight">\(PAQB\)</span>, la diagonal resultante proyectada desde el punto <span class="math notranslate nohighlight">\(P\)</span> representa la suma <span class="math notranslate nohighlight">\(\mathbf{a} + \mathbf{b}\)</span>.</p></li>
+</ol>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="../../../_images/fig39-2.jpg"><img alt="Propiedades de vectores" src="../../../_images/fig39-2.jpg" style="width: 600px; height: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 39-2</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="admonition-nota admonition">
+<p class="admonition-title">Nota</p>
+<p>Como se observa en la figura (b) de la imagen, el segmento etiquetado como <span class="math notranslate nohighlight">\(\mathbf{a} + \mathbf{b}\)</span> es precisamente ese vector que completa el triángulo, uniendo el origen <span class="math notranslate nohighlight">\(P\)</span> con el extremo final <span class="math notranslate nohighlight">\(B\)</span>.</p>
+<p>La figura 39-2 (a) muestra cómo este mismo triángulo se integra dentro del método del paralelogramo, mientras que las figuras (c) y (d) ilustran el proceso para la resta o diferencia de vectores.</p>
+</div>
+<section id="diferencia-de-vectores">
+<h3>Diferencia de vectores<a class="headerlink" href="#diferencia-de-vectores" title="Link to this heading"></a></h3>
+<p>La resta o diferencia entre los vectores <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> y <span class="math notranslate nohighlight">\(\mathbf{b}\)</span>, denotada como <span class="math notranslate nohighlight">\(\mathbf{a} - \mathbf{b}\)</span>, se puede obtener a través de dos enfoques equivalentes:</p>
+<ul class="simple">
+<li><p><strong>Adición del opuesto:</strong> Expresando la resta como la suma del vector <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> con el opuesto de <span class="math notranslate nohighlight">\(\mathbf{b}\)</span>:</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[\mathbf{a} - \mathbf{b} = \mathbf{a} + (-\mathbf{b})\]</div>
+<ul class="simple">
+<li><p><strong>Método del triángulo cerrado:</strong> Situando ambos vectores <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> y <span class="math notranslate nohighlight">\(\mathbf{b}\)</span> partiendo de un mismo origen común. La diferencia <span class="math notranslate nohighlight">\(\mathbf{a} - \mathbf{b}\)</span> corresponde al vector que va desde el extremo terminal de <span class="math notranslate nohighlight">\(\mathbf{b}\)</span> hasta el extremo terminal de <span class="math notranslate nohighlight">\(\mathbf{a}\)</span>.</p></li>
+</ul>
+</section>
+<section id="leyes-algebraicas-de-la-adicion-y-la-multiplicacion-por-escalar">
+<h3>Leyes algebraicas de la adición y la multiplicación por escalar<a class="headerlink" href="#leyes-algebraicas-de-la-adicion-y-la-multiplicacion-por-escalar" title="Link to this heading"></a></h3>
+<p>Para cualesquiera vectores <span class="math notranslate nohighlight">\(\mathbf{a}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{b}\)</span> y <span class="math notranslate nohighlight">\(\mathbf{c}\)</span>, y un escalar <span class="math notranslate nohighlight">\(k\)</span>, se cumplen las siguientes leyes algebraicas fundamentalmente válidas:</p>
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-text">Leyes de las operaciones vectoriales</span><a class="headerlink" href="#id3" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Propiedad</p></th>
+<th class="head"><p>Expresión matemática</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Ley conmutativa</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathbf{a} + \mathbf{b} = \mathbf{b} + \mathbf{a}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Ley asociativa</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathbf{a} + (\mathbf{b} + \mathbf{c}) = (\mathbf{a} + \mathbf{b}) + \mathbf{c}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Ley distributiva</p></td>
+<td><p><span class="math notranslate nohighlight">\(k(\mathbf{a} + \mathbf{b}) = k\mathbf{a} + k\mathbf{b}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="componentes-de-un-vector">
+<h2>Componentes de un Vector<a class="headerlink" href="#componentes-de-un-vector" title="Link to this heading"></a></h2>
+<p>Dado un vector cualquiera <span class="math notranslate nohighlight">\(\mathbf{a} = \mathbf{PQ}\)</span> y dos rectas direccionales <span class="math notranslate nohighlight">\(PM\)</span> y <span class="math notranslate nohighlight">\(PN\)</span> que concurren en el punto <span class="math notranslate nohighlight">\(P\)</span>, es posible descomponer a <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> en dos vectores componentes <span class="math notranslate nohighlight">\(\mathbf{PA}\)</span> y <span class="math notranslate nohighlight">\(\mathbf{PB}\)</span> orientados a lo largo de dichas direcciones, construyendo el paralelogramo correspondiente de tal manera que:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{a} = \mathbf{PA} + \mathbf{PB}\]</div>
+<section id="sistema-de-coordenadas-rectangulares-y-vectores-unitarios">
+<h3>Sistema de coordenadas rectangulares y vectores unitarios<a class="headerlink" href="#sistema-de-coordenadas-rectangulares-y-vectores-unitarios" title="Link to this heading"></a></h3>
+<p>En un sistema cartesiano ortogonal, se consideran las direcciones de los ejes <span class="math notranslate nohighlight">\(x\)</span> e <span class="math notranslate nohighlight">\(y\)</span>. Se introducen los vectores unitarios fundamentales <span class="math notranslate nohighlight">\(\mathbf{i}\)</span> y <span class="math notranslate nohighlight">\(\mathbf{j}\)</span>, caracterizados por tener módulo igual a la unidad (<span class="math notranslate nohighlight">\(|\mathbf{i}| = 1\)</span>, <span class="math notranslate nohighlight">\(|\mathbf{j}| = 1\)</span>):</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\mathbf{i}\)</span> es el vector unitario orientado en el sentido positivo del eje <span class="math notranslate nohighlight">\(x\)</span>, definido desde <span class="math notranslate nohighlight">\((0,0)\)</span> hasta <span class="math notranslate nohighlight">\((1,0)\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathbf{j}\)</span> es el vector unitario orientado en el sentido positivo del eje <span class="math notranslate nohighlight">\(y\)</span>, definido desde <span class="math notranslate nohighlight">\((0,0)\)</span> hasta <span class="math notranslate nohighlight">\((0,1)\)</span>.</p></li>
+</ul>
+</section>
+</section>
+<section id="componentes-cartesianas-y-magnitud-de-un-vector">
+<h2>Componentes Cartesianas y Magnitud de un Vector<a class="headerlink" href="#componentes-cartesianas-y-magnitud-de-un-vector" title="Link to this heading"></a></h2>
+<section id="descomposicion-canonica">
+<h3>Descomposición canónica<a class="headerlink" href="#descomposicion-canonica" title="Link to this heading"></a></h3>
+<p>Todo vector <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> en el plano cartesiano puede expresarse en función de sus componentes rectangulares y de los vectores unitarios canónicos <span class="math notranslate nohighlight">\(\mathbf{i}\)</span> y <span class="math notranslate nohighlight">\(\mathbf{j}\)</span> mediante la relación:</p>
+<figure class="align-center" id="id4">
+<a class="reference internal image-reference" href="../../../_images/fig39-3.jpg"><img alt="Vectores, trigonometría" src="../../../_images/fig39-3.jpg" style="width: 500px; height: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 39-3</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="math notranslate nohighlight">
+\[\mathbf{a} = a_1\mathbf{i} + a_2\mathbf{j} \tag{39.1}\]</div>
+<p>Los valores <span class="math notranslate nohighlight">\(a_1\)</span> y <span class="math notranslate nohighlight">\(a_2\)</span> reciben el nombre de componentes escalares (o simplemente componentes) del vector <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> a lo largo de los ejes <span class="math notranslate nohighlight">\(x\)</span> e <span class="math notranslate nohighlight">\(y\)</span>, respectivamente.</p>
+</section>
+<section id="orientacion-y-relaciones-trigonometricas">
+<h3>Orientación y relaciones trigonométricas<a class="headerlink" href="#orientacion-y-relaciones-trigonometricas" title="Link to this heading"></a></h3>
+<p>La dirección de un vector <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> queda establecida por el ángulo <span class="math notranslate nohighlight">\(\theta\)</span> (<span class="math notranslate nohighlight">\(0 \le \theta &lt; 2\pi\)</span>), medido en sentido antihorario a partir del semieje positivo del eje <span class="math notranslate nohighlight">\(x\)</span>. Las componentes se vinculan con el módulo y la dirección mediante las siguientes expresiones:</p>
+<div class="math notranslate nohighlight">
+\[a_1 = |\mathbf{a}|\cos\theta, \quad a_2 = |\mathbf{a}|\sin\theta\]</div>
+<p>El módulo o magnitud del vector se determina a partir de sus componentes aplicando la norma vectorial:</p>
+<div class="math notranslate nohighlight">
+\[|\mathbf{a}| = \sqrt{a_1^2 + a_2^2} \tag{39.2}\]</div>
+<p>Asimismo, la dirección se calcula a través de la función trigonométrica:</p>
+<div class="math notranslate nohighlight">
+\[\tan\theta = \frac{a_2}{a_1} \tag{39.3}\]</div>
+<p>en la cual el cuadrante correspondiente al ángulo <span class="math notranslate nohighlight">\(\theta\)</span> queda determinado por los signos algebraicos de las componentes <span class="math notranslate nohighlight">\(a_1\)</span> y <span class="math notranslate nohighlight">\(a_2\)</span>.</p>
+</section>
+<section id="propiedades-algebraicas-en-coordenadas-cartesianas">
+<h3>Propiedades algebraicas en coordenadas cartesianas<a class="headerlink" href="#propiedades-algebraicas-en-coordenadas-cartesianas" title="Link to this heading"></a></h3>
+<p>Sean los vectores <span class="math notranslate nohighlight">\(\mathbf{a} = a_1\mathbf{i} + a_2\mathbf{j}\)</span> y <span class="math notranslate nohighlight">\(\mathbf{b} = b_1\mathbf{i} + b_2\mathbf{j}\)</span>, se satisfacen las siguientes propiedades fundamentales:</p>
+<table class="docutils align-default" id="id5">
+<caption><span class="caption-text">Propiedades analíticas de los vectores en función de sus componentes</span><a class="headerlink" href="#id5" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Propiedad</p></th>
+<th class="head"><p>Expresión formal</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Igualdad vectorial</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathbf{a} = \mathbf{b} \iff a_1 = b_1 \land a_2 = b_2\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Adición vectorial</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathbf{a} + \mathbf{b} = (a_1 + b_1)\mathbf{i} + (a_2 + b_2)\mathbf{j}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Multiplicación por un escalar</p></td>
+<td><p><span class="math notranslate nohighlight">\(k\mathbf{a} = (ka_1)\mathbf{i} + (ka_2)\mathbf{j}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Sustracción vectorial</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathbf{a} - \mathbf{b} = (a_1 - b_1)\mathbf{i} + (a_2 - b_2)\mathbf{j}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="producto-escalar-o-producto-punto">
+<h2>Producto Escalar (o Producto Punto)<a class="headerlink" href="#producto-escalar-o-producto-punto" title="Link to this heading"></a></h2>
+<p>El producto escalar (también denominado producto punto) entre dos vectores <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> y <span class="math notranslate nohighlight">\(\mathbf{b}\)</span> se define formalmente como:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{a} \cdot \mathbf{b} = |\mathbf{a}| |\mathbf{b}| \cos\theta \tag{39.4}\]</div>
+<p>donde <span class="math notranslate nohighlight">\(\theta\)</span> representa el ángulo menor comprendido entre ambos vectores cuando se sitúan con un origen común. Adicionalmente, se establece la propiedad con el vector nulo:</p>
+<figure class="align-center" id="id6">
+<a class="reference internal image-reference" href="../../../_images/fig39-4.jpg"><img alt="Producto escalar" src="../../../_images/fig39-4.jpg" style="width: 200px; height: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 39-4</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="math notranslate nohighlight">
+\[\mathbf{a} \cdot \mathbf{0} = 0 \cdot \mathbf{a} = 0\]</div>
+</section>
+<section id="propiedades-fundamentales-del-producto-escalar">
+<h2>Propiedades Fundamentales del Producto Escalar<a class="headerlink" href="#propiedades-fundamentales-del-producto-escalar" title="Link to this heading"></a></h2>
+<p>A partir de la definición analítica y geométrica del producto punto, es posible demostrar una serie de propiedades algebraicas de gran utilidad práctica en el cálculo vectorial.</p>
+<table class="docutils align-default" id="id7">
+<caption><span class="caption-text">Propiedades algebraicas del producto escalar</span><a class="headerlink" href="#id7" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Propiedad</p></th>
+<th class="head"><p>Expresión formal</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Ley conmutativa (39.8)</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathbf{a} \cdot \mathbf{b} = \mathbf{b} \cdot \mathbf{a}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Norma y producto escalar (39.9)</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathbf{a} \cdot \mathbf{a} = |\mathbf{a}|^2 \implies |\mathbf{a}| = \sqrt{\mathbf{a} \cdot \mathbf{a}}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Condición de ortogonalidad (39.10)</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathbf{a} \cdot \mathbf{b} = 0\)</span> (siendo <span class="math notranslate nohighlight">\(\mathbf{a} \neq \mathbf{0}\)</span> y <span class="math notranslate nohighlight">\(\mathbf{b} \neq \mathbf{0}\)</span>) implica que <span class="math notranslate nohighlight">\(\mathbf{a} \perp \mathbf{b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Ortogonalidad de vectores unitarios (39.11)</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathbf{i} \cdot \mathbf{i} = \mathbf{j} \cdot \mathbf{j} = 1\)</span> y <span class="math notranslate nohighlight">\(\mathbf{i} \cdot \mathbf{j} = 0\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Producto escalar en componentes (39.12)</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathbf{a} \cdot \mathbf{b} = (a_1\mathbf{i} + a_2\mathbf{j}) \cdot (b_1\mathbf{i} + b_2\mathbf{j}) = a_1b_1 + a_2b_2\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Ley distributiva (39.13)</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathbf{a} \cdot (\mathbf{b} + \mathbf{c}) = \mathbf{a} \cdot \mathbf{b} + \mathbf{a} \cdot \mathbf{c}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Expansión binómica (39.14)</p></td>
+<td><p><span class="math notranslate nohighlight">\((\mathbf{a} + \mathbf{b}) \cdot (\mathbf{c} + \mathbf{d}) = \mathbf{a}\cdot\mathbf{c} + \mathbf{a}\cdot\mathbf{d} + \mathbf{b}\cdot\mathbf{c} + \mathbf{b}\cdot\mathbf{d}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="proyecciones-escalar-y-vectorial">
+<h2>Proyecciones Escalar y Vectorial<a class="headerlink" href="#proyecciones-escalar-y-vectorial" title="Link to this heading"></a></h2>
+<section id="proyeccion-escalar">
+<h3>Proyección escalar<a class="headerlink" href="#proyeccion-escalar" title="Link to this heading"></a></h3>
+<p>La proyección escalar de un vector <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> sobre la dirección de un vector <span class="math notranslate nohighlight">\(\mathbf{b}\)</span> se define formalmente mediante el producto del vector <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> por el vector unitario asociado a <span class="math notranslate nohighlight">\(\mathbf{b}\)</span>. De este modo, la magnitud resultante se expresa como:</p>
+<div class="math notranslate nohighlight">
+\[\text{Proy}_{\mathbf{b}}\,\mathbf{a} = \mathbf{a} \cdot \frac{\mathbf{b}}{|\mathbf{b}|} = |\mathbf{a}|\cos\theta\]</div>
+</section>
+<section id="proyeccion-vectorial">
+<h3>Proyección vectorial<a class="headerlink" href="#proyeccion-vectorial" title="Link to this heading"></a></h3>
+<p>Multiplicando la proyección escalar obtenida por el vector unitario en la dirección de <span class="math notranslate nohighlight">\(\mathbf{b}\)</span>, se define formalmente la proyección vectorial de <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> sobre <span class="math notranslate nohighlight">\(\mathbf{b}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\vec{\text{Proy}}_{\mathbf{b}}\,\mathbf{a} = \left(\mathbf{a} \cdot \frac{\mathbf{b}}{|\mathbf{b}|}\right) \frac{\mathbf{b}}{|\mathbf{b}|}\]</div>
+<figure class="align-center" id="id8">
+<a class="reference internal image-reference" href="../../../_images/fig39-5.jpg"><img alt="Proyección vectorial" src="../../../_images/fig39-5.jpg" style="width: 200px; height: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 39-5</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="derivacion-de-funciones-vectoriales">
+<h2>Derivación de Funciones Vectoriales<a class="headerlink" href="#derivacion-de-funciones-vectoriales" title="Link to this heading"></a></h2>
+<section id="definicion-de-funcion-vectorial">
+<h3>Definición de función vectorial<a class="headerlink" href="#definicion-de-funcion-vectorial" title="Link to this heading"></a></h3>
+<p>Dada una curva en el plano cuyas coordenadas cartesianas se encuentran especificadas por las ecuaciones paramétricas <span class="math notranslate nohighlight">\(x = f(u)\)</span> y <span class="math notranslate nohighlight">\(y = g(u)\)</span> en función de un parámetro escalar <span class="math notranslate nohighlight">\(u\)</span>, se define el vector de posición o radio vector <span class="math notranslate nohighlight">\(\mathbf{r}\)</span> de un punto <span class="math notranslate nohighlight">\(P(x, y)\)</span> sobre la curva como:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{r} = x\mathbf{i} + y\mathbf{j} = f(u)\mathbf{i} + g(u)\mathbf{j}\]</div>
+</section>
+<section id="vector-tangente-y-aplicaciones">
+<h3>Vector tangente y aplicaciones<a class="headerlink" href="#vector-tangente-y-aplicaciones" title="Link to this heading"></a></h3>
+<p>La derivada de la función vectorial respecto al parámetro <span class="math notranslate nohighlight">\(u\)</span> genera un vector tangente a la trayectoria curva. Así, por ejemplo, al evaluar la posición en un punto específico como <span class="math notranslate nohighlight">\(P(3, 4)\)</span>, el radio vector se representa como <span class="math notranslate nohighlight">\(\mathbf{r} = 3\mathbf{i} + 4\mathbf{j}\)</span>.</p>
+</section>
+</section>
+<section id="derivacion-de-funciones-vectoriales-y-vector-tangente-unitario">
+<h2>Derivación de Funciones Vectoriales y Vector Tangente Unitario<a class="headerlink" href="#derivacion-de-funciones-vectoriales-y-vector-tangente-unitario" title="Link to this heading"></a></h2>
+<figure class="align-center" id="id9">
+<a class="reference internal image-reference" href="../../../_images/fig39-6.jpg"><img alt="Derivacion de f vectorial" src="../../../_images/fig39-6.jpg" style="width: 200px; height: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 39-6</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<section id="derivada-de-una-funcion-vectorial">
+<h3>Derivada de una función vectorial<a class="headerlink" href="#derivada-de-una-funcion-vectorial" title="Link to this heading"></a></h3>
+<p>La derivada de la función vectorial <span class="math notranslate nohighlight">\(\mathbf{r}\)</span> con respecto al parámetro escalar <span class="math notranslate nohighlight">\(u\)</span> se define formalmente mediante el límite:</p>
+<div class="math notranslate nohighlight">
+\[\frac{d\mathbf{r}}{du} = \lim_{\Delta u \to 0} \frac{\mathbf{r}(u + \Delta u) - \mathbf{r}(u)}{\Delta u}\]</div>
+<p>Mediante un cálculo directo, esta expresión analítica se desglosa en función de sus componentes rectangulares como:</p>
+<div class="math notranslate nohighlight">
+\[\frac{d\mathbf{r}}{du} = \frac{dx}{du}\mathbf{i} + \frac{dy}{du}\mathbf{j} \quad \tag{39.5}\]</div>
+</section>
+<section id="longitud-de-arco-y-pendiente-de-la-curva">
+<h3>Longitud de arco y pendiente de la curva<a class="headerlink" href="#longitud-de-arco-y-pendiente-de-la-curva" title="Link to this heading"></a></h3>
+<p>Definiendo <span class="math notranslate nohighlight">\(s\)</span> como la longitud de arco medida a lo largo de la curva desde un punto de referencia fijo <span class="math notranslate nohighlight">\(P_0\)</span>, de modo que <span class="math notranslate nohighlight">\(s\)</span> aumenta de manera proporcional a <span class="math notranslate nohighlight">\(u\)</span>.</p>
+<p>Si <span class="math notranslate nohighlight">\(\tau\)</span> representa el ángulo que forma el vector derivada <span class="math notranslate nohighlight">\(\frac{d\mathbf{r}}{du}\)</span> con el semieje positivo del eje <span class="math notranslate nohighlight">\(x\)</span>, la pendiente de la curva en el punto <span class="math notranslate nohighlight">\(P\)</span> se determina mediante la relación:</p>
+<div class="math notranslate nohighlight">
+\[\tan\tau = \frac{dy/du}{dx/du} = \frac{dy}{dx}\]</div>
+<p>Asimismo, el módulo del vector derivada se vincula directamente con la razón de cambio del arco respecto al parámetro mediante la expresión:</p>
+<div class="math notranslate nohighlight">
+\[\left|\frac{d\mathbf{r}}{du}\right| = \sqrt{\left(\frac{dx}{du}\right)^2 + \left(\frac{dy}{du}\right)^2} = \frac{ds}{du} \quad \tag{39.6}\]</div>
+<p>cuya dirección coincide con la recta tangente a la curva en el punto <span class="math notranslate nohighlight">\(P\)</span>.</p>
+</section>
+<section id="vector-tangente-unitario-y-curvatura">
+<h3>Vector tangente unitario y curvatura<a class="headerlink" href="#vector-tangente-unitario-y-curvatura" title="Link to this heading"></a></h3>
+<p>Cuando se adopta la longitud de arco <span class="math notranslate nohighlight">\(s\)</span> como variable escalar independiente, la ecuación (39.5) adopta la forma del vector tangente unitario <span class="math notranslate nohighlight">\(\mathbf{t}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{t} = \frac{d\mathbf{r}}{ds} = \frac{dx}{ds}\mathbf{i} + \frac{dy}{ds}\mathbf{j} \quad \tag{39.7}\]</div>
+<p>La dirección de <span class="math notranslate nohighlight">\(\mathbf{t}\)</span> viene dada por el ángulo <span class="math notranslate nohighlight">\(\tau\)</span>, mientras que su magnitud resulta ser exactamente igual a la unidad:</p>
+<div class="math notranslate nohighlight">
+\[\sqrt{\left(\frac{dx}{ds}\right)^2 + \left(\frac{dy}{ds}\right)^2} = 1\]</div>
+<p>Por consiguiente, <span class="math notranslate nohighlight">\(\mathbf{t}\)</span> se define como un vector tangente unitario en el punto <span class="math notranslate nohighlight">\(P\)</span>. Al ser <span class="math notranslate nohighlight">\(\mathbf{t}\)</span> un vector de magnitud constante, los vectores <span class="math notranslate nohighlight">\(\mathbf{t}\)</span> y <span class="math notranslate nohighlight">\(\frac{d\mathbf{t}}{ds}\)</span> resultan ser ortogonales entre sí. Definiendo <span class="math notranslate nohighlight">\(\mathbf{n}\)</span> como el vector unitario en <span class="math notranslate nohighlight">\(P\)</span> con la dirección de <span class="math notranslate nohighlight">\(\frac{d\mathbf{t}}{ds}\)</span>, la magnitud de esta derivada mide la razón de cambio de la dirección de <span class="math notranslate nohighlight">\(\mathbf{t}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\frac{d\mathbf{t}}{ds} = |\kappa|\mathbf{n} \quad \tag{39.8}\]</div>
+<figure class="align-center" id="id10">
+<a class="reference internal image-reference" href="../../../_images/fig39-7.jpg"><img alt="Vector tangente" src="../../../_images/fig39-7.jpg" style="width: 200px; height: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 39-7</span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<hr class="docutils" />
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><strong>RESUMEN</strong></p>
+</div>
+</section>
+</section>
+<section id="definicion-de-un-vector-en-el-plano">
+<h2>Definición de un Vector en el Plano<a class="headerlink" href="#definicion-de-un-vector-en-el-plano" title="Link to this heading"></a></h2>
+<p>Un vector en el plano bidimensional <span class="math notranslate nohighlight">\(\mathbb{R}^2\)</span> se define como un segmento de recta orientado, caracterizado por su magnitud, dirección y sentido. Dados dos puntos <span class="math notranslate nohighlight">\(A(x_1, y_1)\)</span> y <span class="math notranslate nohighlight">\(B(x_2, y_2)\)</span>, el vector representado por <span class="math notranslate nohighlight">\(\vec{v} = \vec{AB}\)</span> viene expresado por sus componentes cartesianas:</p>
+<div class="math notranslate nohighlight">
+\[\vec{v} = (x_2 - x_1, y_2 - y_1)\]</div>
+</section>
+<section id="operaciones-con-vectores">
+<h2>Operaciones con Vectores<a class="headerlink" href="#operaciones-con-vectores" title="Link to this heading"></a></h2>
+<section id="suma-de-vectores">
+<h3>Suma de vectores<a class="headerlink" href="#suma-de-vectores" title="Link to this heading"></a></h3>
+<p>Dados dos vectores <span class="math notranslate nohighlight">\(\vec{u} = (u_1, u_2)\)</span> y <span class="math notranslate nohighlight">\(\vec{v} = (v_1, v_2)\)</span>, la suma componente a componente se define formalmente como:</p>
+<div class="math notranslate nohighlight">
+\[\vec{u} + \vec{v} = (u_1 + v_1, u_2 + v_2)\]</div>
+</section>
+<section id="propiedades-de-los-vectores">
+<h3>Propiedades de los vectores<a class="headerlink" href="#propiedades-de-los-vectores" title="Link to this heading"></a></h3>
+<table class="docutils align-default" id="id11">
+<caption><span class="caption-text">Propiedades principales de las operaciones vectoriales</span><a class="headerlink" href="#id11" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Propiedad</p></th>
+<th class="head"><p>Expresión</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Conmutativa</p></td>
+<td><p><span class="math notranslate nohighlight">\(\vec{u} + \vec{v} = \vec{v} + \vec{u}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Asociativa</p></td>
+<td><p><span class="math notranslate nohighlight">\((\vec{u} + \vec{v}) + \vec{w} = \vec{u} + (\vec{v} + \vec{w})\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Módulo de un vector</p></td>
+<td><p><span class="math notranslate nohighlight">\(\|\vec{v}\| = \sqrt{v_1^2 + v_2^2}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="capitulo-38.html" class="btn btn-neutral float-left" title="Capítulo 38 - Curvatura" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="capitulo-40.html" class="btn btn-neutral float-right" title="Capítulo 40 - Movimiento curvilíneo" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Raul Vilchez.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

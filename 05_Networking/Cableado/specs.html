@@ -1,0 +1,188 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Especificaciones de componentes &mdash; TecnicoSistemas (v2.2.0) 2.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=193045fc" />
+
+  
+    <link rel="shortcut icon" href="../../_static/simulation.png"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/js/theme.js?v=0e654b99"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Directrices de Instalación Física y Apantallamiento" href="procedimiento.html" />
+    <link rel="prev" title="Análisis de la topología" href="preambulo.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+  <div class="wy-side-nav-search" style="background: #2980B9">
+    <a href="https://raulvilchez.org/" class="icon icon-home" title="Técnico de Sistemas">TécnicoSistemas</a>
+
+    <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" />
+    </form>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../99_General/Hub/academico/index.html">Técnico Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../99_General/Hub/profesional/index.html">Sistema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../99_General/Hub/desarrollo/index.html">Development</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../01_Hardware/index.html">Índice de Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../02_Kernel/index.html">Kernel documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../03_Operating_Systems/index.html">Índice de Sistemas Operativos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../04_System_Administration/index.html">Índice de Administración de Sistemas</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Índice de Redes</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../index.html#networking">Networking</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html#infraestructura-de-red">Infraestructura de Red</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="index.html">Cableado Cat-6</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="preambulo.html">Análisis de la topología</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Especificaciones de componentes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="procedimiento.html">Directrices de Instalación Física y Apantallamiento</a></li>
+<li class="toctree-l4"><a class="reference internal" href="certificacion.html">Pruebas de Certificación y Protocolo de Validación</a></li>
+<li class="toctree-l4"><a class="reference internal" href="consideraciones.html">Consideraciones Operativas y de Mantenimiento</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../index.html#redes-lan">Redes LAN</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../06_Software_and_Applications/index.html">Índice de Software, Aplicaciones y Supuestos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../07_Development/index.html">Índice de Desarrollo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../99_General/miscellaneous/index.html">Unordered Topics</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../99_General/siglas.html">Siglas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Release Notes &amp; Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">TecnicoSistemas (v2.2.0)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Índice de Redes</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Cableado Cat-6</a></li>
+      <li class="breadcrumb-item active">Especificaciones de componentes</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/05_Networking/Cableado/specs.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="especificaciones-de-componentes">
+<h1>Especificaciones de componentes<a class="headerlink" href="#especificaciones-de-componentes" title="Link to this heading"></a></h1>
+<section id="derivacion-activa-mediante-mini-switch-y-conectores-blindados">
+<h2>Derivación Activa mediante Mini Switch y Conectores Blindados<a class="headerlink" href="#derivacion-activa-mediante-mini-switch-y-conectores-blindados" title="Link to this heading"></a></h2>
+<p>Este documento detalla la especificación técnica adoptada para la resolución del nudo de confluencia en “Y” dentro de la caja de registro empotrada, fundamentada en la implementación de una arquitectura de derivación activa.</p>
+<section id="justificacion-tecnica">
+<h3>Justificación técnica<a class="headerlink" href="#justificacion-tecnica" title="Link to this heading"></a></h3>
+<p>En una infraestructura de red de categoría 6 con cableado apantallado (FTP/STP), la unión física de múltiples segmentos de cable no puede resolverse mediante empalmes directos de los hilos ni mediante regletas de derivación pasiva en paralelo. Dicha práctica altera de forma crítica la impedancia característica del medio de transmisión, introduciendo ondas estacionarias, atenuación severa y diafonía inaceptable para protocolos de alta velocidad.</p>
+<p>Para solventar la confluencia de tres extremos de cable en un espacio confinado sin comprometer el rendimiento del enlace, se descartan los repartidores pasivos y se adopta un esquema de <strong>conmutación activa</strong>, el cual aísla eléctricamente cada uno de los segmentos y regenera la señal digital de manera íntegra.</p>
+</section>
+<section id="componentes-del-sistema-de-derivacion-activa">
+<h3>Componentes del Sistema de Derivación Activa<a class="headerlink" href="#componentes-del-sistema-de-derivacion-activa" title="Link to this heading"></a></h3>
+<p>La solución se compone de dos elementos hardware principales seleccionados por sus características técnicas y su factor de forma optimizado para espacios reducidos:</p>
+<ul class="simple">
+<li><p><strong>Mini Switch Ethernet Gigabit de 5 Puertos (Chasis Metálico):</strong></p></li>
+<li><p>Dispositivo conmutador de red de formato ultracompacto diseñado para integrarse en cajas de registro o cuadros de distribución secundarios.</p></li>
+<li><p>Incorpora un chasis metálico robusto que actúa como pantalla protectora frente a interferencias electromagnéticas externas y permite una correcta disipación térmica por conducción.</p></li>
+<li><p>Dispone de puertos RJ45 blindados integrados en la propia estructura del switch, asegurando la continuidad galvánica del apantallamiento de todo el sistema.</p></li>
+<li><p><strong>Conectores RJ45 Macho Blindados (Cat-6 FTP/STP):</strong></p></li>
+<li><p>Conectores de alta gama con cuerpo exterior recubierto de aleación metálica.</p></li>
+<li><p>Incluyen una pestaña o abrazadera posterior diseñada para realizar una fijación mecánica y eléctrica directa sobre la malla de aluminio y el hilo de drenaje del cable Cat-6, garantizando que el apantallamiento del cable permanezca cerrado perimetralmente hasta la entrada del puerto del switch.</p></li>
+</ul>
+</section>
+<section id="esquema-de-interconexion-y-gestion-de-malla">
+<h3>Esquema de Interconexión y Gestión de Malla<a class="headerlink" href="#esquema-de-interconexion-y-gestion-de-malla" title="Link to this heading"></a></h3>
+<p>El despliegue de los elementos dentro de la caja de registro obedece a las siguientes directrices de montaje:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parámetro / Componente</p></th>
+<th class="head"><p>Especificación de Diseño</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Topología Lógica</strong></p></td>
+<td><p>Estructura de estrella centrada en el mini switch activo, permitiendo comunicación simultánea a velocidad Gigabit entre los tres extremos.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Continuidad del Blindaje</strong></p></td>
+<td><p>Las mallas de aluminio y hilos de drenaje de los tres cables Cat-6 se crimpan firmemente a las carcasas metálicas de sus respectivos conectores RJ45, cerrando el circuito de apantallamiento a través del chasis del switch.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Adaptación Espacial</strong></p></td>
+<td><p>Orientación de los radios de curvatura del cableado respetando los límites normativos del estándar Cat-6 para evitar estrangulamientos en la caja de registro empotrada.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="preambulo.html" class="btn btn-neutral float-left" title="Análisis de la topología" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="procedimiento.html" class="btn btn-neutral float-right" title="Directrices de Instalación Física y Apantallamiento" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Raul Vilchez.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,547 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capítulo 42 - Sucesiones infinitas &mdash; TecnicoSistemas (v2.2.0) 2.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=193045fc" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/simulation.png"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../../_static/js/theme.js?v=0e654b99"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Capítulo 43 - Series infinitas" href="capitulo-43.html" />
+    <link rel="prev" title="Capítulo 41 - Coordenadas polares" href="capitulo-41.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+  <div class="wy-side-nav-search" style="background: #2980B9">
+    <a href="https://raulvilchez.org/" class="icon icon-home" title="Técnico de Sistemas">TécnicoSistemas</a>
+
+    <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" />
+    </form>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/academico/index.html">Técnico Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/profesional/index.html">Sistema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/desarrollo/index.html">Development</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../01_Hardware/index.html">Índice de Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../02_Kernel/index.html">Kernel documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../03_Operating_Systems/index.html">Índice de Sistemas Operativos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../04_System_Administration/index.html">Índice de Administración de Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../05_Networking/index.html">Índice de Redes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../06_Software_and_Applications/index.html">Índice de Software, Aplicaciones y Supuestos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../07_Development/index.html">Índice de Desarrollo</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Unordered Topics</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../gitTrackNoStage.html">Tracking Untracked Files Without Staging Them</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gitSplitHunks.html">Splitting Files into Smaller Hunks for Staging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stagedLogs.html">Viewing the Log of Staged Changes in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stashedTask.html">Viewing Stashed Changes in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stashingFiles.html">Stashing Files Independently in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gitIssue.html">How to Open a GitHub Issue for LTP Kernel Headers Problem</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Herramientas de Graficación y Maths</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="index.html#calculo">Cálculo</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="capitulo-1.html">Capítulo 1 - Sistemas de coordenadas lineales. Valor absoluto. Desigualdades</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-2.html">Capítulo 2 - Sistemas de coordenadas rectangulares</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-3.html">Capítulo 3 - Rectas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-4.html">Capítulo 4 - Círculos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-5.html">Capítulo 5 - Ecuaciones y sus gráficas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-6.html">Capítulo 6 - Funciones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-7.html">Capítulo 7 - Límites</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-8.html">Capítulo 8 - Continuidad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-9.html">Capítulo 9 - La derivada</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-10.html">Capítulo 10 - Reglas para derivar funciones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-11.html">Capítulo 11 - Derivación implícita</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-12.html">Capítulo 12 - Rectas tangentes y normales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-13.html">Capítulo 13 - Teorema del valor medio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-14.html">Capítulo 14 - Valores máximos y mínimos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-15.html">Capítulo 15 - Dibujo de curvas. Concavidad. Simetría</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-16.html">Capítulo 16 - Repaso de Trigonometría</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-17.html">Capítulo 17 - Derivación de funciones trigonométricas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-18.html">Capítulo 18 - Funciones trigonométricas inversas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-19.html">Capítulo 19 - Movimiento rectilíneo y circular</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-20.html">Capítulo 20 - Razones o tasas de cambio relacionadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-21.html">Capítulo 21 - Diferenciales. Método de Newton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-22.html">Capítulo 22 - Antiderivadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-23.html">Capítulo 23 - La integral definida. Área bajo una curva</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-24.html">Capítulo 24 - Teorema fundamental del cálculo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-25.html">Capítulo 25 - El logaritmo natural</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-26.html">Capítulo 26 - Funciones exponenciales y logarítmicas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-27.html">Capítulo 27 - Regla de L’Hôpital</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-28.html">Capítulo 28 - Crecimiento y decrecimiento exponencial</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-29.html">Capítulo 29 - Área y longitud de arco</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-30.html">Capítulo 30 - Aplicaciones de integración II: Volumen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-31.html">Capítulo 31 - Técnicas de integración I: Integración por partes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-32.html">Capítulo 32 - Técnicas de integración II</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-33.html">Capítulo 33 - Técnicas de integración III: Fracciones parciales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-34.html">Capítulo 34 - Sustituciones misceláneas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-35.html">Capítulo 35 - Integrales impropias</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-36.html">Capítulo 36 - Área de una superficie de revolución</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-37.html">Capítulo 37 - Representación paramétrica de curvas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-38.html">Capítulo 38 - Curvatura</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-39.html">Capítulo 39 - Vectores en un plano</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-40.html">Capítulo 40 - Movimiento curvilíneo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-41.html">Capítulo 41 - Coordenadas polares</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Capítulo 42 - Sucesiones infinitas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-43.html">Capítulo 43 - Series infinitas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-44.html">Capítulo 44 - Series con términos positivos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-45.html">Capítulo 45 - Series alternadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-46.html">Capítulo 46 - Series de potencias</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-47.html">Capítulo 47 - Series de Taylor y Maclaurin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-48.html">Capítulo 48 - Derivadas parciales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-49.html">Capítulo 49 - Diferencial total y diferenciabilidad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-50.html">Capítulo 50 - Vectores en el espacio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-51.html">Capítulo 51 - Superficies y curvas en el espacio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-52.html">Capítulo 52 - Derivadas direccionales. Valores máximo y mínimo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-53.html">Capítulo 53 - Derivación e integración de vectores</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-54.html">Capítulo 54 - Integrales dobles e iteradas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-55.html">Capítulo 55 - Centroides y momentos de inercia de áreas planas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-56.html">Capítulo 56 - Integración doble aplicada al volumen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-57.html">Capítulo 57 - Integrales triples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-58.html">Capítulo 58 - Masas de densidad variable</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-59.html">Capítulo 59 - Ecuaciones diferenciales de primer y sefundo orden</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Ejercicios/index.html">Ejercicios</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simbolos.html">Símbolos matemáticos</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#contenidos-de-la-seccion">Contenidos de la Sección</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../aws-overview.html">AWS (Amazon Web Services)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mailDrafts.html">Saving Draft Emails with the <code class="docutils literal notranslate"><span class="pre">mail</span></code> Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mailCmds.html">Linux Mail Command Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pathTruncator.html">Integrating Path Truncation into Read the Docs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../regexNotation.html">REGEX notation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_diffCounter.html">How to Get a Resumed (Counter) Output Using <code class="docutils literal notranslate"><span class="pre">diff</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verticalS.html">Vertical Space in reStructuredText</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeToLog.html">What Happens When You Pipe a Build Process to <code class="docutils literal notranslate"><span class="pre">less</span></code>: Processor Impact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardening-timedate-summary.html">Network Debugging Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardening-timedate.html">Network Connectivity Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../keyboard_debug.html">Debugging Linux Keyboard Ctrl Key Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../commitTypes.html">Tipos de Commits Estándar</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../siglas.html">Siglas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../changelog.html">Release Notes &amp; Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">TecnicoSistemas (v2.2.0)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Unordered Topics</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Herramientas de Graficación y Maths</a></li>
+      <li class="breadcrumb-item active">Capítulo 42 - Sucesiones infinitas</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/99_General/miscellaneous/Maths/capitulo-42.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="capitulo-42-sucesiones-infinitas">
+<h1>Capítulo 42 - Sucesiones infinitas<a class="headerlink" href="#capitulo-42-sucesiones-infinitas" title="Link to this heading"></a></h1>
+<section id="sucesiones-infinitas">
+<h2>Sucesiones Infinitas<a class="headerlink" href="#sucesiones-infinitas" title="Link to this heading"></a></h2>
+<p>Una <strong>sucesión infinita</strong> <span class="math notranslate nohighlight">\(\langle s_n \rangle\)</span> es una función cuyo dominio es el conjunto de los números enteros positivos. El término <span class="math notranslate nohighlight">\(s_n\)</span> representa el valor de dicha función para un entero dado <span class="math notranslate nohighlight">\(n\)</span>. Habitualmente, una sucesión se denota indicando sus primeros términos <span class="math notranslate nohighlight">\(s_1, s_2, s_3, \dots, s_n, \dots\)</span>. En este contexto, se considerarán únicamente sucesiones cuyos términos <span class="math notranslate nohighlight">\(s_n\)</span> sean números reales.</p>
+<section id="ejemplo-1">
+<h3>EJEMPLO 1<a class="headerlink" href="#ejemplo-1" title="Link to this heading"></a></h3>
+<p>A continuación se presentan varios ejemplos de sucesiones infinitas junto con su representación por extensión:</p>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-text">Ejemplos de sucesiones infinitas</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Término general <span class="math notranslate nohighlight">\(s_n\)</span></p></th>
+<th class="head"><p>Términos de la sucesión</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\left\langle \frac{1}{n} \right\rangle\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1, \frac{1}{2}, \frac{1}{3}, \dots, \frac{1}{n}, \dots\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\left\langle \left(\frac{1}{2}\right)^n \right\rangle\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \dots, \frac{1}{2^n}, \dots\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\langle n^2 \rangle\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1, 4, 9, 16, \dots, n^2, \dots\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\langle 2n \rangle\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(2, 4, 6, 8, \dots, 2n, \dots\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\langle 2n - 1 \rangle\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1, 3, 5, 7, \dots, 2n - 1, \dots\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="limite-de-una-sucesion">
+<h2>Límite de una Sucesión<a class="headerlink" href="#limite-de-una-sucesion" title="Link to this heading"></a></h2>
+<p>Dada una sucesión infinita <span class="math notranslate nohighlight">\(\langle s_n \rangle\)</span> y un número real <span class="math notranslate nohighlight">\(L\)</span>, se dice que:</p>
+<div class="math notranslate nohighlight">
+\[\lim_{n \to +\infty} s_n = L\]</div>
+<p>si el término general <span class="math notranslate nohighlight">\(s_n\)</span> se aproxima arbitrariamente a <span class="math notranslate nohighlight">\(L\)</span> cuando <span class="math notranslate nohighlight">\(n\)</span> crece sin límite.</p>
+<section id="definicion-formal-de-limite">
+<h3>Definición formal de límite<a class="headerlink" href="#definicion-formal-de-limite" title="Link to this heading"></a></h3>
+<p>Desde un punto de vista riguroso, la expresión <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} s_n = L\)</span> establece que para todo número real positivo <span class="math notranslate nohighlight">\(\epsilon &gt; 0\)</span>, existe un número entero positivo <span class="math notranslate nohighlight">\(n_0\)</span> tal que, siempre que <span class="math notranslate nohighlight">\(n \ge n_0\)</span>, se satisface la desigualdad:</p>
+<div class="math notranslate nohighlight">
+\[|s_n - L| &lt; \epsilon\]</div>
+<section id="interpretacion-geometrica">
+<h4>Interpretación geométrica<a class="headerlink" href="#interpretacion-geometrica" title="Link to this heading"></a></h4>
+<p>Geométricamente, al ubicar los términos <span class="math notranslate nohighlight">\(s_1, s_2, s_3, \dots\)</span> sobre una recta numérica coordinada, fijado un valor <span class="math notranslate nohighlight">\(\epsilon &gt; 0\)</span>, los puntos <span class="math notranslate nohighlight">\(L - \epsilon\)</span>, <span class="math notranslate nohighlight">\(L\)</span> y <span class="math notranslate nohighlight">\(L + \epsilon\)</span> delimitan un entorno alrededor de <span class="math notranslate nohighlight">\(L\)</span>. La existencia del límite garantiza que existe un índice <span class="math notranslate nohighlight">\(n_0\)</span> a partir del cual el término <span class="math notranslate nohighlight">\(s_{n_0}\)</span> y todos los términos subsiguientes (<span class="math notranslate nohighlight">\(s_{n_0+1}, s_{n_0+2}, \dots\)</span>) quedan contenidos estrictamente dentro del intervalo abierto <span class="math notranslate nohighlight">\((L - \epsilon, L + \epsilon)\)</span>.</p>
+<figure class="align-right">
+<a class="reference internal image-reference" href="../../../_images/fig42-1.svg"><img alt="Puntos ejemplo uno" src="../../../_images/fig42-1.svg" style="width: 1000px; height: 300px;" />
+</a>
+</figure>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>… no importa cuánto acerquemos los extremos al centro <span class="math notranslate nohighlight">\(L\)</span> (es decir, por pequeño que sea el número positivo <span class="math notranslate nohighlight">\(\epsilon\)</span> que elijamos), siempre podremos encontrar un índice <span class="math notranslate nohighlight">\(n_0\)</span> a partir del cual todos los términos <span class="math notranslate nohighlight">\(s_n\)</span> de la sucesión queden atrapados dentro de ese intervalo cada vez más estrecho.</p>
+</div>
+</section>
+</section>
+</section>
+<section id="convergencia-y-divergencia">
+<h2>Convergencia y Divergencia<a class="headerlink" href="#convergencia-y-divergencia" title="Link to this heading"></a></h2>
+<p>Si <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} s_n = L\)</span>, se dice que la sucesión <span class="math notranslate nohighlight">\(\langle s_n \rangle\)</span> <strong>converge</strong> a <span class="math notranslate nohighlight">\(L\)</span>. Si existe un número <span class="math notranslate nohighlight">\(L\)</span> tal que <span class="math notranslate nohighlight">\(\langle s_n \rangle\)</span> converge a <span class="math notranslate nohighlight">\(L\)</span>, entonces se dice que <span class="math notranslate nohighlight">\(\langle s_n \rangle\)</span> es <strong>convergente</strong>. Cuando <span class="math notranslate nohighlight">\(\langle s_n \rangle\)</span> no es convergente, se dice que es <strong>divergente</strong>.</p>
+<section id="ejemplo-2">
+<h3>EJEMPLO 2<a class="headerlink" href="#ejemplo-2" title="Link to this heading"></a></h3>
+<p>La sucesión <span class="math notranslate nohighlight">\(\left\langle \frac{1}{n} \right\rangle\)</span> es convergente, porque:</p>
+<div class="math notranslate nohighlight">
+\[\lim_{n \to +\infty} \frac{1}{n} = 0\]</div>
+<p>Para comprobarlo, se observa que <span class="math notranslate nohighlight">\(1/n\)</span> puede aproximarse arbitrariamente a <span class="math notranslate nohighlight">\(0\)</span> haciendo a <span class="math notranslate nohighlight">\(n\)</span> lo suficientemente grande. Esto se explica al observar que <span class="math notranslate nohighlight">\(1/10 = 0.1\)</span>, <span class="math notranslate nohighlight">\(1/100 = 0.01\)</span>, <span class="math notranslate nohighlight">\(1/1000 = 0.001\)</span>, y así sucesivamente.</p>
+<p>Para verificar que la definición precisa se satisface, sea <span class="math notranslate nohighlight">\(\epsilon\)</span> un número positivo cualquiera. Se toma <span class="math notranslate nohighlight">\(n_0\)</span> como el entero positivo más pequeño mayor que <span class="math notranslate nohighlight">\(1/\epsilon\)</span>. Entonces <span class="math notranslate nohighlight">\(1/\epsilon &lt; n_0\)</span>. Por tanto, si <span class="math notranslate nohighlight">\(n \ge n_0\)</span>, entonces <span class="math notranslate nohighlight">\(n &gt; 1/\epsilon\)</span> y, por tanto, <span class="math notranslate nohighlight">\(1/n &lt; \epsilon\)</span>. Así pues, si <span class="math notranslate nohighlight">\(n \ge n_0\)</span>, <span class="math notranslate nohighlight">\(|1/n - 0| &lt; \epsilon\)</span>. Esto comprueba que:</p>
+<div class="math notranslate nohighlight">
+\[\lim_{n \to +\infty} \frac{1}{n} = 0\]</div>
+</section>
+<section id="ejemplo-3">
+<h3>EJEMPLO 3<a class="headerlink" href="#ejemplo-3" title="Link to this heading"></a></h3>
+<p><span class="math notranslate nohighlight">\(\langle 2n \rangle\)</span> es una sucesión divergente, como <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} 2n \neq L\)</span> para cada número real <span class="math notranslate nohighlight">\(L\)</span>. De hecho, <span class="math notranslate nohighlight">\(2n\)</span> aumenta arbitrariamente cuando <span class="math notranslate nohighlight">\(n\)</span> crece.</p>
+</section>
+</section>
+<section id="divergencia-al-infinito">
+<h2>Divergencia al Infinito<a class="headerlink" href="#divergencia-al-infinito" title="Link to this heading"></a></h2>
+<p>Se escribe <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} s_n = +\infty\)</span> si <span class="math notranslate nohighlight">\(s_n\)</span> se vuelve arbitrariamente grande cuando <span class="math notranslate nohighlight">\(n\)</span> crece. En tal caso, se dice que <span class="math notranslate nohighlight">\(\langle s_n \rangle\)</span> <strong>diverge a</strong> <span class="math notranslate nohighlight">\(+\infty\)</span>. Más exactamente, <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} s_n = +\infty\)</span> si y sólo si, para cualquier número <span class="math notranslate nohighlight">\(c\)</span>, sin importar cuán grande es, existe un entero positivo <span class="math notranslate nohighlight">\(n_0\)</span> tal que, cuando <span class="math notranslate nohighlight">\(n \ge n_0\)</span>, se tiene que <span class="math notranslate nohighlight">\(s_n &gt; c\)</span>.</p>
+<p>De igual forma, se escribe <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} s_n = -\infty\)</span> si <span class="math notranslate nohighlight">\(s_n\)</span> se vuelve arbitrariamente pequeño cuando <span class="math notranslate nohighlight">\(n\)</span> crece. En tal caso, se dice que <span class="math notranslate nohighlight">\(\langle s_n \rangle\)</span> <strong>diverge a</strong> <span class="math notranslate nohighlight">\(-\infty\)</span>. Más exactamente, <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} s_n = -\infty\)</span> si y sólo si, para cualquier número <span class="math notranslate nohighlight">\(c\)</span>, sin importar cuán pequeño sea, existe un entero positivo <span class="math notranslate nohighlight">\(n_0\)</span> tal que, cuando <span class="math notranslate nohighlight">\(n \ge n_0\)</span>, se tiene que <span class="math notranslate nohighlight">\(s_n &lt; c\)</span>.</p>
+<p>Se escribirá <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} s_n = \infty\)</span> si <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} |s_n| = +\infty\)</span>; es decir, la magnitud de <span class="math notranslate nohighlight">\(s_n\)</span> crece arbitrariamente cuando <span class="math notranslate nohighlight">\(n\)</span> crece.</p>
+<section id="ejemplo-4">
+<h3>EJEMPLO 4<a class="headerlink" href="#ejemplo-4" title="Link to this heading"></a></h3>
+<div class="math notranslate nohighlight">
+\[\text{(a)} \lim_{n \to +\infty} 2n = +\infty\]</div>
+<div class="math notranslate nohighlight">
+\[\text{(b)} \lim_{n \to +\infty} (1 - n^2) = -\infty\]</div>
+<div class="math notranslate nohighlight">
+\[\text{(c)} \lim_{n \to +\infty} (-1)^n (n^2) = \infty\]</div>
+<p>Se observa que en el caso (c), la sucesión no converge ni a <span class="math notranslate nohighlight">\(+\infty\)</span> ni a <span class="math notranslate nohighlight">\(-\infty\)</span>.</p>
+</section>
+<section id="ejemplo-5">
+<h3>EJEMPLO 5<a class="headerlink" href="#ejemplo-5" title="Link to this heading"></a></h3>
+<p>La sucesión <span class="math notranslate nohighlight">\(\langle (-1)^n \rangle\)</span> es divergente, pero no diverge ni a <span class="math notranslate nohighlight">\(+\infty\)</span>, ni a <span class="math notranslate nohighlight">\(-\infty\)</span>, ni a <span class="math notranslate nohighlight">\(\infty\)</span>. Sus valores oscilan entre <span class="math notranslate nohighlight">\(1\)</span> y <span class="math notranslate nohighlight">\(-1\)</span>.</p>
+</section>
+</section>
+<section id="sucesiones-acotadas">
+<h2>Sucesiones Acotadas<a class="headerlink" href="#sucesiones-acotadas" title="Link to this heading"></a></h2>
+<p>Se dice que una sucesión <span class="math notranslate nohighlight">\(\langle s_n \rangle\)</span> está <strong>acotada por encima</strong> si existe un número <span class="math notranslate nohighlight">\(c\)</span> tal que <span class="math notranslate nohighlight">\(s_n \le c\)</span> para todo <span class="math notranslate nohighlight">\(n\)</span>. Se entiende que <span class="math notranslate nohighlight">\(\langle s_n \rangle\)</span> está <strong>acotada por debajo</strong> si existe un número <span class="math notranslate nohighlight">\(b\)</span> tal que <span class="math notranslate nohighlight">\(b \le s_n\)</span> para todo <span class="math notranslate nohighlight">\(n\)</span>.</p>
+<p>Se dice que una sucesión <span class="math notranslate nohighlight">\(\langle s_n \rangle\)</span> está <strong>acotada</strong> (limitada) si está acotada tanto por encima como por debajo. Es claro que una sucesión <span class="math notranslate nohighlight">\(\langle s_n \rangle\)</span> está acotada si y sólo si existe un número <span class="math notranslate nohighlight">\(d\)</span> tal que <span class="math notranslate nohighlight">\(|s_n| \le d\)</span> para todo <span class="math notranslate nohighlight">\(n\)</span>.</p>
+<section id="ejemplo-6">
+<h3>EJEMPLO 6<a class="headerlink" href="#ejemplo-6" title="Link to this heading"></a></h3>
+<ol class="loweralpha simple">
+<li><p>La sucesión <span class="math notranslate nohighlight">\(\langle 2n \rangle\)</span> está acotada por debajo (por ejemplo, por <span class="math notranslate nohighlight">\(0\)</span>), pero no está acotada por encima.</p></li>
+<li><p>La sucesión <span class="math notranslate nohighlight">\(\langle (-1)^n \rangle\)</span> está acotada. Se observa que <span class="math notranslate nohighlight">\(\langle (-1)^n \rangle\)</span> es <span class="math notranslate nohighlight">\(-1, 1, -1, 1, \dots\)</span>, entonces <span class="math notranslate nohighlight">\(|(-1)^n| \le 1\)</span> para todo <span class="math notranslate nohighlight">\(n\)</span>.</p></li>
+</ol>
+</section>
+</section>
+<section id="propiedades-aritmeticas-de-los-limites">
+<h2>Propiedades Aritméticas de los Límites<a class="headerlink" href="#propiedades-aritmeticas-de-los-limites" title="Link to this heading"></a></h2>
+<p>Las operaciones aritméticas estándar sobre sucesiones convergentes dan sucesiones convergentes.</p>
+<section id="teorema-42-1">
+<h3>Teorema 42.1<a class="headerlink" href="#teorema-42-1" title="Link to this heading"></a></h3>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Toda sucesión convergente es acotada.</p>
+</div>
+<p>Ver una demostración en el problema 5.</p>
+<p>El recíproco del Teorema 42.1 es falso. Por ejemplo, la sucesión <span class="math notranslate nohighlight">\(\langle (-1)^n \rangle\)</span> es acotada pero no convergente, como lo demuestran los siguientes resultados intuitivamente evidentes.</p>
+</section>
+<section id="teorema-42-2">
+<h3>Teorema 42.2<a class="headerlink" href="#teorema-42-2" title="Link to this heading"></a></h3>
+<p>Se asume que <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} s_n = c\)</span> y <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} t_n = d\)</span>. Entonces:</p>
+<ol class="loweralpha simple">
+<li><p><span class="math notranslate nohighlight">\(\lim_{n \to +\infty} k = k\)</span>, donde <span class="math notranslate nohighlight">\(k\)</span> es una constante.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\lim_{n \to +\infty} k s_n = k c\)</span>, donde <span class="math notranslate nohighlight">\(k\)</span> es una constante.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\lim_{n \to +\infty} (s_n + t_n) = c + d\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\lim_{n \to +\infty} (s_n - t_n) = c - d\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\lim_{n \to +\infty} (s_n t_n) = c d\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\lim_{n \to +\infty} (s_n / t_n) = c / d\)</span>, siempre y cuando <span class="math notranslate nohighlight">\(d \neq 0\)</span> y <span class="math notranslate nohighlight">\(t_n \neq 0\)</span> para todo <span class="math notranslate nohighlight">\(n\)</span>.</p></li>
+</ol>
+<p>Para las demostraciones de las partes (c) y (e), ver el problema 10. Los siguientes hechos sobre sucesiones son intuitivamente claros.</p>
+</section>
+<section id="teorema-42-3">
+<h3>Teorema 42.3<a class="headerlink" href="#teorema-42-3" title="Link to this heading"></a></h3>
+<p>Si <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} s_n = \infty\)</span> y <span class="math notranslate nohighlight">\(s_n \neq 0\)</span> para todo <span class="math notranslate nohighlight">\(n\)</span>, entonces:</p>
+<div class="math notranslate nohighlight">
+\[\lim_{n \to +\infty} \frac{1}{s_n} = 0\]</div>
+<p>Para una demostración, ver el problema 7.</p>
+</section>
+<section id="teorema-42-4">
+<h3>Teorema 42.4<a class="headerlink" href="#teorema-42-4" title="Link to this heading"></a></h3>
+<ol class="loweralpha simple">
+<li><p>Si <span class="math notranslate nohighlight">\(|a| &gt; 1\)</span>, entonces <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} a^n = \infty\)</span>. En particular, si <span class="math notranslate nohighlight">\(a &gt; 1\)</span>, entonces <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} a^n = +\infty\)</span>.</p></li>
+<li><p>Si <span class="math notranslate nohighlight">\(|r| &lt; 1\)</span>, entonces <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} r^n = 0\)</span>.</p></li>
+</ol>
+<p>Ver las demostraciones en el problema 8.</p>
+</section>
+<section id="teorema-42-5-teorema-del-sandwich-o-teorema-de-intercalacion">
+<h3>Teorema 42.5 (Teorema del Sándwich o Teorema de Intercalación)<a class="headerlink" href="#teorema-42-5-teorema-del-sandwich-o-teorema-de-intercalacion" title="Link to this heading"></a></h3>
+<p>Si <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} s_n = L = \lim_{n \to +\infty} u_n\)</span> y existe un entero <span class="math notranslate nohighlight">\(m\)</span> tal que <span class="math notranslate nohighlight">\(s_n \le t_n \le u_n\)</span> para todo <span class="math notranslate nohighlight">\(n \ge m\)</span>, entonces:</p>
+<div class="math notranslate nohighlight">
+\[\lim_{n \to +\infty} t_n = L\]</div>
+<p>Para una demostración, ver el problema 11.</p>
+</section>
+<section id="corolario-42-6">
+<h3>Corolario 42.6<a class="headerlink" href="#corolario-42-6" title="Link to this heading"></a></h3>
+<p>Si <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} u_n = 0\)</span> y existe un entero <span class="math notranslate nohighlight">\(m\)</span> tal que <span class="math notranslate nohighlight">\(|t_n| \le |u_n|\)</span> para todo <span class="math notranslate nohighlight">\(n \ge m\)</span>, entonces <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} t_n = 0\)</span>.</p>
+<p>Esta es una consecuencia del Teorema 42.5 y el hecho de que <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} a_n = 0\)</span> equivale a <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} |a_n| = 0\)</span>.</p>
+</section>
+<section id="ejemplo-7">
+<h3>EJEMPLO 7<a class="headerlink" href="#ejemplo-7" title="Link to this heading"></a></h3>
+<p>Demostración del límite:</p>
+<div class="math notranslate nohighlight">
+\[\lim_{n \to +\infty} \frac{(-1)^n}{n^2} = 0\]</div>
+<p>Para comprobarlo, se utiliza el Corolario 42.6 observando que:</p>
+<div class="math notranslate nohighlight">
+\[\left| \frac{(-1)^n}{n^2} \right| \le \frac{1}{n}\]</div>
+<p>y dado que <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} \frac{1}{n} = 0\)</span>.</p>
+</section>
+<section id="teorema-42-7">
+<h3>Teorema 42.7<a class="headerlink" href="#teorema-42-7" title="Link to this heading"></a></h3>
+<p>Se asume que <span class="math notranslate nohighlight">\(f\)</span> es una función continua en <span class="math notranslate nohighlight">\(c\)</span>, y se asume que <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} s_n = c\)</span>, donde todos los términos <span class="math notranslate nohighlight">\(s_n\)</span> están en el dominio de <span class="math notranslate nohighlight">\(f\)</span>. Entonces:</p>
+<div class="math notranslate nohighlight">
+\[\lim_{n \to +\infty} f(s_n) = f(c)\]</div>
+<div class="admonition-ver-el-problema-33 admonition">
+<p class="admonition-title">Ver el problema 33</p>
+<p>Probar el teorema 42.7 (Sugerencia: Sea <span class="math notranslate nohighlight">\(\epsilon &gt; 0\)</span>. Escoger <span class="math notranslate nohighlight">\(\delta &gt; 0\)</span> tal que, para <span class="math notranslate nohighlight">\(x\)</span> en el dominio de <span class="math notranslate nohighlight">\(f\)</span> para el cual <span class="math notranslate nohighlight">\(|x - c| &lt; \delta\)</span>, se tiene que <span class="math notranslate nohighlight">\(|f(x) - f(c)| &lt; \epsilon\)</span>. Seleccionar <span class="math notranslate nohighlight">\(m\)</span> de manera que <span class="math notranslate nohighlight">\(n \ge m\)</span> implique <span class="math notranslate nohighlight">\(|s_n - c| &lt; \delta\)</span>).</p>
+</div>
+</section>
+<section id="demostracion-del-teorema-42-7">
+<h3>Demostración del Teorema 42.7<a class="headerlink" href="#demostracion-del-teorema-42-7" title="Link to this heading"></a></h3>
+<p><strong>Hipótesis:</strong></p>
+<ul class="simple">
+<li><p>La función <span class="math notranslate nohighlight">\(f\)</span> es continua en <span class="math notranslate nohighlight">\(c\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\lim_{n \to +\infty} s_n = c\)</span>, donde todos los términos <span class="math notranslate nohighlight">\(s_n\)</span> pertenecen al dominio de <span class="math notranslate nohighlight">\(f\)</span>.</p></li>
+</ul>
+<p><strong>Tesis:</strong></p>
+<div class="math notranslate nohighlight">
+\[\lim_{n \to +\infty} f(s_n) = f(c)\]</div>
+<p><strong>Desarrollo:</strong></p>
+<ol class="arabic simple">
+<li><p>Sea <span class="math notranslate nohighlight">\(\epsilon &gt; 0\)</span> un número real positivo arbitrario.</p></li>
+<li><p>Como la función <span class="math notranslate nohighlight">\(f\)</span> es continua en el punto <span class="math notranslate nohighlight">\(c\)</span>, por definición de continuidad, existe un número <span class="math notranslate nohighlight">\(\delta &gt; 0\)</span> tal que para todo <span class="math notranslate nohighlight">\(x\)</span> en el dominio de <span class="math notranslate nohighlight">\(f\)</span> que satisface la condición <span class="math notranslate nohighlight">\(\vert{}x - c\vert{} &lt; \delta\)</span>, se cumple que:</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[\vert{}f(x) - f(c)\vert{} &lt; \epsilon\]</div>
+<ol class="arabic simple" start="3">
+<li><p>Por otra parte, dado que <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} s_n = c\)</span>, por la definición formal de límite de una sucesión (utilizando <span class="math notranslate nohighlight">\(\delta\)</span> como el radio de proximidad), existe un número entero positivo <span class="math notranslate nohighlight">\(m\)</span> tal que para todo índice <span class="math notranslate nohighlight">\(n \ge m\)</span>, se verifica la desigualdad:</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[\vert{}s_n - c\vert{} &lt; \delta\]</div>
+<ol class="arabic simple" start="4">
+<li><p>Dado que todos los términos <span class="math notranslate nohighlight">\(s_n\)</span> se encuentran en el dominio de <span class="math notranslate nohighlight">\(f\)</span> y cumplen que <span class="math notranslate nohighlight">\(\vert{}s_n - c\vert{} &lt; \delta\)</span> siempre que <span class="math notranslate nohighlight">\(n \ge m\)</span>, podemos evaluar la función en dichos términos para obtener:</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[\vert{}f(s_n) - f(c)\vert{} &lt; \epsilon\]</div>
+<ol class="arabic simple" start="5">
+<li><p>Por lo tanto, de acuerdo con la definición formal de límite de una sucesión, se concluye que:</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[\lim_{n \to +\infty} f(s_n) = f(c)\]</div>
+<p>Es claro que si una sucesión converge o no, no se verá afectada por borrar, sumar o alterar un número finito de términos al comienzo de la sucesión. La convergencia depende de qué pasa “a largo plazo”.</p>
+<p>Se debe ampliar la noción de sucesiones infinitas al caso donde se permite que el dominio de una sucesión sea el conjunto de enteros no negativos o cualquier conjunto que conste de todos los enteros mayores o iguales que un entero fijo. Por ejemplo, si se toma el dominio como el conjunto de enteros no negativos, entonces <span class="math notranslate nohighlight">\(\langle 2n + 1 \rangle\)</span> indicaría la sucesión de enteros impares positivos, y <span class="math notranslate nohighlight">\(\left\langle \left(\frac{1}{2}\right)^n \right\rangle\)</span> denotaría la sucesión <span class="math notranslate nohighlight">\(1, \frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \dots\)</span></p>
+</section>
+</section>
+<section id="sucesiones-monotonas">
+<h2>Sucesiones Monótonas<a class="headerlink" href="#sucesiones-monotonas" title="Link to this heading"></a></h2>
+<ol class="loweralpha simple">
+<li><p>Se dice que una sucesión <span class="math notranslate nohighlight">\(\langle s_n \rangle\)</span> es <strong>no decreciente</strong> si <span class="math notranslate nohighlight">\(s_n \le s_{n+1}\)</span> para todo <span class="math notranslate nohighlight">\(n\)</span>.</p></li>
+<li><p>Se dice que una sucesión <span class="math notranslate nohighlight">\(\langle s_n \rangle\)</span> es <strong>creciente</strong> si <span class="math notranslate nohighlight">\(s_n \le s_{n+1}\)</span> para todo <span class="math notranslate nohighlight">\(n\)</span>.</p></li>
+<li><p>Se dice que una sucesión <span class="math notranslate nohighlight">\(\langle s_n \rangle\)</span> es <strong>no creciente</strong> si <span class="math notranslate nohighlight">\(s_n \ge s_{n+1}\)</span> para todo <span class="math notranslate nohighlight">\(n\)</span>.</p></li>
+<li><p>Se dice que una sucesión <span class="math notranslate nohighlight">\(\langle s_n \rangle\)</span> es <strong>decreciente</strong> si <span class="math notranslate nohighlight">\(s_n &gt; s_{n+1}\)</span> para todo <span class="math notranslate nohighlight">\(n\)</span>.</p></li>
+<li><p>Se dice que una sucesión es <strong>monótona</strong> si es no decreciente o no creciente.</p></li>
+</ol>
+<p>Claramente, toda sucesión creciente es no decreciente (pero no recíprocamente), y toda sucesión decreciente es no creciente (pero no recíprocamente).</p>
+<section id="ejemplo-8">
+<h3>EJEMPLO 8<a class="headerlink" href="#ejemplo-8" title="Link to this heading"></a></h3>
+<ol class="loweralpha simple">
+<li><p>La sucesión <span class="math notranslate nohighlight">\(1, 1, 2, 2, 3, 3, 4, 4, \dots\)</span> es no decreciente, pero no creciente.</p></li>
+<li><p><span class="math notranslate nohighlight">\(-1, -1, -2, -2, -3, -3, -4, -4, \dots\)</span> es no creciente, pero no decreciente.</p></li>
+</ol>
+</section>
+<section id="teorema-42-8">
+<h3>Teorema 42.8<a class="headerlink" href="#teorema-42-8" title="Link to this heading"></a></h3>
+<p>Una propiedad básica e importante del sistema de números reales está dada por el siguiente resultado. Su demostración va más allá del alcance de este libro.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Toda sucesión monótona acotada es convergente.</p>
+</div>
+</section>
+</section>
+<section id="metodos-para-probar-monotonia">
+<h2>Métodos para Probar Monotonía<a class="headerlink" href="#metodos-para-probar-monotonia" title="Link to this heading"></a></h2>
+<p>Hay varios métodos para mostrar que una sucesión <span class="math notranslate nohighlight">\(\langle s_n \rangle\)</span> dada es no decreciente, creciente, no creciente o decreciente. En el caso siguiente, la propiedad <span class="math notranslate nohighlight">\(\langle s_n \rangle\)</span> es creciente.</p>
+<section id="metodo-1-mostrar-que-s-n-1-s-n-0">
+<h3>Método 1: Mostrar que <span class="math notranslate nohighlight">\(s_{n+1} - s_n &gt; 0\)</span><a class="headerlink" href="#metodo-1-mostrar-que-s-n-1-s-n-0" title="Link to this heading"></a></h3>
+</section>
+<section id="ejemplo-9">
+<h3>EJEMPLO 9<a class="headerlink" href="#ejemplo-9" title="Link to this heading"></a></h3>
+<p>Se considera <span class="math notranslate nohighlight">\(s_n = \frac{3n}{4n + 1}\)</span>. Entonces <span class="math notranslate nohighlight">\(s_{n+1} = \frac{3(n + 1)}{4(n + 1) + 1} = \frac{3n + 3}{4n + 5}\)</span>. Entonces,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+s_{n+1} - s_n = \frac{3n + 3}{4n + 5} - \frac{3n}{4n + 1} = \\
+\frac{(12n^2 + 15n + 3) - (12n^2 + 15n)}{(4n + 5)(4n + 1)} = \frac{3}{(4n + 5)(4n + 1)} &gt; 0
+\end{aligned}\end{split}\]</div>
+<p>como <span class="math notranslate nohighlight">\(4n + 5 &gt; 0\)</span> y <span class="math notranslate nohighlight">\(4n + 1 &gt; 0\)</span>.</p>
+</section>
+<section id="metodo-2-cuando-todo-s-n-0-mostrar-que-s-n-1-s-n-1">
+<h3>Método 2: Cuando todo <span class="math notranslate nohighlight">\(s_n &gt; 0\)</span>, mostrar que <span class="math notranslate nohighlight">\(s_{n+1} / s_n &gt; 1\)</span><a class="headerlink" href="#metodo-2-cuando-todo-s-n-0-mostrar-que-s-n-1-s-n-1" title="Link to this heading"></a></h3>
+</section>
+<section id="ejemplo-10">
+<h3>EJEMPLO 10<a class="headerlink" href="#ejemplo-10" title="Link to this heading"></a></h3>
+<p>Utilizar el mismo ejemplo <span class="math notranslate nohighlight">\(s_n = \frac{3n}{4n + 1}\)</span> anterior,</p>
+<div class="math notranslate nohighlight">
+\[\frac{s_{n+1}}{s_n} = \frac{\frac{3n + 3}{4n + 5}}{\frac{3n}{4n + 1}} = \frac{3n + 3}{3n} \cdot \frac{4n + 1}{4n + 5} = \frac{12n^2 + 15n + 3}{12n^2 + 15n} &gt; 1\]</div>
+<p>como <span class="math notranslate nohighlight">\(12n^2 + 15n + 3 &gt; 12n^2 + 15n &gt; 0\)</span>.</p>
+<p>Método 3: Hallar una función diferenciable <span class="math notranslate nohighlight">\(f(x)\)</span> tal que <span class="math notranslate nohighlight">\(f(n) = s_n\)</span> para todo <span class="math notranslate nohighlight">\(n\)</span>, y mostrar que <span class="math notranslate nohighlight">\(f'(x) &gt; 0\)</span> para todo <span class="math notranslate nohighlight">\(x \ge 1\)</span> (y, por tanto, que <span class="math notranslate nohighlight">\(f\)</span> es una función creciente para <span class="math notranslate nohighlight">\(x \ge 1\)</span>).</p>
+</section>
+<section id="ejemplo-11">
+<h3>EJEMPLO 11<a class="headerlink" href="#ejemplo-11" title="Link to this heading"></a></h3>
+<p>Se considera nuevamente <span class="math notranslate nohighlight">\(s_n = \frac{3n}{4n + 1}\)</span>. Sea <span class="math notranslate nohighlight">\(f(x) = \frac{3x}{4x + 1}\)</span>. Entonces se obtiene la derivada:</p>
+<div class="math notranslate nohighlight">
+\[f'(x) = \frac{3}{(4x + 1)^2} &gt; 0\]</div>
+<p>para todo <span class="math notranslate nohighlight">\(x \ge 1\)</span>.</p>
+</section>
+</section>
+<section id="problemas-resueltos">
+<h2>Problemas Resueltos<a class="headerlink" href="#problemas-resueltos" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>En cada una de las siguientes sucesiones, escribir la fórmula para el término enésimo y determinar el límite (si existe), asumiendo que <span class="math notranslate nohighlight">\(n = 1, 2, 3, \dots\)</span>:</p></li>
+</ol>
+<ol class="loweralpha simple">
+<li><p><span class="math notranslate nohighlight">\(\frac{1}{2}, \frac{1}{4}, \frac{1}{6}, \frac{1}{8}, \dots\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\frac{1}{2}, \frac{2}{3}, \frac{3}{4}, \frac{4}{5}, \dots\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(1, -\frac{1}{2}, \frac{1}{3}, -\frac{1}{4}, \frac{1}{5}, -\frac{1}{6}, \dots\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(0.9, 0.99, 0.999, 0.9999, \dots\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\frac{\pi}{2} \text{sen}\frac{\pi}{2}, \pi \text{sen}\pi, \frac{3\pi}{2} \text{sen}\frac{3\pi}{2}, 2\pi \text{sen}2\pi, \frac{5\pi}{2} \text{sen}\frac{5\pi}{2}, \dots\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\frac{2}{1} \left(\frac{1}{2}\right)^2, \frac{3}{2} \left(\frac{2}{3}\right)^3, \frac{4}{3} \left(\frac{3}{4}\right)^4, \dots\)</span></p></li>
+</ol>
+<p><strong>Soluciones:</strong></p>
+<ul>
+<li><ol class="loweralpha simple">
+<li><p><span class="math notranslate nohighlight">\(\langle s_n \rangle = \left\langle \frac{1}{2n} \right\rangle\)</span>; su límite es:</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[\lim_{n \to +\infty} \frac{1}{2n} = 0\]</div>
+</li>
+<li><ol class="loweralpha simple" start="2">
+<li><p><span class="math notranslate nohighlight">\(\langle s_n \rangle = \left\langle \frac{n}{n + 1} \right\rangle\)</span>; su límite es:</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[\lim_{n \to +\infty} \frac{n}{n + 1} = \lim_{n \to +\infty} \frac{1}{1 + \frac{1}{n}} = 1\]</div>
+</li>
+<li><ol class="loweralpha simple" start="3">
+<li><p><span class="math notranslate nohighlight">\(\langle s_n \rangle = \left\langle \frac{(-1)^{n+1}}{n} \right\rangle\)</span>; su límite es:</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[\lim_{n \to +\infty} \frac{(-1)^{n+1}}{n} = 0\]</div>
+<p>Esto es claro, pero también se puede aplicar el teorema 42.3 a la sucesión, como <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} (-1)^{n+1}n = \infty\)</span>. Se observa que <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} \frac{1}{10^n} = 0\)</span> en virtud del teorema 42.4(b).</p>
+</li>
+<li><ol class="loweralpha simple" start="4">
+<li><p><span class="math notranslate nohighlight">\(\langle s_n \rangle = \left\langle 1 - \frac{1}{10^n} \right\rangle\)</span>; su límite es:</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[\lim_{n \to +\infty} \left(1 - \frac{1}{10^n}\right) = 1 - \lim_{n \to +\infty} \frac{1}{10^n} = 1 - 0 = 1\]</div>
+</li>
+<li><ol class="loweralpha simple" start="5">
+<li><p><span class="math notranslate nohighlight">\(\langle s_n \rangle = \left\langle \frac{n\pi}{2} \text{sen}\frac{n\pi}{2} \right\rangle\)</span>. Es evidente que la sucesión consta de repeticiones del ciclo <span class="math notranslate nohighlight">\(1, 0, -1, 0\)</span> y no tiene límite.</p></li>
+</ol>
+</li>
+<li><ol class="loweralpha simple" start="6">
+<li><p><span class="math notranslate nohighlight">\(\langle s_n \rangle = \left\langle \left(\frac{n+1}{n}\right)^n \right\rangle\)</span>; su límite es:</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[\lim_{n \to +\infty} \left(\frac{n+1}{n}\right)^n = \lim_{n \to +\infty} \left(1 + \frac{1}{n}\right)^n = e \text{ por } (26.17)\]</div>
+</li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="capitulo-41.html" class="btn btn-neutral float-left" title="Capítulo 41 - Coordenadas polares" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="capitulo-43.html" class="btn btn-neutral float-right" title="Capítulo 43 - Series infinitas" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Raul Vilchez.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

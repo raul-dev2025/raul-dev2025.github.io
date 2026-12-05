@@ -1,0 +1,180 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fase 1 - Gestión de Colas &mdash; TecnicoSistemas (v2.2.0) 2.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=193045fc" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/simulation.png"/>
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/js/theme.js?v=0e654b99"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Continuous Integration/Continuous Development" href="../ci-cd/index.html" />
+    <link rel="prev" title="Fase 1: Registro y limpieza" href="fase_1.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+  <div class="wy-side-nav-search" style="background: #2980B9">
+    <a href="https://raulvilchez.org/" class="icon icon-home" title="Técnico de Sistemas">TécnicoSistemas</a>
+
+    <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" />
+    </form>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/Hub/academico/index.html">Técnico Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/Hub/profesional/index.html">Sistema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/Hub/desarrollo/index.html">Development</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../01_Hardware/index.html">Índice de Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../02_Kernel/index.html">Kernel documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../03_Operating_Systems/index.html">Índice de Sistemas Operativos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../04_System_Administration/index.html">Índice de Administración de Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../05_Networking/index.html">Índice de Redes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../06_Software_and_Applications/index.html">Índice de Software, Aplicaciones y Supuestos</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">Índice de Desarrollo</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../../index.html#driver-development">driver_development</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../../index.html">Driver Development</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../Foundry/index.html">Foundry: Laboratorio de Compilación y Kernel Space</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../hwbus-io/index.html">HwBus-IO</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html">HwNet-IO</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../watcherDocs/index.html">Watcher Docs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../drv_refs/index.html">Driver references</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../index.html#scripts">scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/miscellaneous/index.html">Unordered Topics</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/siglas.html">Siglas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../changelog.html">Release Notes &amp; Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">TecnicoSistemas (v2.2.0)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Índice de Desarrollo</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Driver Development</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">HwNet-IO</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Organización para los Registros de Validación</a></li>
+      <li class="breadcrumb-item active">Fase 1 - Gestión de Colas</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/07_Development/driver_development/hwnet-io/Organizacion/fase1_tailMng.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="fase-1-gestion-de-colas">
+<h1>Fase 1 - Gestión de Colas<a class="headerlink" href="#fase-1-gestion-de-colas" title="Link to this heading"></a></h1>
+<section id="plan-de-trabajo-registro-del-dispositivo-y-gestion-de-colas-hwnet-io">
+<h2>Plan de Trabajo: Registro del Dispositivo y Gestión de Colas (<code class="docutils literal notranslate"><span class="pre">hwnet_io</span></code>)<a class="headerlink" href="#plan-de-trabajo-registro-del-dispositivo-y-gestion-de-colas-hwnet-io" title="Link to this heading"></a></h2>
+<p>El trabajo se estructurará en cuatro pasos técnicos secuenciales antes de pasar a la codificación:</p>
+<section id="asignacion-y-estructura-del-dispositivo-de-red-struct-net-device">
+<h3>1. Asignación y Estructura del Dispositivo de Red (<code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">net_device</span></code>)<a class="headerlink" href="#asignacion-y-estructura-del-dispositivo-de-red-struct-net-device" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>Objetivo:</strong> Reservar e inicializar la estructura base que representa la interfaz virtual regular en el núcleo.</p></li>
+<li><p><strong>Acción:</strong> Utilizar la función de asignación genérica del kernel <code class="docutils literal notranslate"><span class="pre">alloc_netdev</span></code> especificando el tamaño de la estructura privada (<code class="docutils literal notranslate"><span class="pre">sizeof(struct</span> <span class="pre">hwnet_priv)</span></code>), el nombre de la interfaz (<code class="docutils literal notranslate"><span class="pre">hwnet_io</span></code>), el nombre de tipo de dispositivo (<code class="docutils literal notranslate"><span class="pre">NET_NAME_UNKNOWN</span></code>) y la función de inicialización de parámetros de capa de enlace (<code class="docutils literal notranslate"><span class="pre">hwnet_setup</span></code>). En dicha función se establecerán las operaciones de red (<code class="docutils literal notranslate"><span class="pre">net_device_ops</span></code>) y las dimensiones físicas como la unidad máxima de transferencia (<code class="docutils literal notranslate"><span class="pre">MTU</span></code>).</p></li>
+<li><p><a class="reference download internal" download="" href="../../../../_downloads/c4432e30f91e88c838074390a134d08b/tailsConfig.log"><code class="xref download docutils literal notranslate"><span class="pre">Log</span> <span class="pre">LTP</span></code></a></p></li>
+</ul>
+</section>
+<section id="definicion-de-los-callbacks-esenciales-net-device-ops">
+<h3>2. Definición de los Callbacks Esenciales (<code class="docutils literal notranslate"><span class="pre">net_device_ops</span></code>)<a class="headerlink" href="#definicion-de-los-callbacks-esenciales-net-device-ops" title="Link to this heading"></a></h3>
+<p>Para que el subsistema de red del kernel sepa cómo interactuar con nuestra interfaz, necesitamos definir y registrar los siguientes punteros de función:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ndo_open</span></code>: Se ejecuta cuando el administrador activa la interfaz (ej. <code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">link</span> <span class="pre">set</span> <span class="pre">dev</span> <span class="pre">hwnet_io</span> <span class="pre">up</span></code>). Su propósito es habilitar las colas de transmisión y cambiar el estado del enlace a activo.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ndo_stop</span></code>: Se ejecuta al desactivar la interfaz (<code class="docutils literal notranslate"><span class="pre">down</span></code>). Debe encargarse de detener el flujo de tráfico y drenar las colas pendientes de forma segura.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ndo_start_xmit</span></code>: Es el corazón de la <strong>Gestión de Colas</strong>. Recibe cada paquete empaquetado en un búfer de socket (<code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">sk_buff</span> <span class="pre">*skb</span></code>) cuando el sistema intenta transmitir a través de <code class="docutils literal notranslate"><span class="pre">hwnet_io</span></code>. En esta fase inicial, gestionaremos su liberación limpia (<em>free_skb</em>) o un comportamiento básico de retorno (<em>loopback</em> si procede) para evitar fugas de memoria (<em>memory leaks</em>).</p></li>
+</ul>
+</section>
+<section id="registro-formal-en-el-subsistema-de-red-register-netdev">
+<h3>3. Registro formal en el Subsistema de Red (<code class="docutils literal notranslate"><span class="pre">register_netdev</span></code>)<a class="headerlink" href="#registro-formal-en-el-subsistema-de-red-register-netdev" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>Objetivo:</strong> Vincular la estructura creada a la tabla global de interfaces de red del kernel.</p></li>
+<li><p><strong>Acción:</strong> Integrar la llamada a <code class="docutils literal notranslate"><span class="pre">register_netdev(dev)</span></code> dentro de la función de inicialización del módulo (<code class="docutils literal notranslate"><span class="pre">__init</span></code>). Esto hará que herramientas de espacio de usuario como <code class="docutils literal notranslate"><span class="pre">ip</span></code> (<code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">link</span></code>) reconozcan inmediatamente el nombre <code class="docutils literal notranslate"><span class="pre">hwnet_io</span></code>.</p></li>
+<li><p><strong>Limpieza:</strong> Asegurar que la función de descarga (<code class="docutils literal notranslate"><span class="pre">__exit</span></code>) invoque simétricamente a <code class="docutils literal notranslate"><span class="pre">unregister_netdev(dev)</span></code> seguido de la liberación de memoria con <code class="docutils literal notranslate"><span class="pre">free_netdev(dev)</span></code>.</p></li>
+</ul>
+</section>
+<section id="validacion-manual-e-iterativa">
+<h3>4. Validación Manual e Iterativa<a class="headerlink" href="#validacion-manual-e-iterativa" title="Link to this heading"></a></h3>
+<p>Una vez diseñado este flujo, el proceso de prueba manual consistirá en:</p>
+<ol class="arabic simple">
+<li><p>Compilar y cargar el módulo (<code class="docutils literal notranslate"><span class="pre">insmod</span></code>). Queda definido la característica “MTU”, para la cuál se <a class="reference download internal" download="" href="../../../../_downloads/0d05c15b66383abe9cd843ee00736a40/build_ko_mtu.log"><code class="xref download docutils literal notranslate"><span class="pre">compila</span></code></a> nuevamente el módulo.</p></li>
+<li><p>Comprobar que el comando <code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">link</span> <span class="pre">show</span> <span class="pre">hwnet_io</span></code> lista correctamente la interfaz.</p></li>
+<li><p>Ejecutar <code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">link</span> <span class="pre">set</span> <span class="pre">dev</span> <span class="pre">hwnet_io</span> <span class="pre">up</span></code> para validar que <code class="docutils literal notranslate"><span class="pre">ndo_open</span></code> responde sin errores.</p></li>
+<li><p>Inspeccionar las trazas del anillo del kernel con <code class="docutils literal notranslate"><span class="pre">dmesg</span></code> para certificar la ausencia de interbloqueos.</p></li>
+</ol>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="fase_1.html" class="btn btn-neutral float-left" title="Fase 1: Registro y limpieza" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../ci-cd/index.html" class="btn btn-neutral float-right" title="Continuous Integration/Continuous Development" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Raul Vilchez.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

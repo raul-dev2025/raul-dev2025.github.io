@@ -1,0 +1,188 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pruebas de Certificación y Protocolo de Validación &mdash; TecnicoSistemas (v2.2.0) 2.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=193045fc" />
+
+  
+    <link rel="shortcut icon" href="../../_static/simulation.png"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/js/theme.js?v=0e654b99"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Consideraciones Operativas y de Mantenimiento" href="consideraciones.html" />
+    <link rel="prev" title="Directrices de Instalación Física y Apantallamiento" href="procedimiento.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+  <div class="wy-side-nav-search" style="background: #2980B9">
+    <a href="https://raulvilchez.org/" class="icon icon-home" title="Técnico de Sistemas">TécnicoSistemas</a>
+
+    <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" />
+    </form>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../99_General/Hub/academico/index.html">Técnico Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../99_General/Hub/profesional/index.html">Sistema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../99_General/Hub/desarrollo/index.html">Development</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../01_Hardware/index.html">Índice de Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../02_Kernel/index.html">Kernel documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../03_Operating_Systems/index.html">Índice de Sistemas Operativos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../04_System_Administration/index.html">Índice de Administración de Sistemas</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Índice de Redes</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../index.html#networking">Networking</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html#infraestructura-de-red">Infraestructura de Red</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="index.html">Cableado Cat-6</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="preambulo.html">Análisis de la topología</a></li>
+<li class="toctree-l4"><a class="reference internal" href="specs.html">Especificaciones de componentes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="procedimiento.html">Directrices de Instalación Física y Apantallamiento</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Pruebas de Certificación y Protocolo de Validación</a></li>
+<li class="toctree-l4"><a class="reference internal" href="consideraciones.html">Consideraciones Operativas y de Mantenimiento</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../index.html#redes-lan">Redes LAN</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../06_Software_and_Applications/index.html">Índice de Software, Aplicaciones y Supuestos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../07_Development/index.html">Índice de Desarrollo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../99_General/miscellaneous/index.html">Unordered Topics</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../99_General/siglas.html">Siglas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Release Notes &amp; Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">TecnicoSistemas (v2.2.0)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Índice de Redes</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Cableado Cat-6</a></li>
+      <li class="breadcrumb-item active">Pruebas de Certificación y Protocolo de Validación</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/05_Networking/Cableado/certificacion.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="pruebas-de-certificacion-y-protocolo-de-validacion">
+<h1>Pruebas de Certificación y Protocolo de Validación<a class="headerlink" href="#pruebas-de-certificacion-y-protocolo-de-validacion" title="Link to this heading"></a></h1>
+<section id="procedimiento-de-verificacion-en-redes-de-alta-velocidad-cat-6">
+<h2>Procedimiento de Verificación en Redes de Alta Velocidad (Cat-6)<a class="headerlink" href="#procedimiento-de-verificacion-en-redes-de-alta-velocidad-cat-6" title="Link to this heading"></a></h2>
+<p>Este documento detalla el protocolo de pruebas y certificación requerido para validar el rendimiento de la infraestructura de red instalada, asegurando el cumplimiento de los estándares de transmisión Gigabit y la correcta atenuación de interferencias.</p>
+<section id="parametros-criticos-de-transmision">
+<h3>Parámetros Críticos de Transmisión<a class="headerlink" href="#parametros-criticos-de-transmision" title="Link to this heading"></a></h3>
+<p>Durante el proceso de certificación con equipo de medida homologado, se evaluarán los siguientes parámetros físicos y eléctricos para garantizar la estabilidad del enlace:</p>
+<ul class="simple">
+<li><p><strong>Pérdidas de Retorno (Return Loss):</strong> Mide la cantidad de energía reflejada debido a discontinuidades en la impedancia característica a lo largo del enlace, especialmente relevante en los puntos de conectorización y derivación activa.</p></li>
+<li><p><strong>Atenuación (Insertion Loss):</strong> Pérdida de potencia de la señal a lo largo del medio físico, comprobando que los tramos de cable y los conectores no superen los límites máximos permitidos por el estándar Cat-6.</p></li>
+<li><p><strong>Diafonía en el Extremo Cercano (NEXT):</strong> Evalúa el nivel de acoplamiento de señal no deseada entre pares adyacentes dentro del mismo cable, garantizando que el aislamiento se mantenga por encima de los márgenes normativos.</p></li>
+</ul>
+</section>
+<section id="instrumentacion-y-metodologia-de-medida">
+<h3>Instrumentación y Metodología de Medida<a class="headerlink" href="#instrumentacion-y-metodologia-de-medida" title="Link to this heading"></a></h3>
+<p>La verificación de la red requiere el uso de un certificador de cables de categoría 6 (Nivel IIe o superior), siguiendo una metodología estricta de calibración y ensayo:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Fase de Ensayo</p></th>
+<th class="head"><p>Criterio Operativo</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Calibración del Equipo</strong></p></td>
+<td><p>Realizar la compensación de los adaptadores de test (autotest de referencia) inmediatamente antes de iniciar las mediciones en campo.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Inyección de Patrones</strong></p></td>
+<td><p>Ejecutar barridos de frecuencia completos desde 1 MHz hasta 250 MHz en todos los pares de cada segmento interconectado.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Registro de Resultados</strong></p></td>
+<td><p>Almacenar los informes de prueba en formato digital, identificando inequívocamente cada boca de red y tramo de derivación activa validado.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="criterios-de-aceptacion-y-entrega">
+<h3>Criterios de Aceptación y Entrega<a class="headerlink" href="#criterios-de-aceptacion-y-entrega" title="Link to this heading"></a></h3>
+<p>Un enlace se considerará certificado de manera positiva únicamente si cumple de forma simultánea con las siguientes condiciones técnicas:</p>
+<ol class="arabic simple">
+<li><p><strong>Margen de Confianza:</strong> Todos los parámetros evaluados superan la prueba de “Pasa” (<em>Pass</em>) considerando la incertidumbre de medida del certificador.</p></li>
+<li><p><strong>Integridad del Blindaje:</strong> El informe confirma la continuidad galvánica de extremo a extremo sin interrupciones en la malla de aluminio ni en el hilo de drenaje.</p></li>
+<li><p><strong>Documentación Conforme a Obra:</strong> Entrega del dossier técnico completo incluyendo los reportes individuales de certificación de cada segmento de la instalación.</p></li>
+</ol>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="procedimiento.html" class="btn btn-neutral float-left" title="Directrices de Instalación Física y Apantallamiento" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="consideraciones.html" class="btn btn-neutral float-right" title="Consideraciones Operativas y de Mantenimiento" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Raul Vilchez.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

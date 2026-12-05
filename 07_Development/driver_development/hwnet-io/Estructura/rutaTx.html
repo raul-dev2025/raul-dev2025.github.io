@@ -1,0 +1,193 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La ruta de transmisión (TX) y el ciclo de vida del sk_buff &mdash; TecnicoSistemas (v2.2.0) 2.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=193045fc" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/simulation.png"/>
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/js/theme.js?v=0e654b99"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Ruta de Recepción (RX) y Construcción del skb" href="rutaRX.html" />
+    <link rel="prev" title="Ciclo de vida - inicialización/apertura" href="cicloVida.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+  <div class="wy-side-nav-search" style="background: #2980B9">
+    <a href="https://raulvilchez.org/" class="icon icon-home" title="Técnico de Sistemas">TécnicoSistemas</a>
+
+    <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" />
+    </form>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/Hub/academico/index.html">Técnico Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/Hub/profesional/index.html">Sistema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/Hub/desarrollo/index.html">Development</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../01_Hardware/index.html">Índice de Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../02_Kernel/index.html">Kernel documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../03_Operating_Systems/index.html">Índice de Sistemas Operativos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../04_System_Administration/index.html">Índice de Administración de Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../05_Networking/index.html">Índice de Redes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../06_Software_and_Applications/index.html">Índice de Software, Aplicaciones y Supuestos</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">Índice de Desarrollo</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../../index.html#driver-development">driver_development</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../../index.html">Driver Development</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../Foundry/index.html">Foundry: Laboratorio de Compilación y Kernel Space</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../hwbus-io/index.html">HwBus-IO</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html">HwNet-IO</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../watcherDocs/index.html">Watcher Docs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../drv_refs/index.html">Driver references</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../index.html#scripts">scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/miscellaneous/index.html">Unordered Topics</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/siglas.html">Siglas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../changelog.html">Release Notes &amp; Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">TecnicoSistemas (v2.2.0)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Índice de Desarrollo</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Driver Development</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">HwNet-IO</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Estructura del Controlador, HwNet-IO</a></li>
+      <li class="breadcrumb-item active">La ruta de transmisión (TX) y el ciclo de vida del sk_buff</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/07_Development/driver_development/hwnet-io/Estructura/rutaTx.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="la-ruta-de-transmision-tx-y-el-ciclo-de-vida-del-sk-buff">
+<h1>La ruta de transmisión (TX) y el ciclo de vida del sk_buff<a class="headerlink" href="#la-ruta-de-transmision-tx-y-el-ciclo-de-vida-del-sk-buff" title="Link to this heading"></a></h1>
+<p>Entramos de lleno en el corazón de la transmisión de red en el kernel Linux y en el análisis del objeto <code class="docutils literal notranslate"><span class="pre">sk_buff</span></code> (<code class="docutils literal notranslate"><span class="pre">skb</span></code>).</p>
+<section id="el-rol-de-ndo-start-xmit-hwnet-xmit">
+<h2>1. El Rol de <code class="docutils literal notranslate"><span class="pre">ndo_start_xmit</span></code> (<code class="docutils literal notranslate"><span class="pre">hwnet_xmit</span></code>)<a class="headerlink" href="#el-rol-de-ndo-start-xmit-hwnet-xmit" title="Link to this heading"></a></h2>
+<p>Cuando un proceso de usuario o el propio sistema envía datos a través de nuestra interfaz, la pila de red (TCP/IP, UDP, etc.) empaqueta los datos, construye las cabeceras e invoca a nuestro callback de transmisión:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="n">netdev_tx_t</span><span class="w"> </span><span class="nf">hwnet_xmit</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">sk_buff</span><span class="w"> </span><span class="o">*</span><span class="n">skb</span><span class="p">,</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">net_device</span><span class="w"> </span><span class="o">*</span><span class="n">dev</span><span class="p">);</span>
+</pre></div>
+</div>
+<section id="principios-clave-en-esta-llamada">
+<h3>Principios clave en esta llamada<a class="headerlink" href="#principios-clave-en-esta-llamada" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>Propiedad temporal:</strong> El kernel nos entrega el control del <code class="docutils literal notranslate"><span class="pre">sk_buff</span></code> mediante el puntero <code class="docutils literal notranslate"><span class="pre">skb</span></code>. En este momento, <strong>nuestro driver es responsable directo del ciclo de vida de este buffer</strong>.</p></li>
+<li><p><strong>Ejecución en contexto de interrupción/softirq:</strong> Esta función no debe dormirse (<code class="docutils literal notranslate"><span class="pre">msleep()</span></code>, semáforos bloqueantes, etc.), debe ser rápida y determinista.</p></li>
+<li><p><strong>Valor de retorno:</strong> Debe devolver un tipo <code class="docutils literal notranslate"><span class="pre">netdev_tx_t</span></code>, típicamente <code class="docutils literal notranslate"><span class="pre">NETDEV_TX_OK</span></code> (éxito) o <code class="docutils literal notranslate"><span class="pre">NETDEV_TX_BUSY</span></code> (cola llena/reintento).</p></li>
+</ul>
+</section>
+</section>
+<section id="anatomia-basica-del-sk-buff-en-transmision">
+<h2>2. Anatomía Básica del <code class="docutils literal notranslate"><span class="pre">sk_buff</span></code> en Transmisión<a class="headerlink" href="#anatomia-basica-del-sk-buff-en-transmision" title="Link to this heading"></a></h2>
+<p>Para manipular el paquete sin copiar datos en memoria, la estructura <code class="docutils literal notranslate"><span class="pre">sk_buff</span></code> utiliza varios punteros a un buffer continuo:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">skb-&gt;data</span></code>: Apunta al inicio de la cabecera del paquete en el estado actual de procesamiento (por ejemplo, al inicio de la cabecera Ethernet).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">skb-&gt;len</span></code>: Longitud total de los datos del paquete en bytes (datos + cabeceras).</p></li>
+<li><p><strong>Punteros de límite</strong> (<code class="docutils literal notranslate"><span class="pre">head</span></code>, <code class="docutils literal notranslate"><span class="pre">end</span></code>, <code class="docutils literal notranslate"><span class="pre">tail</span></code>) Delimitan el espacio total reservado en memoria para evitar desbordamientos si se añaden cabeceras.</p></li>
+</ul>
+</section>
+<section id="ciclo-de-vida-y-gestion-de-memoria-del-skb-en-tx">
+<h2>3. Ciclo de Vida y Gestión de Memoria del <code class="docutils literal notranslate"><span class="pre">skb</span></code> en TX<a class="headerlink" href="#ciclo-de-vida-y-gestion-de-memoria-del-skb-en-tx" title="Link to this heading"></a></h2>
+<p>En un driver virtual simple, una vez que inspeccionamos o procesamos el paquete (o si decidimos ignorarlo/descartarlo), <strong>debemos destruir el</strong> <code class="docutils literal notranslate"><span class="pre">skb</span></code> <strong>para no provocar una fuga de memoria</strong> (<em>memory leak</em>) .</p>
+<p>Existen dos funciones clave para liberar un <code class="docutils literal notranslate"><span class="pre">skb</span></code>:</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dev_kfree_skb(struct</span> <span class="pre">sk_buff</span> <span class="pre">*skb)</span></code> (o <code class="docutils literal notranslate"><span class="pre">dev_kfree_skb_any</span></code>):</p>
+<ul class="simple">
+<li><p>Libera la memoria consumida por el <code class="docutils literal notranslate"><span class="pre">skb</span></code> y decrementa los contadores de referencia.</p></li>
+<li><p>Es la función estándar que se usa en el contexto de transmisión de un driver.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dev_consume_skb_any(struct</span> <span class="pre">sk_buff</span> <span class="pre">*skb)</span></code>:</p>
+<ul class="simple">
+<li><p>Funcionalmente idéntica a <code class="docutils literal notranslate"><span class="pre">dev_kfree_skb</span></code>, pero indica explícitamente a las herramientas de trazado del kernel (<em>perf</em>, <em>ebpf</em>) que el paquete se consumió con éxito y no que se descartó por un error/drop.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="actualizacion-de-estadisticas-e-interrupcion-virtual">
+<h2>4. Actualización de Estadísticas e Interrupción Virtual<a class="headerlink" href="#actualizacion-de-estadisticas-e-interrupcion-virtual" title="Link to this heading"></a></h2>
+<p>Antes de liberar el <code class="docutils literal notranslate"><span class="pre">skb</span></code>, el driver debe actualizar la contabilidad de la interfaz:</p>
+<ul class="simple">
+<li><p>Incrementar el contador de paquetes transmitidos (<code class="docutils literal notranslate"><span class="pre">dev-&gt;stats.tx_packets++</span></code>).</p></li>
+<li><p>Incrementar el contador de bytes transmitidos (<code class="docutils literal notranslate"><span class="pre">dev-&gt;stats.tx_bytes</span> <span class="pre">+=</span> <span class="pre">skb-&gt;len</span></code>).</p></li>
+</ul>
+<p>Una vez actualizadas las estadísticas y liberado el buffer mediante <code class="docutils literal notranslate"><span class="pre">dev_kfree_skb(skb)</span></code>, la función retorna <code class="docutils literal notranslate"><span class="pre">NETDEV_TX_OK</span></code>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="cicloVida.html" class="btn btn-neutral float-left" title="Ciclo de vida - inicialización/apertura" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="rutaRX.html" class="btn btn-neutral float-right" title="Ruta de Recepción (RX) y Construcción del skb" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Raul Vilchez.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

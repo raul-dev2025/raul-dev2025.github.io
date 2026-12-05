@@ -1,0 +1,361 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capítulo 2 - Sistemas de coordenadas rectangulares &mdash; TecnicoSistemas (v2.2.0) 2.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=193045fc" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/simulation.png"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../../_static/js/theme.js?v=0e654b99"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Capítulo 3 - Rectas" href="capitulo-3.html" />
+    <link rel="prev" title="Capítulo 1 - Sistemas de coordenadas lineales. Valor absoluto. Desigualdades" href="capitulo-1.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+  <div class="wy-side-nav-search" style="background: #2980B9">
+    <a href="https://raulvilchez.org/" class="icon icon-home" title="Técnico de Sistemas">TécnicoSistemas</a>
+
+    <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" />
+    </form>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/academico/index.html">Técnico Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/profesional/index.html">Sistema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/desarrollo/index.html">Development</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../01_Hardware/index.html">Índice de Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../02_Kernel/index.html">Kernel documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../03_Operating_Systems/index.html">Índice de Sistemas Operativos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../04_System_Administration/index.html">Índice de Administración de Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../05_Networking/index.html">Índice de Redes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../06_Software_and_Applications/index.html">Índice de Software, Aplicaciones y Supuestos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../07_Development/index.html">Índice de Desarrollo</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Unordered Topics</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../gitTrackNoStage.html">Tracking Untracked Files Without Staging Them</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gitSplitHunks.html">Splitting Files into Smaller Hunks for Staging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stagedLogs.html">Viewing the Log of Staged Changes in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stashedTask.html">Viewing Stashed Changes in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stashingFiles.html">Stashing Files Independently in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gitIssue.html">How to Open a GitHub Issue for LTP Kernel Headers Problem</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Herramientas de Graficación y Maths</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="index.html#calculo">Cálculo</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="capitulo-1.html">Capítulo 1 - Sistemas de coordenadas lineales. Valor absoluto. Desigualdades</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Capítulo 2 - Sistemas de coordenadas rectangulares</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-3.html">Capítulo 3 - Rectas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-4.html">Capítulo 4 - Círculos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-5.html">Capítulo 5 - Ecuaciones y sus gráficas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-6.html">Capítulo 6 - Funciones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-7.html">Capítulo 7 - Límites</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-8.html">Capítulo 8 - Continuidad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-9.html">Capítulo 9 - La derivada</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-10.html">Capítulo 10 - Reglas para derivar funciones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-11.html">Capítulo 11 - Derivación implícita</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-12.html">Capítulo 12 - Rectas tangentes y normales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-13.html">Capítulo 13 - Teorema del valor medio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-14.html">Capítulo 14 - Valores máximos y mínimos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-15.html">Capítulo 15 - Dibujo de curvas. Concavidad. Simetría</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-16.html">Capítulo 16 - Repaso de Trigonometría</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-17.html">Capítulo 17 - Derivación de funciones trigonométricas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-18.html">Capítulo 18 - Funciones trigonométricas inversas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-19.html">Capítulo 19 - Movimiento rectilíneo y circular</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-20.html">Capítulo 20 - Razones o tasas de cambio relacionadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-21.html">Capítulo 21 - Diferenciales. Método de Newton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-22.html">Capítulo 22 - Antiderivadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-23.html">Capítulo 23 - La integral definida. Área bajo una curva</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-24.html">Capítulo 24 - Teorema fundamental del cálculo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-25.html">Capítulo 25 - El logaritmo natural</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-26.html">Capítulo 26 - Funciones exponenciales y logarítmicas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-27.html">Capítulo 27 - Regla de L’Hôpital</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-28.html">Capítulo 28 - Crecimiento y decrecimiento exponencial</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-29.html">Capítulo 29 - Área y longitud de arco</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-30.html">Capítulo 30 - Aplicaciones de integración II: Volumen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-31.html">Capítulo 31 - Técnicas de integración I: Integración por partes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-32.html">Capítulo 32 - Técnicas de integración II</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-33.html">Capítulo 33 - Técnicas de integración III: Fracciones parciales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-34.html">Capítulo 34 - Sustituciones misceláneas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-35.html">Capítulo 35 - Integrales impropias</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-36.html">Capítulo 36 - Área de una superficie de revolución</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-37.html">Capítulo 37 - Representación paramétrica de curvas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-38.html">Capítulo 38 - Curvatura</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-39.html">Capítulo 39 - Vectores en un plano</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-40.html">Capítulo 40 - Movimiento curvilíneo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-41.html">Capítulo 41 - Coordenadas polares</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-42.html">Capítulo 42 - Sucesiones infinitas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-43.html">Capítulo 43 - Series infinitas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-44.html">Capítulo 44 - Series con términos positivos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-45.html">Capítulo 45 - Series alternadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-46.html">Capítulo 46 - Series de potencias</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-47.html">Capítulo 47 - Series de Taylor y Maclaurin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-48.html">Capítulo 48 - Derivadas parciales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-49.html">Capítulo 49 - Diferencial total y diferenciabilidad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-50.html">Capítulo 50 - Vectores en el espacio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-51.html">Capítulo 51 - Superficies y curvas en el espacio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-52.html">Capítulo 52 - Derivadas direccionales. Valores máximo y mínimo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-53.html">Capítulo 53 - Derivación e integración de vectores</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-54.html">Capítulo 54 - Integrales dobles e iteradas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-55.html">Capítulo 55 - Centroides y momentos de inercia de áreas planas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-56.html">Capítulo 56 - Integración doble aplicada al volumen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-57.html">Capítulo 57 - Integrales triples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-58.html">Capítulo 58 - Masas de densidad variable</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-59.html">Capítulo 59 - Ecuaciones diferenciales de primer y sefundo orden</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Ejercicios/index.html">Ejercicios</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simbolos.html">Símbolos matemáticos</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#contenidos-de-la-seccion">Contenidos de la Sección</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../aws-overview.html">AWS (Amazon Web Services)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mailDrafts.html">Saving Draft Emails with the <code class="docutils literal notranslate"><span class="pre">mail</span></code> Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mailCmds.html">Linux Mail Command Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pathTruncator.html">Integrating Path Truncation into Read the Docs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../regexNotation.html">REGEX notation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_diffCounter.html">How to Get a Resumed (Counter) Output Using <code class="docutils literal notranslate"><span class="pre">diff</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verticalS.html">Vertical Space in reStructuredText</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeToLog.html">What Happens When You Pipe a Build Process to <code class="docutils literal notranslate"><span class="pre">less</span></code>: Processor Impact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardening-timedate-summary.html">Network Debugging Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardening-timedate.html">Network Connectivity Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../keyboard_debug.html">Debugging Linux Keyboard Ctrl Key Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../commitTypes.html">Tipos de Commits Estándar</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../siglas.html">Siglas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../changelog.html">Release Notes &amp; Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">TecnicoSistemas (v2.2.0)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Unordered Topics</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Herramientas de Graficación y Maths</a></li>
+      <li class="breadcrumb-item active">Capítulo 2 - Sistemas de coordenadas rectangulares</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/99_General/miscellaneous/Maths/capitulo-2.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="capitulo-2-sistemas-de-coordenadas-rectangulares">
+<h1>Capítulo 2 - Sistemas de coordenadas rectangulares<a class="headerlink" href="#capitulo-2-sistemas-de-coordenadas-rectangulares" title="Link to this heading"></a></h1>
+<section id="ejes-de-coordenadas">
+<h2>Ejes de coordenadas<a class="headerlink" href="#ejes-de-coordenadas" title="Link to this heading"></a></h2>
+<p>Dado un plano geométrico <span class="math notranslate nohighlight">\(\mathscr{P}\)</span>, considérese un par de rectas perpendiculares entre sí, de modo que una de ellas posea disposición horizontal y la otra vertical. Por convención, la recta horizontal recibe el nombre de <strong>eje</strong> <span class="math notranslate nohighlight">\(x\)</span> (o eje de abscisas), mientras que la recta vertical se denomina <strong>eje</strong> <span class="math notranslate nohighlight">\(y\)</span> (o eje de ordenadas), tal como se ilustra en la <strong>Figura 2-1</strong>.</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../../../_images/fig2-1.jpg"><img alt="Figura 2-1" src="../../../_images/fig2-1.jpg" style="width: 320px; height: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 2-1</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>A continuación, se establece un sistema de coordenadas lineales sobre el eje <span class="math notranslate nohighlight">\(x\)</span> y otro sobre el eje <span class="math notranslate nohighlight">\(y\)</span> sujetos a las siguientes condiciones:</p>
+<ul class="simple">
+<li><p>El origen de ambos sistemas unidimensionales coincide con el punto <span class="math notranslate nohighlight">\(O\)</span>, correspondiente a la intersección de los dos ejes.</p></li>
+<li><p>El eje <span class="math notranslate nohighlight">\(x\)</span> se orienta positivamente de izquierda a derecha, en tanto que el eje <span class="math notranslate nohighlight">\(y\)</span> se orienta positivamente de abajo hacia arriba.</p></li>
+<li><p>La semirrecta del eje <span class="math notranslate nohighlight">\(x\)</span> conformada por coordenadas positivas se denomina <strong>semieje</strong> <span class="math notranslate nohighlight">\(x\)</span> <strong>positivo</strong>, y de manera análoga, la porción superior del eje <span class="math notranslate nohighlight">\(y\)</span> recibe el nombre de <strong>semieje</strong> <span class="math notranslate nohighlight">\(y\)</span> <strong>positivo</strong>.</p></li>
+</ul>
+<p>Mediante esta construcción se establece una correspondencia biunívoca entre los puntos del plano <span class="math notranslate nohighlight">\(\mathscr{P}\)</span> y los pares ordenados de números reales.</p>
+</section>
+<section id="coordenadas">
+<h2>Coordenadas<a class="headerlink" href="#coordenadas" title="Link to this heading"></a></h2>
+<p>Considérese un punto arbitrario <span class="math notranslate nohighlight">\(P\)</span> ubicado en el plano (véase la <strong>Figura 2-1</strong>). La recta vertical que atraviesa el punto <span class="math notranslate nohighlight">\(P\)</span> interseca al eje <span class="math notranslate nohighlight">\(x\)</span> en un único punto cuya coordenada lineal <span class="math notranslate nohighlight">\(a\)</span> se denomina <strong>coordenada</strong> <span class="math notranslate nohighlight">\(x\)</span> o <strong>abscisa</strong> de <span class="math notranslate nohighlight">\(P\)</span>. De forma análoga, la recta horizontal que pasa por <span class="math notranslate nohighlight">\(P\)</span> corta al eje <span class="math notranslate nohighlight">\(y\)</span> en un único punto cuya coordenada <span class="math notranslate nohighlight">\(b\)</span> recibe el nombre de <strong>coordenada</strong> <span class="math notranslate nohighlight">\(y\)</span> u <strong>ordenada</strong> de <span class="math notranslate nohighlight">\(P\)</span>. En virtud de esta correspondencia, a cada punto <span class="math notranslate nohighlight">\(P\)</span> del plano le queda asociado un único par ordenado <span class="math notranslate nohighlight">\((a, b)\)</span> de números reales y, recíprocamente, cada par ordenado <span class="math notranslate nohighlight">\((a, b)\)</span> determina de manera unívoca un punto en el plano.</p>
+<p>A modo de ejemplo ilustrativo, en la <strong>Figura 2-2</strong> se representan diversos puntos del plano cartesiano empleando exclusivamente coordenadas enteras por razones de claridad visual.</p>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="../../../_images/fig2-2.jpg"><img alt="Figura 2-2" src="../../../_images/fig2-2.jpg" style="width: 320px; height: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 2-2</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="rubric">EJEMPLO</p>
+<p><strong>(Ubicación de puntos mediante desplazamientos coordenados):</strong> En el sistema de coordenadas ilustrado en la <strong>Figura 2-3</strong>, la localización de un punto a partir de su par ordenado se realiza mediante desplazamientos ortogonales desde el origen <span class="math notranslate nohighlight">\(O\)</span>:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Para situar el punto de coordenadas <span class="math notranslate nohighlight">\((2, 3)\)</span>, se parte del origen, se avanza dos unidades hacia la derecha y posteriormente tres unidades hacia arriba.</p></li>
+<li><p>Para localizar el punto <span class="math notranslate nohighlight">\((-4, 2)\)</span>, se inicia en el origen, se desplaza cuatro unidades hacia la izquierda y luego dos unidades hacia arriba.</p></li>
+<li><p>Para ubicar el punto <span class="math notranslate nohighlight">\((-3, -1)\)</span>, se comienza en el origen, se recorren tres unidades hacia la izquierda y a continuación una unidad hacia abajo.</p></li>
+</ul>
+<p>El orden en que se ejecutan estos desplazamientos resulta indiferente; por ejemplo, el punto <span class="math notranslate nohighlight">\((2, 3)\)</span> puede alcanzarse igualmente partiendo del origen, ascendiendo tres unidades y desplazándose luego dos unidades hacia la derecha.</p>
+</div></blockquote>
+</section>
+<section id="cuadrantes">
+<h2>Cuadrantes<a class="headerlink" href="#cuadrantes" title="Link to this heading"></a></h2>
+<p>Una vez establecido un sistema de coordenadas rectangulares sobre el plano <span class="math notranslate nohighlight">\(\mathscr{P}\)</span>, la totalidad del plano —excluyendo los propios ejes coordenados— queda particionada en cuatro regiones congruentes denominadas <strong>cuadrantes</strong>:</p>
+<ul class="simple">
+<li><p>El <strong>cuadrante I</strong>, situado en la región superior derecha, comprende el conjunto de todos los puntos cuyas coordenadas son ambas estrictamente positivas (<span class="math notranslate nohighlight">\(x &gt; 0\)</span> e <span class="math notranslate nohighlight">\(y &gt; 0\)</span>), tal como se observa en la <strong>Figura 2-4</strong>.</p></li>
+<li><p>El <strong>cuadrante II</strong> está integrado por todos los puntos cuya abscisa es negativa y cuya ordenada es positiva (<span class="math notranslate nohighlight">\(x &lt; 0\)</span> e <span class="math notranslate nohighlight">\(y &gt; 0\)</span>).</p></li>
+<li><p>Los <strong>cuadrantes III y IV</strong> corresponden respectivamente a las regiones inferior izquierda (<span class="math notranslate nohighlight">\(x &lt; 0\)</span>, <span class="math notranslate nohighlight">\(y &lt; 0\)</span>) e inferior derecha (<span class="math notranslate nohighlight">\(x &gt; 0\)</span>, <span class="math notranslate nohighlight">\(y &lt; 0\)</span>), según se muestra en la <strong>Figura 2-4</strong>.</p></li>
+</ul>
+<figure class="align-center" id="id3">
+<a class="reference internal image-reference" href="../../../_images/fig2-3.jpg"><img alt="Figura 2-3" src="../../../_images/fig2-3.jpg" style="width: 290px; height: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 2-3</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Por su parte, los puntos situados sobre el eje <span class="math notranslate nohighlight">\(x\)</span> presentan coordenadas de la forma <span class="math notranslate nohighlight">\((a, 0)\)</span>, mientras que los puntos pertenecientes al eje <span class="math notranslate nohighlight">\(y\)</span> tienen coordenadas de la forma <span class="math notranslate nohighlight">\((0, b)\)</span>.</p>
+<figure class="align-center" id="id4">
+<a class="reference internal image-reference" href="../../../_images/fig2-4.jpg"><img alt="Figura 2-4" src="../../../_images/fig2-4.jpg" style="width: 290px; height: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 2-4</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>En la práctica, cuando se hace referencia a un punto provisto de coordenadas <span class="math notranslate nohighlight">\((a, b)\)</span>, suele denotarse de manera abreviada como «el punto <span class="math notranslate nohighlight">\((a, b)\)</span>». A modo de ejemplo, es común expresar que «el punto <span class="math notranslate nohighlight">\((0, 1)\)</span> se sitúa sobre el eje <span class="math notranslate nohighlight">\(y\)</span>».</p>
+</section>
+<section id="formula-de-la-distancia">
+<h2>Fórmula de la distancia<a class="headerlink" href="#formula-de-la-distancia" title="Link to this heading"></a></h2>
+<p>La distancia <span class="math notranslate nohighlight">\(\overline{P_1 P_2}\)</span> comprendida entre dos puntos <span class="math notranslate nohighlight">\(P_1(x_1, y_1)\)</span> y <span class="math notranslate nohighlight">\(P_2(x_2, y_2)\)</span> dentro de un sistema de coordenadas cartesianas (véase la <strong>Figura 2-5</strong>) viene determinada por la expresión analítica de la distancia:</p>
+<div class="math notranslate nohighlight">
+\[\overline{P_1 P_2} = \sqrt{(x_1 - x_2)^2 + (y_1 - y_2)^2} \quad (2.1)\]</div>
+<p>Para justificar esta formulación, considérese el punto auxiliar <span class="math notranslate nohighlight">\(R\)</span> definido como la intersección de la recta vertical que pasa por <span class="math notranslate nohighlight">\(P_2\)</span> y la recta horizontal que pasa por <span class="math notranslate nohighlight">\(P_1\)</span>. La abscisa de <span class="math notranslate nohighlight">\(R\)</span> es <span class="math notranslate nohighlight">\(x_2\)</span> (coincidente con la de <span class="math notranslate nohighlight">\(P_2\)</span>), mientras que su ordenada es <span class="math notranslate nohighlight">\(y_1\)</span> (coincidente con la de <span class="math notranslate nohighlight">\(P_1\)</span>). Aplicando el teorema de Pitágoras al triángulo rectángulo formado, se tiene que <span class="math notranslate nohighlight">\((\overline{P_1 P_2})^2 = (\overline{P_1 R})^2 + (\overline{P_2 R})^2\)</span>. Si se proyectan los puntos <span class="math notranslate nohighlight">\(P_1\)</span> y <span class="math notranslate nohighlight">\(P_2\)</span> sobre el eje <span class="math notranslate nohighlight">\(x\)</span> obteniendo <span class="math notranslate nohighlight">\(A_1\)</span> y <span class="math notranslate nohighlight">\(A_2\)</span>, los segmentos <span class="math notranslate nohighlight">\(\overline{P_1 R}\)</span> y <span class="math notranslate nohighlight">\(\overline{A_1 A_2}\)</span> constituyen los lados opuestos de un rectángulo, de modo que <span class="math notranslate nohighlight">\(\overline{P_1 R} = \overline{A_1 A_2} = |x_1 - x_2|\)</span>. De manera análoga, se verifica que <span class="math notranslate nohighlight">\(\overline{P_2 R} = |y_1 - y_2|\)</span>. Sustituyendo estas longitudes en la relación pitagórica y extrayendo la raíz cuadrada principal, se obtiene la fórmula de la distancia <span class="math notranslate nohighlight">\((2.1)\)</span>, la cual conserva su validez incluso cuando los puntos <span class="math notranslate nohighlight">\(P_1\)</span> y <span class="math notranslate nohighlight">\(P_2\)</span> se encuentran alineados sobre una misma recta horizontal o vertical.</p>
+<figure class="align-center" id="id5">
+<a class="reference internal image-reference" href="../../../_images/fig2-5.jpg"><img alt="Figura 2-5" src="../../../_images/fig2-5.jpg" style="width: 320px; height: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 2-5</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="rubric">EJEMPLO</p>
+<p><strong>(Cálculo de distancias entre puntos):</strong></p>
+<blockquote>
+<div><ul>
+<li><p><strong>(a)</strong> La distancia entre los puntos <span class="math notranslate nohighlight">\((2, 5)\)</span> y <span class="math notranslate nohighlight">\((7, 17)\)</span> se obtiene aplicando la fórmula <span class="math notranslate nohighlight">\((2.1)\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\sqrt{(2 - 7)^2 + (5 - 17)^2} = \sqrt{(-5)^2 + (-12)^2} = \sqrt{25 + 144} = \sqrt{169} = 13\]</div>
+</li>
+<li><p><strong>(b)</strong> La distancia entre los puntos <span class="math notranslate nohighlight">\((1, 4)\)</span> y <span class="math notranslate nohighlight">\((5, 2)\)</span> viene dada por:</p>
+<div class="math notranslate nohighlight">
+\[\sqrt{(1 - 5)^2 + (4 - 2)^2} = \sqrt{(-4)^2 + (2)^2} = \sqrt{16 + 4} = \sqrt{20} = \sqrt{4}\sqrt{5} = 2\sqrt{5}\]</div>
+</li>
+</ul>
+</div></blockquote>
+</section>
+<section id="formulas-del-punto-medio">
+<h2>Fórmulas del punto medio<a class="headerlink" href="#formulas-del-punto-medio" title="Link to this heading"></a></h2>
+<p>El punto medio <span class="math notranslate nohighlight">\(M(x, y)\)</span> que biseca al segmento rectilíneo delimitado por los extremos <span class="math notranslate nohighlight">\(P_1(x_1, y_1)\)</span> y <span class="math notranslate nohighlight">\(P_2(x_2, y_2)\)</span> posee coordenadas que corresponden al promedio aritmético de las coordenadas de dichos puntos extremos (véase la <strong>Figura 2-6</strong>):</p>
+<div class="math notranslate nohighlight">
+\[x = \frac{x_1 + x_2}{2}, \quad y = \frac{y_1 + y_2}{2} \quad (2.2)\]</div>
+<p>Para justificar esta expresión, sean <span class="math notranslate nohighlight">\(A\)</span>, <span class="math notranslate nohighlight">\(B\)</span> y <span class="math notranslate nohighlight">\(C\)</span> las proyecciones ortogonales de <span class="math notranslate nohighlight">\(P_1\)</span>, <span class="math notranslate nohighlight">\(M\)</span> y <span class="math notranslate nohighlight">\(P_2\)</span> sobre el eje <span class="math notranslate nohighlight">\(x\)</span>, cuyas abscisas respectivas son <span class="math notranslate nohighlight">\(x_1\)</span>, <span class="math notranslate nohighlight">\(x\)</span> y <span class="math notranslate nohighlight">\(x_2\)</span>. Dado que las rectas proyectantes <span class="math notranslate nohighlight">\(P_1 A\)</span>, <span class="math notranslate nohighlight">\(MB\)</span> y <span class="math notranslate nohighlight">\(P_2 C\)</span> son paralelas entre sí, los cocientes de los segmentos determinados guardan la igualdad <span class="math notranslate nohighlight">\(\frac{\overline{P_1 M}}{\overline{MP_2}} = \frac{\overline{AB}}{\overline{BC}}\)</span>. Como <span class="math notranslate nohighlight">\(M\)</span> es el punto medio, se verifica que <span class="math notranslate nohighlight">\(\overline{P_1 M} = \overline{MP_2}\)</span> y, en consecuencia, <span class="math notranslate nohighlight">\(\overline{AB} = \overline{BC}\)</span>. Expresando estas longitudes en función de las abscisas, se tiene <span class="math notranslate nohighlight">\(\overline{AB} = x - x_1\)</span> y <span class="math notranslate nohighlight">\(\overline{BC} = x_2 - x\)</span>, lo que conduce a la ecuación <span class="math notranslate nohighlight">\(x - x_1 = x_2 - x\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+x - x_1 &amp;= x_2 - x \\
+2x &amp;= x_1 + x_2 \\
+x &amp;= \frac{x_1 + x_2}{2}
+\end{aligned}\end{split}\]</div>
+<p><em>(Esta misma relación algebraica conserva su validez cuando el punto</em> <span class="math notranslate nohighlight">\(P_2\)</span> <em>se sitúa a la izquierda de</em> <span class="math notranslate nohighlight">\(P_1`*, caso en el cual* :math:\)</span>overline{AB} = x_1 - x` <em>y</em> <span class="math notranslate nohighlight">\(\overline{BC} = x - x_2`*.)* De manera totalmente análoga, proyectando sobre el eje :math:`y\)</span> se deduce la ordenada media <span class="math notranslate nohighlight">\(y = \frac{y_1 + y_2}{2}\)</span>.</p>
+<figure class="align-center" id="id6">
+<a class="reference internal image-reference" href="../../../_images/fig2-6.jpg"><img alt="Figura 2-6" src="../../../_images/fig2-6.jpg" style="width: 320px; height: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 2-6</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="rubric">EJEMPLO</p>
+<p><strong>(Determinación del punto medio):</strong></p>
+<blockquote>
+<div><ul>
+<li><p><strong>(a)</strong> Las coordenadas del punto medio del segmento que une los puntos <span class="math notranslate nohighlight">\((2, 9)\)</span> y <span class="math notranslate nohighlight">\((4, 3)\)</span> son:</p>
+<div class="math notranslate nohighlight">
+\[\left(\frac{2 + 4}{2}, \frac{9 + 3}{2}\right) = (3, 6)\]</div>
+</li>
+<li><p><strong>(b)</strong> El punto equidistante entre <span class="math notranslate nohighlight">\((-5, 1)\)</span> y <span class="math notranslate nohighlight">\((1, 4)\)</span> viene determinado por:</p>
+<div class="math notranslate nohighlight">
+\[\left(\frac{-5 + 1}{2}, \frac{1 + 4}{2}\right) = \left(-2, \frac{5}{2}\right)\]</div>
+</li>
+</ul>
+</div></blockquote>
+</section>
+<section id="demostraciones-de-teoremas-geometricos">
+<h2>Demostraciones de teoremas geométricos<a class="headerlink" href="#demostraciones-de-teoremas-geometricos" title="Link to this heading"></a></h2>
+<p>La demostración de diversos teoremas propios de la geometría euclidiana puede abordarse de manera considerablemente más directa mediante el empleo de sistemas de coordenadas rectangulares que a través de deducciones puramente axiomáticas. Los razonamientos desarrollados mediante representaciones algebraicas y coordenadas reciben la denominación de <strong>demostraciones analíticas</strong>, en contraposición a aquellas fundamentadas exclusivamente en axiomas y teoremas previos, conocidas como <strong>demostraciones sintéticas</strong>.</p>
+<ul>
+<li><p><strong>Ejemplo (Teorema de la base media de un triángulo):</strong> Se demuestra analíticamente que la longitud del segmento rectilíneo que une los puntos medios de dos lados cualesquiera de un triángulo equivale exactamente a la mitad de la longitud del tercer lado. Para ello, se sitúa el triángulo sobre un sistema de coordenadas cartesianas de forma que el vértice <span class="math notranslate nohighlight">\(A\)</span> coincida con el origen <span class="math notranslate nohighlight">\((0, 0)\)</span>, el tercer lado <span class="math notranslate nohighlight">\(AB\)</span> descanse sobre el semieje positivo de abscisas y el vértice restante <span class="math notranslate nohighlight">\(C\)</span> se ubique en el semiplano superior (<span class="math notranslate nohighlight">\(y &gt; 0\)</span>), tal como se ilustra en la <strong>Figura 2-7</strong>.</p>
+<figure class="align-center" id="id7">
+<a class="reference internal image-reference" href="../../../_images/fig2-7.jpg"><img alt="Figura 2-7" src="../../../_images/fig2-7.jpg" style="width: 320px; height: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 2-7</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Denótese por <span class="math notranslate nohighlight">\(b\)</span> la abscisa del vértice <span class="math notranslate nohighlight">\(B\)</span> (de modo que <span class="math notranslate nohighlight">\(\overline{AB} = b\)</span> y sus coordenadas son <span class="math notranslate nohighlight">\((b, 0)\)</span>), y asígnense al vértice <span class="math notranslate nohighlight">\(C\)</span> las coordenadas generales <span class="math notranslate nohighlight">\((u, v)\)</span>. Sean <span class="math notranslate nohighlight">\(M_1\)</span> y <span class="math notranslate nohighlight">\(M_2\)</span> los puntos medios respectivos de los lados <span class="math notranslate nohighlight">\(AC\)</span> y <span class="math notranslate nohighlight">\(BC\)</span>. Aplicando las fórmulas del punto medio <span class="math notranslate nohighlight">\((2.2)\)</span>, las coordenadas de <span class="math notranslate nohighlight">\(M_1\)</span> vienen dadas por <span class="math notranslate nohighlight">\(\left(\frac{u}{2}, \frac{v}{2}\right)\)</span>, mientras que las de <span class="math notranslate nohighlight">\(M_2\)</span> corresponden a <span class="math notranslate nohighlight">\(\left(\frac{u + b}{2}, \frac{v}{2}\right)\)</span>. Empleando la fórmula de la distancia <span class="math notranslate nohighlight">\((2.1)\)</span> entre ambos puntos medios, se obtiene:</p>
+<div class="math notranslate nohighlight">
+\[\overline{M_1 M_2} = \sqrt{\left(\frac{u}{2} - \frac{u + b}{2}\right)^2 + \left(\frac{v}{2} - \frac{v}{2}\right)^2} = \sqrt{\left(-\frac{b}{2}\right)^2} = \frac{b}{2}\]</div>
+<p>resultado que coincide precisamente con la mitad de la longitud del lado <span class="math notranslate nohighlight">\(AB\)</span>.</p>
+</li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="capitulo-1.html" class="btn btn-neutral float-left" title="Capítulo 1 - Sistemas de coordenadas lineales. Valor absoluto. Desigualdades" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="capitulo-3.html" class="btn btn-neutral float-right" title="Capítulo 3 - Rectas" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Raul Vilchez.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

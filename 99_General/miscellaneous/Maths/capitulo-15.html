@@ -1,0 +1,354 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capítulo 15 - Dibujo de curvas. Concavidad. Simetría &mdash; TecnicoSistemas (v2.2.0) 2.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=193045fc" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/simulation.png"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../../_static/js/theme.js?v=0e654b99"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Capítulo 16 - Repaso de Trigonometría" href="capitulo-16.html" />
+    <link rel="prev" title="Capítulo 14 - Valores máximos y mínimos" href="capitulo-14.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+  <div class="wy-side-nav-search" style="background: #2980B9">
+    <a href="https://raulvilchez.org/" class="icon icon-home" title="Técnico de Sistemas">TécnicoSistemas</a>
+
+    <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" />
+    </form>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/academico/index.html">Técnico Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/profesional/index.html">Sistema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/desarrollo/index.html">Development</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../01_Hardware/index.html">Índice de Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../02_Kernel/index.html">Kernel documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../03_Operating_Systems/index.html">Índice de Sistemas Operativos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../04_System_Administration/index.html">Índice de Administración de Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../05_Networking/index.html">Índice de Redes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../06_Software_and_Applications/index.html">Índice de Software, Aplicaciones y Supuestos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../07_Development/index.html">Índice de Desarrollo</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Unordered Topics</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../gitTrackNoStage.html">Tracking Untracked Files Without Staging Them</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gitSplitHunks.html">Splitting Files into Smaller Hunks for Staging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stagedLogs.html">Viewing the Log of Staged Changes in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stashedTask.html">Viewing Stashed Changes in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stashingFiles.html">Stashing Files Independently in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gitIssue.html">How to Open a GitHub Issue for LTP Kernel Headers Problem</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Herramientas de Graficación y Maths</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="index.html#calculo">Cálculo</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="capitulo-1.html">Capítulo 1 - Sistemas de coordenadas lineales. Valor absoluto. Desigualdades</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-2.html">Capítulo 2 - Sistemas de coordenadas rectangulares</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-3.html">Capítulo 3 - Rectas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-4.html">Capítulo 4 - Círculos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-5.html">Capítulo 5 - Ecuaciones y sus gráficas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-6.html">Capítulo 6 - Funciones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-7.html">Capítulo 7 - Límites</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-8.html">Capítulo 8 - Continuidad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-9.html">Capítulo 9 - La derivada</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-10.html">Capítulo 10 - Reglas para derivar funciones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-11.html">Capítulo 11 - Derivación implícita</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-12.html">Capítulo 12 - Rectas tangentes y normales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-13.html">Capítulo 13 - Teorema del valor medio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-14.html">Capítulo 14 - Valores máximos y mínimos</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Capítulo 15 - Dibujo de curvas. Concavidad. Simetría</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-16.html">Capítulo 16 - Repaso de Trigonometría</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-17.html">Capítulo 17 - Derivación de funciones trigonométricas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-18.html">Capítulo 18 - Funciones trigonométricas inversas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-19.html">Capítulo 19 - Movimiento rectilíneo y circular</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-20.html">Capítulo 20 - Razones o tasas de cambio relacionadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-21.html">Capítulo 21 - Diferenciales. Método de Newton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-22.html">Capítulo 22 - Antiderivadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-23.html">Capítulo 23 - La integral definida. Área bajo una curva</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-24.html">Capítulo 24 - Teorema fundamental del cálculo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-25.html">Capítulo 25 - El logaritmo natural</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-26.html">Capítulo 26 - Funciones exponenciales y logarítmicas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-27.html">Capítulo 27 - Regla de L’Hôpital</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-28.html">Capítulo 28 - Crecimiento y decrecimiento exponencial</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-29.html">Capítulo 29 - Área y longitud de arco</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-30.html">Capítulo 30 - Aplicaciones de integración II: Volumen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-31.html">Capítulo 31 - Técnicas de integración I: Integración por partes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-32.html">Capítulo 32 - Técnicas de integración II</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-33.html">Capítulo 33 - Técnicas de integración III: Fracciones parciales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-34.html">Capítulo 34 - Sustituciones misceláneas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-35.html">Capítulo 35 - Integrales impropias</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-36.html">Capítulo 36 - Área de una superficie de revolución</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-37.html">Capítulo 37 - Representación paramétrica de curvas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-38.html">Capítulo 38 - Curvatura</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-39.html">Capítulo 39 - Vectores en un plano</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-40.html">Capítulo 40 - Movimiento curvilíneo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-41.html">Capítulo 41 - Coordenadas polares</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-42.html">Capítulo 42 - Sucesiones infinitas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-43.html">Capítulo 43 - Series infinitas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-44.html">Capítulo 44 - Series con términos positivos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-45.html">Capítulo 45 - Series alternadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-46.html">Capítulo 46 - Series de potencias</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-47.html">Capítulo 47 - Series de Taylor y Maclaurin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-48.html">Capítulo 48 - Derivadas parciales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-49.html">Capítulo 49 - Diferencial total y diferenciabilidad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-50.html">Capítulo 50 - Vectores en el espacio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-51.html">Capítulo 51 - Superficies y curvas en el espacio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-52.html">Capítulo 52 - Derivadas direccionales. Valores máximo y mínimo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-53.html">Capítulo 53 - Derivación e integración de vectores</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-54.html">Capítulo 54 - Integrales dobles e iteradas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-55.html">Capítulo 55 - Centroides y momentos de inercia de áreas planas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-56.html">Capítulo 56 - Integración doble aplicada al volumen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-57.html">Capítulo 57 - Integrales triples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-58.html">Capítulo 58 - Masas de densidad variable</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-59.html">Capítulo 59 - Ecuaciones diferenciales de primer y sefundo orden</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Ejercicios/index.html">Ejercicios</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simbolos.html">Símbolos matemáticos</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#contenidos-de-la-seccion">Contenidos de la Sección</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../aws-overview.html">AWS (Amazon Web Services)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mailDrafts.html">Saving Draft Emails with the <code class="docutils literal notranslate"><span class="pre">mail</span></code> Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mailCmds.html">Linux Mail Command Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pathTruncator.html">Integrating Path Truncation into Read the Docs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../regexNotation.html">REGEX notation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_diffCounter.html">How to Get a Resumed (Counter) Output Using <code class="docutils literal notranslate"><span class="pre">diff</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verticalS.html">Vertical Space in reStructuredText</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeToLog.html">What Happens When You Pipe a Build Process to <code class="docutils literal notranslate"><span class="pre">less</span></code>: Processor Impact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardening-timedate-summary.html">Network Debugging Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardening-timedate.html">Network Connectivity Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../keyboard_debug.html">Debugging Linux Keyboard Ctrl Key Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../commitTypes.html">Tipos de Commits Estándar</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../siglas.html">Siglas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../changelog.html">Release Notes &amp; Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">TecnicoSistemas (v2.2.0)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Unordered Topics</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Herramientas de Graficación y Maths</a></li>
+      <li class="breadcrumb-item active">Capítulo 15 - Dibujo de curvas. Concavidad. Simetría</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/99_General/miscellaneous/Maths/capitulo-15.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="capitulo-15-dibujo-de-curvas-concavidad-simetria">
+<h1>Capítulo 15 - Dibujo de curvas. Concavidad. Simetría<a class="headerlink" href="#capitulo-15-dibujo-de-curvas-concavidad-simetria" title="Link to this heading"></a></h1>
+<section id="concavidad">
+<h2>Concavidad<a class="headerlink" href="#concavidad" title="Link to this heading"></a></h2>
+<p>Desde una perspectiva intuitiva, se afirma que un arco de curva es <strong>cóncavo hacia arriba</strong> cuando adopta una configuración semejante a la de una taza (véase la <strong>Figura 15-1(a)</strong>), mientras que se denomina <strong>cóncavo hacia abajo</strong> si presenta una geometría análoga a la de una cúpula (véase la <strong>Figura 15-1(b)</strong>). No obstante, este concepto admite una formulación matemática rigurosa: un arco es cóncavo hacia arriba si, para cada abscisa <span class="math notranslate nohighlight">\(x_0\)</span>, la curva se sitúa estrictamente por encima de su recta tangente en <span class="math notranslate nohighlight">\(x_0\)</span> dentro de algún entorno abierto alrededor de dicho punto. De manera simétrica, un arco es cóncavo hacia abajo si, para cada <span class="math notranslate nohighlight">\(x_0\)</span>, la gráfica queda situada por debajo de su recta tangente en <span class="math notranslate nohighlight">\(x_0\)</span> en algún intervalo abierto que contenga a <span class="math notranslate nohighlight">\(x_0\)</span>. En la práctica, la mayoría de las curvas exhiben alternancias entre ambos tipos de concavidad; por ejemplo, en la <strong>Figura 15-1(c)</strong>, la trayectoria es cóncava hacia abajo en los tramos comprendidos de <span class="math notranslate nohighlight">\(A\)</span> a <span class="math notranslate nohighlight">\(B\)</span> y de <span class="math notranslate nohighlight">\(C\)</span> a <span class="math notranslate nohighlight">\(D\)</span>, en tanto que resulta cóncava hacia arriba en el segmento de <span class="math notranslate nohighlight">\(B\)</span> a <span class="math notranslate nohighlight">\(C\)</span>.</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../../../_images/fig15-1.jpg"><img alt="Figura 15-1" src="../../../_images/fig15-1.jpg" style="width: 620px; height: 150px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 15-1</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>El signo de la segunda derivada de una función <span class="math notranslate nohighlight">\(f\)</span> proporciona información directa acerca de la concavidad de su representación gráfica.</p>
+<p><strong>Teorema 15.1 (Criterio de concavidad mediante la segunda derivada).</strong></p>
+<ul class="simple">
+<li><p><strong>(a)</strong> Si se verifica que <span class="math notranslate nohighlight">\(f''(x) &gt; 0\)</span> para todo <span class="math notranslate nohighlight">\(x\)</span> perteneciente al intervalo abierto <span class="math notranslate nohighlight">\((a, b)\)</span>, entonces la gráfica de <span class="math notranslate nohighlight">\(f\)</span> es <strong>cóncava hacia arriba</strong> en el intervalo <span class="math notranslate nohighlight">\(a &lt; x &lt; b\)</span>.</p></li>
+<li><p><strong>(b)</strong> Si se verifica que <span class="math notranslate nohighlight">\(f''(x) &lt; 0\)</span> para todo <span class="math notranslate nohighlight">\(x\)</span> perteneciente al intervalo abierto <span class="math notranslate nohighlight">\((a, b)\)</span>, entonces la gráfica de <span class="math notranslate nohighlight">\(f\)</span> es <strong>cóncava hacia abajo</strong> en el intervalo <span class="math notranslate nohighlight">\(a &lt; x &lt; b\)</span>.</p></li>
+</ul>
+<p class="rubric">EJEMPLO 1</p>
+<p><strong>(Análisis de concavidad):</strong></p>
+<blockquote>
+<div><ul>
+<li><p><strong>(a)</strong> Considérese la función cuadrática <span class="math notranslate nohighlight">\(f(x) = x^2\)</span>. Al calcular sus derivadas sucesivas se obtiene <span class="math notranslate nohighlight">\(f'(x) = 2x\)</span> y <span class="math notranslate nohighlight">\(f''(x) = 2\)</span>. Puesto que <span class="math notranslate nohighlight">\(f''(x) &gt; 0\)</span> para todo valor real de <span class="math notranslate nohighlight">\(x\)</span>, la gráfica de <span class="math notranslate nohighlight">\(f\)</span> es cóncava hacia arriba en todo su dominio, lo cual concuerda con su representación geométrica como una parábola que se abre hacia arriba.</p></li>
+<li><p><strong>(b)</strong> Considérese la función <span class="math notranslate nohighlight">\(f(x) = y = \sqrt{1 - x^2}\)</span>. Elevando al cuadrado se obtiene <span class="math notranslate nohighlight">\(y^2 = 1 - x^2\)</span>, es decir, <span class="math notranslate nohighlight">\(x^2 + y^2 = 1\)</span>, cuya representación gráfica corresponde a la semicircunferencia superior del círculo unitario centrado en el origen. Aplicando derivación implícita resulta <span class="math notranslate nohighlight">\(x + y y' = 0\)</span> y, derivando nuevamente, <span class="math notranslate nohighlight">\(1 + y y'' + (y')^2 = 0\)</span>, de donde se despeja:</p>
+<div class="math notranslate nohighlight">
+\[y'' = -\frac{1 + (y')^2}{y}\]</div>
+</li>
+</ul>
+<p>Dado que <span class="math notranslate nohighlight">\(y &gt; 0\)</span> en todo el interior del dominio (a excepción de los extremos <span class="math notranslate nohighlight">\(x = \pm 1\)</span>), se cumple que <span class="math notranslate nohighlight">\(y'' &lt; 0\)</span>, lo que demuestra que la gráfica es cóncava hacia abajo en todo su trazado, en consonancia con su geometría circular.</p>
+</div></blockquote>
+</section>
+<section id="puntos-de-inflexion">
+<h2>Puntos de inflexión<a class="headerlink" href="#puntos-de-inflexion" title="Link to this heading"></a></h2>
+<p>Un <strong>punto de inflexión</strong> sobre una curva <span class="math notranslate nohighlight">\(y = f(x)\)</span> es aquel punto en el cual se produce un cambio en el sentido de la concavidad, de modo que la gráfica resulta cóncava hacia arriba a un lado de dicho punto y cóncava hacia abajo al otro lado. En consecuencia, si la segunda derivada <span class="math notranslate nohighlight">\(y''\)</span> existe en un intervalo abierto que contenga a <span class="math notranslate nohighlight">\(x_0\)</span>, se verifica que <span class="math notranslate nohighlight">\(y'' &lt; 0\)</span> en un lado de <span class="math notranslate nohighlight">\(x_0\)</span> y <span class="math notranslate nohighlight">\(y'' &gt; 0\)</span> en el lado opuesto; por lo tanto, si <span class="math notranslate nohighlight">\(y''\)</span> es continua en <span class="math notranslate nohighlight">\(x_0\)</span>, necesariamente deberá anularse en dicho punto (<span class="math notranslate nohighlight">\(y'' = 0\)</span> en <span class="math notranslate nohighlight">\(x_0\)</span>).</p>
+<p><strong>Teorema 15.2 (Condición necesaria para puntos de inflexión).</strong> Si la representación gráfica de una función <span class="math notranslate nohighlight">\(f\)</span> posee un punto de inflexión en <span class="math notranslate nohighlight">\(x_0\)</span>, y su segunda derivada <span class="math notranslate nohighlight">\(f''\)</span> existe en un intervalo abierto que contiene a <span class="math notranslate nohighlight">\(x_0\)</span> siendo continua en dicho punto, entonces se cumple que <span class="math notranslate nohighlight">\(f''(x_0) = 0\)</span>.</p>
+<p class="rubric">EJEMPLO 2</p>
+<p><strong>(Determinación de puntos de inflexión):</strong></p>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>(a)</strong> Para la función cúbica <span class="math notranslate nohighlight">\(f(x) = x^3\)</span>, sus derivadas son <span class="math notranslate nohighlight">\(f'(x) = 3x^2\)</span> y <span class="math notranslate nohighlight">\(f''(x) = 6x\)</span>. Se observa que <span class="math notranslate nohighlight">\(f''(x) &lt; 0\)</span> para <span class="math notranslate nohighlight">\(x &lt; 0\)</span> y <span class="math notranslate nohighlight">\(f''(x) &gt; 0\)</span> para <span class="math notranslate nohighlight">\(x &gt; 0\)</span>. En consecuencia, la gráfica presenta un punto de inflexión en <span class="math notranslate nohighlight">\(x = 0\)</span> (véase la <strong>Figura 5-5</strong>), verificándose <span class="math notranslate nohighlight">\(f''(0) = 0\)</span> de acuerdo con el Teorema 15.2.</p></li>
+<li><p><strong>(b)</strong> Considérese la función <span class="math notranslate nohighlight">\(f(x) = x^4\)</span>, cuyas derivadas sucesivas son <span class="math notranslate nohighlight">\(f'(x) = 4x^3\)</span> y <span class="math notranslate nohighlight">\(f''(x) = 12x^2\)</span>. Aunque la ecuación <span class="math notranslate nohighlight">\(f''(x) = 0\)</span> arroja la raíz <span class="math notranslate nohighlight">\(x = 0\)</span>, la gráfica de <span class="math notranslate nohighlight">\(f\)</span> carece de punto de inflexión en el origen, puesto que <span class="math notranslate nohighlight">\(f''(x) &gt; 0\)</span> para todo <span class="math notranslate nohighlight">\(x \neq 0\)</span>, siendo la curva cóncava hacia arriba en toda su extensión.</p></li>
+<li><p><strong>(c)</strong> Sea el polinomio <span class="math notranslate nohighlight">\(f(x) = \frac{1}{3}x^3 + \frac{1}{2}x^2 - 6x + 8\)</span>. Resolviendo la ecuación de su segunda derivada <span class="math notranslate nohighlight">\(f''(x) = 2x + 1 = 0\)</span>, se halla el candidato <span class="math notranslate nohighlight">\(x = -\frac{1}{2}\)</span>, correspondiente al punto <span class="math notranslate nohighlight">\(\left(-\frac{1}{2}, \frac{133}{12}\right)\)</span>. Este punto constituye efectivamente un punto de inflexión, dado que <span class="math notranslate nohighlight">\(f''(x) &lt; 0\)</span> para <span class="math notranslate nohighlight">\(x &lt; -\frac{1}{2}\)</span> y <span class="math notranslate nohighlight">\(f''(x) &gt; 0\)</span> para <span class="math notranslate nohighlight">\(x &gt; -\frac{1}{2}\)</span> (véase la <strong>Figura 14-5</strong>).</p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="asintotas-verticales">
+<h2>Asíntotas verticales<a class="headerlink" href="#asintotas-verticales" title="Link to this heading"></a></h2>
+<p>Una recta vertical <span class="math notranslate nohighlight">\(x = x_0\)</span> recibe el nombre de <strong>asíntota vertical</strong> de la gráfica de una función <span class="math notranslate nohighlight">\(f\)</span> si los valores funcionales <span class="math notranslate nohighlight">\(f(x)\)</span> tienden hacia <span class="math notranslate nohighlight">\(+\infty\)</span> o <span class="math notranslate nohighlight">\(-\infty\)</span> a medida que <span class="math notranslate nohighlight">\(x\)</span> se aproxima hacia <span class="math notranslate nohighlight">\(x_0\)</span> ya sea por la izquierda o por la derecha. Cuando <span class="math notranslate nohighlight">\(f(x)\)</span> corresponde a una función racional de la forma <span class="math notranslate nohighlight">\(\frac{g(x)}{h(x)}\)</span>, siendo <span class="math notranslate nohighlight">\(g\)</span> y <span class="math notranslate nohighlight">\(h\)</span> funciones continuas, la gráfica de <span class="math notranslate nohighlight">\(f\)</span> presenta una asíntota vertical en toda recta <span class="math notranslate nohighlight">\(x = x_0\)</span> para la cual se anule el denominador (<span class="math notranslate nohighlight">\(h(x_0) = 0\)</span>) sin que se anule simultáneamente el numerador (<span class="math notranslate nohighlight">\(g(x_0) \neq 0\)</span>).</p>
+</section>
+<section id="asintotas-horizontales">
+<h2>Asíntotas horizontales<a class="headerlink" href="#asintotas-horizontales" title="Link to this heading"></a></h2>
+<p>Una recta horizontal <span class="math notranslate nohighlight">\(y = y_0\)</span> se denomina <strong>asíntota horizontal</strong> de la gráfica de una función <span class="math notranslate nohighlight">\(f\)</span> si se verifica al menos uno de los siguientes límites en el infinito:</p>
+<div class="math notranslate nohighlight">
+\[\lim_{x \to +\infty} f(x) = y_0 \quad \text{o bien} \quad \lim_{x \to -\infty} f(x) = y_0\]</div>
+<p>Geométricamente, esto implica que la trayectoria de la gráfica se aproxima indefinidamente hacia la recta horizontal conforme la variable independiente se desplaza hacia la derecha o hacia la izquierda sin acotación.</p>
+<p class="rubric">EJEMPLO 3</p>
+<p><strong>(Identificación de asíntotas verticales y horizontales):</strong></p>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>(a)</strong> Dada la función recíproca <span class="math notranslate nohighlight">\(f(x) = \frac{1}{x}\)</span>, su gráfica posee una asíntota vertical en <span class="math notranslate nohighlight">\(x = 0\)</span>, a la cual se aproxima tanto por la derecha como por la izquierda, y una asíntota horizontal en el eje de abscisas (<span class="math notranslate nohighlight">\(y = 0\)</span>), hacia la cual tiende tanto hacia la izquierda como hacia la derecha (véase la <strong>Figura 5-21</strong>).</p></li>
+<li><p><strong>(b)</strong> Para la función <span class="math notranslate nohighlight">\(f(x) = \frac{1}{x - 2}\)</span>, existe una asíntota vertical en <span class="math notranslate nohighlight">\(x = 2\)</span> y una asíntota horizontal en <span class="math notranslate nohighlight">\(y = 0\)</span> (el eje <span class="math notranslate nohighlight">\(x\)</span>), aproximándose la curva a ambas tanto por la izquierda como por la derecha (véase la <strong>Figura 14-7</strong>).</p></li>
+<li><p><strong>(c)</strong> Considérese la función racional <span class="math notranslate nohighlight">\(f(x) = \frac{x - 2}{(x - 1)(x + 3)}\)</span>. Su representación gráfica presenta dos asíntotas verticales ubicadas en <span class="math notranslate nohighlight">\(x = 1\)</span> y <span class="math notranslate nohighlight">\(x = -3\)</span>, junto con una asíntota horizontal en <span class="math notranslate nohighlight">\(y = 0\)</span>, a la cual se aproxima en ambos extremos del eje real.</p></li>
+<li><p><strong>(d)</strong> Sea la función <span class="math notranslate nohighlight">\(f(x) = \frac{x + 4}{x - 3}\)</span>. Su gráfica admite una asíntota vertical en la recta <span class="math notranslate nohighlight">\(x = 3\)</span> y una asíntota horizontal en <span class="math notranslate nohighlight">\(y = 1\)</span>, aproximándose asintóticamente a ambas tanto por la izquierda como por la derecha.</p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="simetria">
+<h2>Simetría<a class="headerlink" href="#simetria" title="Link to this heading"></a></h2>
+<p>Se establece que dos puntos <span class="math notranslate nohighlight">\(P\)</span> y <span class="math notranslate nohighlight">\(Q\)</span> son <strong>simétricos respecto a una recta</strong> <span class="math notranslate nohighlight">\(l\)</span> si dicha recta constituye la mediatriz del segmento rectilíneo que une <span class="math notranslate nohighlight">\(P\)</span> con <span class="math notranslate nohighlight">\(Q\)</span> (véase la <strong>Figura 15-2(a)</strong>). De manera análoga, se afirma que dos puntos <span class="math notranslate nohighlight">\(P\)</span> y <span class="math notranslate nohighlight">\(Q\)</span> son <strong>simétricos respecto a un punto</strong> <span class="math notranslate nohighlight">\(B\)</span> si <span class="math notranslate nohighlight">\(B\)</span> coincide con el punto medio del segmento que conecta a <span class="math notranslate nohighlight">\(P\)</span> y <span class="math notranslate nohighlight">\(Q\)</span>.</p>
+<p>Una curva se denomina <strong>simétrica respecto a una recta</strong> <span class="math notranslate nohighlight">\(l\)</span> (o, respectivamente, respecto a un punto <span class="math notranslate nohighlight">\(B\)</span>) si, para cualquier punto <span class="math notranslate nohighlight">\(P\)</span> perteneciente a la curva, existe otro punto <span class="math notranslate nohighlight">\(Q\)</span> sobre la misma curva tal que <span class="math notranslate nohighlight">\(P\)</span> y <span class="math notranslate nohighlight">\(Q\)</span> resultan simétricos respecto a <span class="math notranslate nohighlight">\(l\)</span> (o respecto al punto <span class="math notranslate nohighlight">\(B\)</span>), tal como se ilustra en las <strong>Figuras 15-2(b)</strong> y <strong>15-2(c)</strong>. Cuando una curva posee simetría respecto a una recta <span class="math notranslate nohighlight">\(l\)</span>, dicha recta recibe el nombre de <strong>eje de simetría</strong> de la curva; por ejemplo, toda recta que atraviesa el centro de una circunferencia constituye un eje de simetría de la misma.</p>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="../../../_images/fig15-2.jpg"><img alt="Figura 15-2" src="../../../_images/fig15-2.jpg" style="width: 6000px; height: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 15-2</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>En el plano cartesiano, los puntos de coordenadas <span class="math notranslate nohighlight">\((x, y)\)</span> y <span class="math notranslate nohighlight">\((-x, y)\)</span> son simétricos respecto al eje de ordenadas (<span class="math notranslate nohighlight">\(y\)</span>), mientras que los puntos <span class="math notranslate nohighlight">\((x, y)\)</span> y <span class="math notranslate nohighlight">\((x, -y)\)</span> son simétricos respecto al eje de abscisas (<span class="math notranslate nohighlight">\(x\)</span>). Por su parte, los puntos <span class="math notranslate nohighlight">\((x, y)\)</span> y <span class="math notranslate nohighlight">\((-x, -y)\)</span> son simétricos respecto al origen de coordenadas (véase la <strong>Figura 15-3(a–c)</strong>).</p>
+<figure class="align-center" id="id3">
+<a class="reference internal image-reference" href="../../../_images/fig15-3.jpg"><img alt="Figura 15-3" src="../../../_images/fig15-3.jpg" style="width: 600px; height: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 15-3</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Considérese la representación gráfica definida por una ecuación implícita <span class="math notranslate nohighlight">\(F(x, y) = 0\)</span>. A partir de las relaciones de coordenadas anteriores se deducen los siguientes criterios algebraicos de simetría:</p>
+<ul class="simple">
+<li><p><strong>(i)</strong> La gráfica es simétrica respecto al eje <span class="math notranslate nohighlight">\(y\)</span> si y solo si la condición <span class="math notranslate nohighlight">\(F(x, y) = 0\)</span> implica que <span class="math notranslate nohighlight">\(F(-x, y) = 0\)</span>.</p></li>
+<li><p><strong>(ii)</strong> La gráfica es simétrica respecto al eje <span class="math notranslate nohighlight">\(x\)</span> si y solo si la condición <span class="math notranslate nohighlight">\(F(x, y) = 0\)</span> implica que <span class="math notranslate nohighlight">\(F(x, -y) = 0\)</span>.</p></li>
+<li><p><strong>(iii)</strong> La gráfica es simétrica respecto al origen si y solo si la condición <span class="math notranslate nohighlight">\(F(x, y) = 0\)</span> implica que <span class="math notranslate nohighlight">\(F(-x, -y) = 0\)</span>.</p></li>
+</ul>
+<p class="rubric">EJEMPLO 4</p>
+<p><strong>(Identificación de simetrías en curvas):</strong></p>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>(a)</strong> La parábola definida por la ecuación <span class="math notranslate nohighlight">\(y = x^2\)</span> presenta simetría respecto al eje <span class="math notranslate nohighlight">\(y\)</span>.</p></li>
+<li><p><strong>(b)</strong> La parábola definida por la ecuación <span class="math notranslate nohighlight">\(x = y^2\)</span> es simétrica respecto al eje <span class="math notranslate nohighlight">\(x\)</span>.</p></li>
+<li><p><strong>(c)</strong> La circunferencia <span class="math notranslate nohighlight">\(x^2 + y^2 = r^2\)</span>, la elipse <span class="math notranslate nohighlight">\(\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1\)</span> y la hipérbola <span class="math notranslate nohighlight">\(\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1\)</span> son simultáneamente simétricas respecto al eje <span class="math notranslate nohighlight">\(y\)</span>, al eje <span class="math notranslate nohighlight">\(x\)</span> y al origen de coordenadas.</p></li>
+</ul>
+</div></blockquote>
+<p class="rubric">EJEMPLO 5</p>
+<p><strong>(Simetría respecto a la recta identidad):</strong> Un punto arbitrario <span class="math notranslate nohighlight">\(P(a, b)\)</span> es simétrico al punto <span class="math notranslate nohighlight">\(Q(b, a)\)</span> respecto a la recta <span class="math notranslate nohighlight">\(y = x\)</span>. Para demostrarlo, obsérvese en primer lugar que la recta <span class="math notranslate nohighlight">\(PQ\)</span> tiene pendiente <span class="math notranslate nohighlight">\(-1\)</span>; dado que la recta <span class="math notranslate nohighlight">\(y = x\)</span> tiene pendiente <span class="math notranslate nohighlight">\(1\)</span>, ambas rectas resultan perpendiculares entre sí. En segundo lugar, el punto medio del segmento <span class="math notranslate nohighlight">\(PQ\)</span> posee coordenadas <span class="math notranslate nohighlight">\(\left(\frac{a + b}{2}, \frac{b + a}{2}\right)\)</span>, las cuales satisfacen la ecuación <span class="math notranslate nohighlight">\(y = x\)</span>. Por consiguiente, la recta <span class="math notranslate nohighlight">\(y = x\)</span> constituye la mediatriz del segmento <span class="math notranslate nohighlight">\(PQ\)</span>.</p>
+</section>
+<section id="funciones-inversas-y-simetria">
+<h2>Funciones inversas y simetría<a class="headerlink" href="#funciones-inversas-y-simetria" title="Link to this heading"></a></h2>
+<p>Se establece que dos curvas <span class="math notranslate nohighlight">\(C_1\)</span> y <span class="math notranslate nohighlight">\(C_2\)</span> son <strong>simétricas entre sí respecto a una recta</strong> <span class="math notranslate nohighlight">\(l\)</span> si, para cualquier punto <span class="math notranslate nohighlight">\(P\)</span> perteneciente a una de las curvas, el punto <span class="math notranslate nohighlight">\(Q\)</span> simétrico a <span class="math notranslate nohighlight">\(P\)</span> respecto a <span class="math notranslate nohighlight">\(l\)</span> se encuentra ubicado sobre la otra curva (en términos geométricos, al reflejar una de las curvas sobre el eje <span class="math notranslate nohighlight">\(l\)</span>, se obtiene exactamente la otra).</p>
+<p><strong>Teorema 15.3 (Simetría entre una función y su inversa).</strong> Sea <span class="math notranslate nohighlight">\(f\)</span> cualquier función inyectiva (uno a uno) y sea <span class="math notranslate nohighlight">\(f^{-1}\)</span> su función inversa. Entonces, las representaciones gráficas de <span class="math notranslate nohighlight">\(f\)</span> y de <span class="math notranslate nohighlight">\(f^{-1}\)</span> son simétricas entre sí respecto a la recta <span class="math notranslate nohighlight">\(y = x\)</span>.</p>
+<p>La demostración es directa: supóngase que un punto <span class="math notranslate nohighlight">\((a, b)\)</span> pertenece a la gráfica de <span class="math notranslate nohighlight">\(f\)</span>, lo que equivale a afirmar que <span class="math notranslate nohighlight">\(f(a) = b\)</span>. Por definición de función inversa, se cumple que <span class="math notranslate nohighlight">\(f^{-1}(b) = a\)</span>, de modo que el punto <span class="math notranslate nohighlight">\((b, a)\)</span> pertenece a la gráfica de <span class="math notranslate nohighlight">\(f^{-1}\)</span>. De acuerdo con el Ejemplo 5, los puntos <span class="math notranslate nohighlight">\((a, b)\)</span> y <span class="math notranslate nohighlight">\((b, a)\)</span> son simétricos respecto a la recta <span class="math notranslate nohighlight">\(y = x\)</span>.</p>
+<p class="rubric">EJEMPLO 6</p>
+<p><strong>(Gráficas de funciones inversas):</strong></p>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>(a)</strong> Si se considera la función lineal <span class="math notranslate nohighlight">\(f(x) = 2x\)</span>, su función inversa viene dada por <span class="math notranslate nohighlight">\(f^{-1}(x) = \frac{1}{2}x\)</span>. En consecuencia, las rectas <span class="math notranslate nohighlight">\(y = 2x\)</span> e <span class="math notranslate nohighlight">\(y = \frac{1}{2}x\)</span> son simétricas entre sí respecto a la recta <span class="math notranslate nohighlight">\(y = x\)</span>.</p></li>
+<li><p><strong>(b)</strong> Sea <span class="math notranslate nohighlight">\(C_1\)</span> la parábola correspondiente a <span class="math notranslate nohighlight">\(y = x^2\)</span> y sea <span class="math notranslate nohighlight">\(C_2\)</span> la parábola definida por <span class="math notranslate nohighlight">\(x = y^2\)</span>. Ambas curvas <span class="math notranslate nohighlight">\(C_1\)</span> y <span class="math notranslate nohighlight">\(C_2\)</span> son simétricas entre sí respecto a la recta <span class="math notranslate nohighlight">\(y = x\)</span>, puesto que la ecuación <span class="math notranslate nohighlight">\(x = y^2\)</span> se obtiene directamente de <span class="math notranslate nohighlight">\(y = x^2\)</span> al permutar las variables <span class="math notranslate nohighlight">\(x\)</span> e <span class="math notranslate nohighlight">\(y\)</span>.</p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="funciones-pares-e-impares">
+<h2>Funciones pares e impares<a class="headerlink" href="#funciones-pares-e-impares" title="Link to this heading"></a></h2>
+<p>Se dice que una función <span class="math notranslate nohighlight">\(f\)</span> es <strong>par</strong> si, para todo valor <span class="math notranslate nohighlight">\(x\)</span> perteneciente a su dominio, el opuesto <span class="math notranslate nohighlight">\(-x\)</span> también pertenece a dicho dominio y se verifica la igualdad <span class="math notranslate nohighlight">\(f(-x) = f(x)\)</span>. De forma análoga, se afirma que <span class="math notranslate nohighlight">\(f\)</span> es una <strong>función impar</strong> si, para todo <span class="math notranslate nohighlight">\(x\)</span> de su dominio, <span class="math notranslate nohighlight">\(-x\)</span> también está en el dominio y se cumple que <span class="math notranslate nohighlight">\(f(-x) = -f(x)\)</span>.</p>
+<ul class="simple">
+<li><p><strong>Ejemplo 7 (Polinomios pares e impares):</strong> Todo polinomio compuesto exclusivamente por potencias pares de la variable independiente, como <span class="math notranslate nohighlight">\(3x^6 - 8x^2 + 7\)</span>, define una función par. Por el contrario, todo polinomio integrado únicamente por potencias impares de <span class="math notranslate nohighlight">\(x\)</span>, tal como <span class="math notranslate nohighlight">\(5x^9 + 2x^5 - 4x^3\)</span>, define una función impar.</p></li>
+</ul>
+<p>Una función <span class="math notranslate nohighlight">\(f\)</span> es par si y solo si su representación gráfica es simétrica respecto al eje <span class="math notranslate nohighlight">\(y\)</span>. En efecto, supóngase que <span class="math notranslate nohighlight">\(f\)</span> es par y que un punto <span class="math notranslate nohighlight">\((x, y)\)</span> pertenece a su gráfica, por lo que <span class="math notranslate nohighlight">\(y = f(x)\)</span>; entonces se cumple <span class="math notranslate nohighlight">\(y = f(-x)\)</span> y, por consiguiente, el punto <span class="math notranslate nohighlight">\((-x, y)\)</span> también reside en la gráfica, garantizando la simetría axial respecto al eje de ordenadas.</p>
+<p>De manera correspondiente, una función <span class="math notranslate nohighlight">\(f\)</span> es impar si y solo si su gráfica es simétrica respecto al origen de coordenadas. Supóngase que <span class="math notranslate nohighlight">\(f\)</span> es impar y que <span class="math notranslate nohighlight">\((x, y)\)</span> está en su gráfica (<span class="math notranslate nohighlight">\(y = f(x)\)</span>); de ello se deduce que <span class="math notranslate nohighlight">\(-y = f(-x)\)</span>, lo cual sitúa al punto <span class="math notranslate nohighlight">\((-x, -y)\)</span> sobre la gráfica, estableciendo la simetría central respecto al origen.</p>
+</section>
+<section id="sugerencias-para-dibujar-el-grafico-de-y-f-x">
+<h2>Sugerencias para dibujar el gráfico de <span class="math notranslate nohighlight">\(y = f(x)\)</span><a class="headerlink" href="#sugerencias-para-dibujar-el-grafico-de-y-f-x" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Calcular la primera derivada <span class="math notranslate nohighlight">\(y'\)</span> y, siempre que resulte analíticamente conveniente, la segunda derivada <span class="math notranslate nohighlight">\(y''\)</span>.</p></li>
+<li><p>Emplear <span class="math notranslate nohighlight">\(y'\)</span> para determinar todos los números críticos (aquellos puntos del dominio de <span class="math notranslate nohighlight">\(y\)</span> donde <span class="math notranslate nohighlight">\(y' = 0\)</span> o donde <span class="math notranslate nohighlight">\(y'\)</span> no está definida), y clasificar si dichos puntos corresponden a máximos o mínimos relativos aplicando el criterio de la segunda derivada o el de la primera derivada.</p></li>
+<li><p>Emplear la primera derivada <span class="math notranslate nohighlight">\(y'\)</span> para identificar los intervalos de monotonía en los cuales la función es creciente (cuando <span class="math notranslate nohighlight">\(y' &gt; 0\)</span>) o decreciente (cuando <span class="math notranslate nohighlight">\(y' &lt; 0\)</span>).</p></li>
+<li><p>Utilizar la segunda derivada <span class="math notranslate nohighlight">\(y''\)</span> para determinar las regiones donde la curva es cóncava hacia arriba (cuando <span class="math notranslate nohighlight">\(y'' &gt; 0\)</span>) o cóncava hacia abajo (cuando <span class="math notranslate nohighlight">\(y'' &lt; 0\)</span>), examinando además los puntos en los que <span class="math notranslate nohighlight">\(y'' = 0\)</span> para verificar si constituyen puntos de inflexión (es decir, si se produce un cambio de signo tal que <span class="math notranslate nohighlight">\(y'' &gt; 0\)</span> a un lado y <span class="math notranslate nohighlight">\(y'' &lt; 0\)</span> al otro lado del punto).</p></li>
+<li><p>Determinar las asíntotas verticales: si la función viene dada como un cociente <span class="math notranslate nohighlight">\(y = \frac{g(x)}{h(x)}\)</span>, existirá una asíntota vertical en <span class="math notranslate nohighlight">\(x = x_0\)</span> siempre que <span class="math notranslate nohighlight">\(h(x_0) = 0\)</span> y <span class="math notranslate nohighlight">\(g(x_0) \neq 0\)</span>.</p></li>
+<li><p>Identificar las asíntotas horizontales: si <span class="math notranslate nohighlight">\(\lim_{x \to +\infty} f(x) = y_0\)</span>, la recta <span class="math notranslate nohighlight">\(y = y_0\)</span> constituye una asíntota horizontal hacia la derecha; de manera análoga, si <span class="math notranslate nohighlight">\(\lim_{x \to -\infty} f(x) = y_0\)</span>, dicha recta es una asíntota horizontal hacia la izquierda.</p></li>
+<li><p>Analizar el comportamiento asintótico en el infinito: si <span class="math notranslate nohighlight">\(\lim_{x \to +\infty} f(x) = +\infty\)</span> (o <span class="math notranslate nohighlight">\(-\infty\)</span>), la curva crece (o decrece) sin cota hacia la derecha; de igual modo, si <span class="math notranslate nohighlight">\(\lim_{x \to -\infty} f(x) = +\infty\)</span> (o <span class="math notranslate nohighlight">\(-\infty\)</span>), la trayectoria asciende (o desciende) indefinidamente hacia la izquierda.</p></li>
+<li><p>Calcular los puntos de intersección con los ejes coordenados: la intersección con el eje <span class="math notranslate nohighlight">\(y\)</span> (evaluando en <span class="math notranslate nohighlight">\(x = 0\)</span>) y las intersecciones con el eje <span class="math notranslate nohighlight">\(x\)</span> (resolviendo la ecuación <span class="math notranslate nohighlight">\(y = 0\)</span>).</p></li>
+<li><p>Señalar los <strong>puntos angulosos</strong> (o puntos pico), aquellos en los cuales <span class="math notranslate nohighlight">\(y'\)</span> tiende hacia un valor finito por la izquierda y hacia un valor distinto por la derecha, tal como ocurre en el origen de la gráfica de <span class="math notranslate nohighlight">\(y = |x|\)</span>.</p></li>
+<li><p>Identificar toda <strong>cúspide</strong> (o punto de retroceso), donde <span class="math notranslate nohighlight">\(y'\)</span> tiende a <span class="math notranslate nohighlight">\(+\infty\)</span> desde ambos lados o a <span class="math notranslate nohighlight">\(-\infty\)</span> desde ambos lados, como sucede en el origen de la función <span class="math notranslate nohighlight">\(y = \sqrt{|x|}\)</span>.</p></li>
+<li><p>Hallar toda <strong>asíntota oblicua</strong> de ecuación <span class="math notranslate nohighlight">\(y = mx + b\)</span> que satisfaga alguna de las condiciones límite <span class="math notranslate nohighlight">\(\lim_{x \to +\infty} (f(x) - (mx + b)) = 0\)</span> o <span class="math notranslate nohighlight">\(\lim_{x \to -\infty} (f(x) - (mx + b)) = 0\)</span>.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="capitulo-14.html" class="btn btn-neutral float-left" title="Capítulo 14 - Valores máximos y mínimos" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="capitulo-16.html" class="btn btn-neutral float-right" title="Capítulo 16 - Repaso de Trigonometría" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Raul Vilchez.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,419 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capítulo 46 - Series de potencias &mdash; TecnicoSistemas (v2.2.0) 2.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=193045fc" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/simulation.png"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../../_static/js/theme.js?v=0e654b99"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Capítulo 47 - Series de Taylor y Maclaurin" href="capitulo-47.html" />
+    <link rel="prev" title="Capítulo 45 - Series alternadas" href="capitulo-45.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+  <div class="wy-side-nav-search" style="background: #2980B9">
+    <a href="https://raulvilchez.org/" class="icon icon-home" title="Técnico de Sistemas">TécnicoSistemas</a>
+
+    <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" />
+    </form>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/academico/index.html">Técnico Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/profesional/index.html">Sistema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/desarrollo/index.html">Development</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../01_Hardware/index.html">Índice de Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../02_Kernel/index.html">Kernel documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../03_Operating_Systems/index.html">Índice de Sistemas Operativos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../04_System_Administration/index.html">Índice de Administración de Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../05_Networking/index.html">Índice de Redes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../06_Software_and_Applications/index.html">Índice de Software, Aplicaciones y Supuestos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../07_Development/index.html">Índice de Desarrollo</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Unordered Topics</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../gitTrackNoStage.html">Tracking Untracked Files Without Staging Them</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gitSplitHunks.html">Splitting Files into Smaller Hunks for Staging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stagedLogs.html">Viewing the Log of Staged Changes in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stashedTask.html">Viewing Stashed Changes in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stashingFiles.html">Stashing Files Independently in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gitIssue.html">How to Open a GitHub Issue for LTP Kernel Headers Problem</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Herramientas de Graficación y Maths</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="index.html#calculo">Cálculo</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="capitulo-1.html">Capítulo 1 - Sistemas de coordenadas lineales. Valor absoluto. Desigualdades</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-2.html">Capítulo 2 - Sistemas de coordenadas rectangulares</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-3.html">Capítulo 3 - Rectas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-4.html">Capítulo 4 - Círculos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-5.html">Capítulo 5 - Ecuaciones y sus gráficas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-6.html">Capítulo 6 - Funciones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-7.html">Capítulo 7 - Límites</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-8.html">Capítulo 8 - Continuidad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-9.html">Capítulo 9 - La derivada</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-10.html">Capítulo 10 - Reglas para derivar funciones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-11.html">Capítulo 11 - Derivación implícita</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-12.html">Capítulo 12 - Rectas tangentes y normales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-13.html">Capítulo 13 - Teorema del valor medio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-14.html">Capítulo 14 - Valores máximos y mínimos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-15.html">Capítulo 15 - Dibujo de curvas. Concavidad. Simetría</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-16.html">Capítulo 16 - Repaso de Trigonometría</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-17.html">Capítulo 17 - Derivación de funciones trigonométricas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-18.html">Capítulo 18 - Funciones trigonométricas inversas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-19.html">Capítulo 19 - Movimiento rectilíneo y circular</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-20.html">Capítulo 20 - Razones o tasas de cambio relacionadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-21.html">Capítulo 21 - Diferenciales. Método de Newton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-22.html">Capítulo 22 - Antiderivadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-23.html">Capítulo 23 - La integral definida. Área bajo una curva</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-24.html">Capítulo 24 - Teorema fundamental del cálculo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-25.html">Capítulo 25 - El logaritmo natural</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-26.html">Capítulo 26 - Funciones exponenciales y logarítmicas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-27.html">Capítulo 27 - Regla de L’Hôpital</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-28.html">Capítulo 28 - Crecimiento y decrecimiento exponencial</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-29.html">Capítulo 29 - Área y longitud de arco</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-30.html">Capítulo 30 - Aplicaciones de integración II: Volumen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-31.html">Capítulo 31 - Técnicas de integración I: Integración por partes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-32.html">Capítulo 32 - Técnicas de integración II</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-33.html">Capítulo 33 - Técnicas de integración III: Fracciones parciales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-34.html">Capítulo 34 - Sustituciones misceláneas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-35.html">Capítulo 35 - Integrales impropias</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-36.html">Capítulo 36 - Área de una superficie de revolución</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-37.html">Capítulo 37 - Representación paramétrica de curvas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-38.html">Capítulo 38 - Curvatura</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-39.html">Capítulo 39 - Vectores en un plano</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-40.html">Capítulo 40 - Movimiento curvilíneo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-41.html">Capítulo 41 - Coordenadas polares</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-42.html">Capítulo 42 - Sucesiones infinitas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-43.html">Capítulo 43 - Series infinitas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-44.html">Capítulo 44 - Series con términos positivos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-45.html">Capítulo 45 - Series alternadas</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Capítulo 46 - Series de potencias</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-47.html">Capítulo 47 - Series de Taylor y Maclaurin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-48.html">Capítulo 48 - Derivadas parciales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-49.html">Capítulo 49 - Diferencial total y diferenciabilidad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-50.html">Capítulo 50 - Vectores en el espacio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-51.html">Capítulo 51 - Superficies y curvas en el espacio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-52.html">Capítulo 52 - Derivadas direccionales. Valores máximo y mínimo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-53.html">Capítulo 53 - Derivación e integración de vectores</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-54.html">Capítulo 54 - Integrales dobles e iteradas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-55.html">Capítulo 55 - Centroides y momentos de inercia de áreas planas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-56.html">Capítulo 56 - Integración doble aplicada al volumen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-57.html">Capítulo 57 - Integrales triples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-58.html">Capítulo 58 - Masas de densidad variable</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-59.html">Capítulo 59 - Ecuaciones diferenciales de primer y sefundo orden</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Ejercicios/index.html">Ejercicios</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simbolos.html">Símbolos matemáticos</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#contenidos-de-la-seccion">Contenidos de la Sección</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../aws-overview.html">AWS (Amazon Web Services)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mailDrafts.html">Saving Draft Emails with the <code class="docutils literal notranslate"><span class="pre">mail</span></code> Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mailCmds.html">Linux Mail Command Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pathTruncator.html">Integrating Path Truncation into Read the Docs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../regexNotation.html">REGEX notation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_diffCounter.html">How to Get a Resumed (Counter) Output Using <code class="docutils literal notranslate"><span class="pre">diff</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verticalS.html">Vertical Space in reStructuredText</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeToLog.html">What Happens When You Pipe a Build Process to <code class="docutils literal notranslate"><span class="pre">less</span></code>: Processor Impact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardening-timedate-summary.html">Network Debugging Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardening-timedate.html">Network Connectivity Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../keyboard_debug.html">Debugging Linux Keyboard Ctrl Key Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../commitTypes.html">Tipos de Commits Estándar</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../siglas.html">Siglas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../changelog.html">Release Notes &amp; Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">TecnicoSistemas (v2.2.0)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Unordered Topics</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Herramientas de Graficación y Maths</a></li>
+      <li class="breadcrumb-item active">Capítulo 46 - Series de potencias</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/99_General/miscellaneous/Maths/capitulo-46.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="capitulo-46-series-de-potencias">
+<h1>Capítulo 46 - Series de potencias<a class="headerlink" href="#capitulo-46-series-de-potencias" title="Link to this heading"></a></h1>
+<section id="series-de-potencias">
+<h2>Series de potencias<a class="headerlink" href="#series-de-potencias" title="Link to this heading"></a></h2>
+<p>Una expresión infinita de la forma</p>
+<div class="math notranslate nohighlight">
+\[\sum_{n=0}^{+\infty} a_n(x - c)^n = a_0 + a_1(x - c) + a_2(x - c)^2 + \dots \tag{46.1}\]</div>
+<p>recibe la denominación de <strong>serie de potencias</strong> en <span class="math notranslate nohighlight">\(x\)</span> centrada en <span class="math notranslate nohighlight">\(c\)</span> con coeficientes <span class="math notranslate nohighlight">\(\langle a_n \rangle\)</span>. Un caso particular de especial relevancia analítica se obtiene cuando el centro se sitúa en el origen (<span class="math notranslate nohighlight">\(c = 0\)</span>), dando lugar a una serie de potencias centrada en <span class="math notranslate nohighlight">\(0\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\sum_{n=0}^{+\infty} a_n x^n = a_0 + a_1 x + a_2 x^2 + \dots \tag{46.2}\]</div>
+<p>Al asignar un valor numérico específico a la variable <span class="math notranslate nohighlight">\(x\)</span>, la serie de potencias se transforma en una serie numérica ordinaria que puede ser convergente o divergente. De este modo, toda serie de potencias define una función real <span class="math notranslate nohighlight">\(f\)</span>, cuyo dominio consiste en el conjunto de todos los valores reales <span class="math notranslate nohighlight">\(x\)</span> para los cuales la serie converge, y cuya imagen <span class="math notranslate nohighlight">\(f(x)\)</span> corresponde precisamente al valor de la suma de la serie en dicho punto. Cabe destacar que toda serie de potencias centrada en <span class="math notranslate nohighlight">\(c\)</span> converge de manera trivial cuando <span class="math notranslate nohighlight">\(x = c\)</span> (reduciéndose su suma al primer término <span class="math notranslate nohighlight">\(a_0\)</span>).</p>
+<p class="rubric">EJEMPLO 1: Serie geométrica como serie de potencias</p>
+<p>Considérese la serie de potencias centrada en el origen:</p>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[\sum_{n=0}^{+\infty} x^n = 1 + x + x^2 + \dots\]</div>
+<p>Esta expresión constituye una serie geométrica de razón común <span class="math notranslate nohighlight">\(x\)</span>. En consecuencia, converge exclusivamente cuando se satisface la condición <span class="math notranslate nohighlight">\(|x| &lt; 1\)</span>, y su suma viene dada por la función racional <span class="math notranslate nohighlight">\(\frac{1}{1 - x}\)</span>. Por tanto, el dominio de definición de la función asociada corresponde al intervalo abierto <span class="math notranslate nohighlight">\((-1, 1)\)</span> centrado en <span class="math notranslate nohighlight">\(0\)</span>.</p>
+</div></blockquote>
+<p><strong>Teorema 46.1.</strong> Supóngase que la serie de potencias <span class="math notranslate nohighlight">\(\sum_{n=0}^{+\infty} a_n(x - c)^n\)</span> es convergente para un cierto valor <span class="math notranslate nohighlight">\(x_0 \neq c\)</span>. Entonces, la serie converge de manera absoluta para todo valor real <span class="math notranslate nohighlight">\(x\)</span> que verifique la desigualdad <span class="math notranslate nohighlight">\(|x - c| &lt; |x_0 - c|\)</span> (es decir, para todo punto <span class="math notranslate nohighlight">\(x\)</span> situado estrictamente más próximo al centro <span class="math notranslate nohighlight">\(c\)</span> que el punto <span class="math notranslate nohighlight">\(x_0\)</span>).</p>
+</section>
+<section id="intervalo-y-radio-de-convergencia">
+<h2>Intervalo y radio de convergencia<a class="headerlink" href="#intervalo-y-radio-de-convergencia" title="Link to this heading"></a></h2>
+<p><strong>Teorema 46.2.</strong> Toda serie de potencias <span class="math notranslate nohighlight">\(\sum_{n=0}^{+\infty} a_n(x - c)^n\)</span> satisface exactamente una de las tres posibilidades excluyentes detalladas a continuación:</p>
+<ol class="arabic simple">
+<li><p>La serie converge para todo número real <span class="math notranslate nohighlight">\(x\)</span> perteneciente a <span class="math notranslate nohighlight">\((-\infty, +\infty)\)</span>.</p></li>
+<li><p>Existe un número real positivo <span class="math notranslate nohighlight">\(R &gt; 0\)</span> tal que la serie converge absolutamente para todo <span class="math notranslate nohighlight">\(x\)</span> en el intervalo abierto <span class="math notranslate nohighlight">\((c - R, c + R)\)</span> centrado en <span class="math notranslate nohighlight">\(c\)</span>, y diverge para todo <span class="math notranslate nohighlight">\(x\)</span> situado en el exterior del intervalo cerrado <span class="math notranslate nohighlight">\([c - R, c + R]\)</span>.</p></li>
+<li><p>La serie converge exclusivamente en su punto central, es decir, únicamente para <span class="math notranslate nohighlight">\(x = c\)</span>.</p></li>
+</ol>
+<p>A partir de esta clasificación se establecen los conceptos fundamentales de <strong>intervalo de convergencia</strong> y <strong>radio de convergencia</strong> asociados a la serie <span class="math notranslate nohighlight">\(\sum_{n=0}^{+\infty} a_n(x - c)^n\)</span>:</p>
+<ul class="simple">
+<li><p><strong>Intervalo de convergencia:</strong> Es el conjunto total de valores reales para los cuales la serie converge. En el primer caso corresponde a toda la recta real <span class="math notranslate nohighlight">\((-\infty, +\infty)\)</span>; en el segundo caso corresponde al intervalo abierto <span class="math notranslate nohighlight">\((c - R, c + R)\)</span> eventualmente ampliado con uno o ambos extremos según su comportamiento particular; y en el tercer caso se reduce al conjunto unitario <span class="math notranslate nohighlight">\(\{c\}\)</span>.</p></li>
+<li><p><strong>Radio de convergencia:</strong> Es el parámetro <span class="math notranslate nohighlight">\(R\)</span> que mide la semiamplitud de la región de convergencia alrededor de <span class="math notranslate nohighlight">\(c\)</span>. En el primer caso se establece convencionalmente <span class="math notranslate nohighlight">\(R = +\infty\)</span>; en el segundo caso toma el valor finito <span class="math notranslate nohighlight">\(R\)</span>; y en el tercer caso equivale a <span class="math notranslate nohighlight">\(R = 0\)</span>.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Análisis en los puntos extremos:</strong> Dentro del segundo caso del Teorema 46.2, el comportamiento de la serie en los puntos terminales <span class="math notranslate nohighlight">\(x = c - R\)</span> y <span class="math notranslate nohighlight">\(x = c + R\)</span> (ya sea divergencia en ambos, convergencia en uno solo o convergencia en los dos) no queda determinado por el criterio general y debe analizarse de manera individual para cada serie particular mediante los criterios de convergencia de series numéricas.</p>
+</div>
+<section id="ejemplos-de-determinacion-del-dominio-de-convergencia">
+<h3>Ejemplos de determinación del dominio de convergencia<a class="headerlink" href="#ejemplos-de-determinacion-del-dominio-de-convergencia" title="Link to this heading"></a></h3>
+<p class="rubric">EJEMPLO 2: Intervalo semiabierto y radio finito:</p>
+<p>Considérese la serie de potencias centrada en <span class="math notranslate nohighlight">\(c = 2\)</span>:</p>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[\sum_{n=1}^{+\infty} \frac{(x - 2)^n}{n} = (x - 2) + \frac{(x - 2)^2}{2} + \frac{(x - 2)^3}{3} + \dots\]</div>
+<p>Aplicando el criterio del cociente sobre el valor absoluto de sus términos generales para estudiar su convergencia absoluta, se calcula:</p>
+<div class="math notranslate nohighlight">
+\[\left| \frac{s_{n+1}}{s_n} \right| = \frac{|x - 2|^{n+1}}{n + 1} \Bigg/ \frac{|x - 2|^n}{n} = \frac{n}{n + 1} |x - 2|\]</div>
+<p>Tomando el límite cuando <span class="math notranslate nohighlight">\(n \to +\infty\)</span>, se obtiene:</p>
+<div class="math notranslate nohighlight">
+\[\lim_{n \to +\infty} \left| \frac{s_{n+1}}{s_n} \right| = |x - 2|\]</div>
+<p>En virtud del criterio del cociente, la serie converge absolutamente siempre que <span class="math notranslate nohighlight">\(|x - 2| &lt; 1\)</span>. Esta desigualdad equivale a <span class="math notranslate nohighlight">\(-1 &lt; x - 2 &lt; 1\)</span>, o bien <span class="math notranslate nohighlight">\(1 &lt; x &lt; 3\)</span>, lo que determina un intervalo abierto de convergencia <span class="math notranslate nohighlight">\((1, 3)\)</span> y un radio de convergencia <span class="math notranslate nohighlight">\(R = 1\)</span>.</p>
+<p>A continuación, se evalúa el comportamiento en los dos puntos extremos de dicho intervalo:</p>
+<ul class="simple">
+<li><p>Para <span class="math notranslate nohighlight">\(x = 1\)</span>, la serie adopta la forma <span class="math notranslate nohighlight">\(\sum_{n=1}^{+\infty} \frac{(-1)^n}{n}\)</span>, que corresponde a la serie armónica alternada y es convergente en virtud del criterio de Leibniz.</p></li>
+<li><p>Para <span class="math notranslate nohighlight">\(x = 3\)</span>, la serie se transforma en <span class="math notranslate nohighlight">\(\sum_{n=1}^{+\infty} \frac{1}{n}\)</span>, que es la serie armónica ordinaria y resulta divergente.</p></li>
+</ul>
+<p>En consecuencia, el intervalo completo de convergencia de esta serie de potencias es el intervalo semiabierto <span class="math notranslate nohighlight">\(1 \le x &lt; 3\)</span>, es decir, <span class="math notranslate nohighlight">\([1, 3)\)</span>.</p>
+</div></blockquote>
+<p class="rubric">EJEMPLO 3: Convergencia en toda la recta real</p>
+<p>Analícese ahora la serie de potencias centrada en el origen (<span class="math notranslate nohighlight">\(c = 0\)</span>):</p>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[\sum_{n=0}^{+\infty} \frac{x^n}{n!} = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \dots\]</div>
+<p>Aplicando nuevamente el criterio del cociente (recordando la convención factorial <span class="math notranslate nohighlight">\(0! = 1\)</span>):</p>
+<div class="math notranslate nohighlight">
+\[\left| \frac{s_{n+1}}{s_n} \right| = \frac{|x|^{n+1}}{(n + 1)!} \Bigg/ \frac{|x|^n}{n!} = \frac{|x|}{n + 1}\]</div>
+<p>Al calcular el límite cuando <span class="math notranslate nohighlight">\(n \to +\infty\)</span> para cualquier valor real fijo de <span class="math notranslate nohighlight">\(x\)</span>, resulta:</p>
+<div class="math notranslate nohighlight">
+\[\lim_{n \to +\infty} \left| \frac{s_{n+1}}{s_n} \right| = \lim_{n \to +\infty} \frac{|x|}{n + 1} = 0 &lt; 1\]</div>
+<p>Dado que este límite es estrictamente menor que la unidad independientemente del valor de <span class="math notranslate nohighlight">\(x\)</span>, la serie converge absolutamente para todo <span class="math notranslate nohighlight">\(x \in (-\infty, +\infty)\)</span>, siendo su radio de convergencia <span class="math notranslate nohighlight">\(R = +\infty\)</span>.</p>
+</div></blockquote>
+<p>De este modo, en virtud del criterio del cociente, la serie converge absolutamente para todo valor real de <span class="math notranslate nohighlight">\(x\)</span>, por lo que su intervalo de convergencia es <span class="math notranslate nohighlight">\((-\infty, +\infty)\)</span> y su radio de convergencia corresponde a <span class="math notranslate nohighlight">\(R = +\infty\)</span>.</p>
+<p class="rubric">EJEMPLO 4: Convergencia puntual exclusiva en el centro.</p>
+<p>Considérese la serie de potencias centrada en el origen:</p>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[\sum_{n=0}^{+\infty} n! \, x^n = 1 + x + 2! \, x^2 + 3! \, x^3 + \dots\]</div>
+<p>Al aplicar nuevamente el criterio del cociente sobre el valor absoluto de dos términos consecutivos:</p>
+<div class="math notranslate nohighlight">
+\[\left| \frac{s_{n+1}}{s_n} \right| = \frac{(n + 1)! \, |x|^{n+1}}{n! \, |x|^n} = (n + 1)|x|\]</div>
+<p>Al tomar el límite cuando <span class="math notranslate nohighlight">\(n \to +\infty\)</span>, se obtiene que <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} \left| \frac{s_{n+1}}{s_n} \right| = +\infty\)</span> para todo <span class="math notranslate nohighlight">\(x \neq 0\)</span>. En consecuencia, la serie diverge para cualquier valor no nulo de la variable y converge exclusivamente en <span class="math notranslate nohighlight">\(x = 0\)</span>, presentando un intervalo degenerado de convergencia reducido al conjunto unitario <span class="math notranslate nohighlight">\(\{0\}\)</span> y un radio de convergencia <span class="math notranslate nohighlight">\(R = 0\)</span>.</p>
+</div></blockquote>
+</section>
+</section>
+<section id="convergencia-uniforme-e-integracion-de-series-de-potencias">
+<h2>Convergencia uniforme e integración de series de potencias<a class="headerlink" href="#convergencia-uniforme-e-integracion-de-series-de-potencias" title="Link to this heading"></a></h2>
+<p><strong>Definición (Convergencia uniforme).</strong> Sea <span class="math notranslate nohighlight">\(\langle f_n \rangle\)</span> una sucesión de funciones reales definidas sobre un dominio común <span class="math notranslate nohighlight">\(A\)</span>, y sea <span class="math notranslate nohighlight">\(f\)</span> una función definida en ese mismo conjunto <span class="math notranslate nohighlight">\(A\)</span>. Se establece que <span class="math notranslate nohighlight">\(\langle f_n \rangle\)</span> <strong>converge uniformemente</strong> hacia <span class="math notranslate nohighlight">\(f\)</span> en <span class="math notranslate nohighlight">\(A\)</span> si, para todo número real positivo <span class="math notranslate nohighlight">\(\epsilon &gt; 0\)</span>, existe un índice entero positivo <span class="math notranslate nohighlight">\(m\)</span> tal que, simultáneamente para todo <span class="math notranslate nohighlight">\(x \in A\)</span> y todo <span class="math notranslate nohighlight">\(n \ge m\)</span>, se verifica la desigualdad <span class="math notranslate nohighlight">\(|f_n(x) - f(x)| &lt; \epsilon\)</span>.</p>
+<p><strong>Teorema 46.3.</strong> Si una serie de potencias <span class="math notranslate nohighlight">\(\sum_{n=0}^{+\infty} a_n(x - c)^n\)</span> converge en un punto <span class="math notranslate nohighlight">\(x_0 \neq c\)</span>, y se elige cualquier número real positivo <span class="math notranslate nohighlight">\(d &lt; |x_0 - c|\)</span>, entonces la sucesión de sumas parciales <span class="math notranslate nohighlight">\(\langle S_k(x) \rangle\)</span>, donde <span class="math notranslate nohighlight">\(S_k(x) = \sum_{n=0}^{k} a_n(x - c)^n\)</span>, converge uniformemente hacia la suma de la serie <span class="math notranslate nohighlight">\(\sum_{n=0}^{+\infty} a_n(x - c)^n\)</span> en todo el intervalo definido por <span class="math notranslate nohighlight">\(|x - c| &lt; d\)</span>. En consecuencia, la convergencia resulta uniforme en cualquier subintervalo cerrado contenido estrictamente en el interior del intervalo de convergencia.</p>
+<p><strong>Teorema 46.4.</strong> Si una sucesión de funciones <span class="math notranslate nohighlight">\(\langle f_n \rangle\)</span> converge uniformemente hacia <span class="math notranslate nohighlight">\(f\)</span> sobre un conjunto <span class="math notranslate nohighlight">\(A\)</span>, y cada función <span class="math notranslate nohighlight">\(f_n\)</span> es continua en <span class="math notranslate nohighlight">\(A\)</span>, entonces la función límite <span class="math notranslate nohighlight">\(f\)</span> resulta igualmente continua en <span class="math notranslate nohighlight">\(A\)</span>.</p>
+<p><strong>Corolario 46.5.</strong> Toda función definida mediante una serie de potencias <span class="math notranslate nohighlight">\(\sum_{n=0}^{+\infty} a_n(x - c)^n\)</span> es continua en todos los puntos interiores de su intervalo de convergencia (consecuencia directa de los Teoremas 46.3 y 46.4).</p>
+<p><strong>Teorema 46.6 (Integración término a término de series de potencias).</strong> Sea <span class="math notranslate nohighlight">\(f\)</span> la función definida por una serie de potencias <span class="math notranslate nohighlight">\(\sum_{n=0}^{+\infty} a_n(x - c)^n\)</span> dentro de su intervalo de convergencia con radio <span class="math notranslate nohighlight">\(R &gt; 0\)</span>. Se cumplen las siguientes propiedades de integración:</p>
+<ol class="arabic">
+<li><p><strong>Integral indefinida (primitiva):</strong></p>
+<div class="math notranslate nohighlight">
+\[\int f(x) \, dx = \sum_{n=0}^{+\infty} a_n \frac{(x - c)^{n+1}}{n + 1} + K \quad \text{para } |x - c| &lt; R \tag{46.3}\]</div>
+<p>donde <span class="math notranslate nohighlight">\(K\)</span> denota una constante arbitraria de integración y la serie resultante en el miembro derecho conserva exactamente el mismo radio e intervalo interior de convergencia que la serie original. Esto indica que la antiderivada de <span class="math notranslate nohighlight">\(f\)</span> se obtiene integrando la serie término a término.</p>
+</li>
+<li><p><strong>Integral definida:</strong> Si los límites de integración <span class="math notranslate nohighlight">\(a\)</span> y <span class="math notranslate nohighlight">\(b\)</span> pertenecen al interior del intervalo de convergencia, entonces:</p>
+<div class="math notranslate nohighlight">
+\[\int_{a}^{b} f(x) \, dx = \left. \sum_{n=0}^{+\infty} \left( a_n \frac{(x - c)^{n+1}}{n + 1} \right) \right|_{a}^{b} \tag{46.4}\]</div>
+</li>
+</ol>
+<p>De este modo, la integral definida <span class="math notranslate nohighlight">\(\int_{a}^{b} f(x) \, dx\)</span> se obtiene mediante integración término a término dentro del intervalo de convergencia.</p>
+</section>
+<section id="derivacion-de-series-de-potencias">
+<h2>Derivación de series de potencias<a class="headerlink" href="#derivacion-de-series-de-potencias" title="Link to this heading"></a></h2>
+<p><strong>Teorema 46.7 (Derivación término a término de series de potencias).</strong> Sea <span class="math notranslate nohighlight">\(f\)</span> la función definida por una serie de potencias <span class="math notranslate nohighlight">\(\sum_{n=0}^{+\infty} a_n(x - c)^n\)</span> en su intervalo de convergencia con radio <span class="math notranslate nohighlight">\(R &gt; 0\)</span>. Entonces, la función <span class="math notranslate nohighlight">\(f\)</span> es derivable en todos los puntos interiores de dicho intervalo y su función derivada viene dada por la expresión:</p>
+<div class="math notranslate nohighlight">
+\[f'(x) = \sum_{n=1}^{+\infty} n a_n(x - c)^{n-1} \quad \text{para } |x - c| &lt; R \tag{46.5}\]</div>
+<p>En consecuencia, la derivada <span class="math notranslate nohighlight">\(f'\)</span> se obtiene derivando la serie de potencias término a término, conservando el miembro derecho exactamente el mismo radio e intervalo interior de convergencia que la serie original.</p>
+<section id="aplicaciones-de-derivacion-e-integracion-termino-a-termino">
+<h3>Aplicaciones de derivación e integración término a término<a class="headerlink" href="#aplicaciones-de-derivacion-e-integracion-termino-a-termino" title="Link to this heading"></a></h3>
+<p class="rubric">EJEMPLO 5: Desarrollo en serie mediante derivación.</p>
+<p>Partiendo del resultado obtenido en el Ejemplo 1 para la serie geométrica, se sabe que para todo <span class="math notranslate nohighlight">\(|x| &lt; 1\)</span> se cumple la identidad:</p>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[\frac{1}{1 - x} = \sum_{n=0}^{+\infty} x^n = 1 + x + x^2 + x^3 + \dots + x^n + \dots \tag{46.6}\]</div>
+<p>Dado que la derivada de la función racional es <span class="math notranslate nohighlight">\(D_x\left(\frac{1}{1 - x}\right) = \frac{1}{(1 - x)^2}\)</span>, la aplicación directa del Teorema 46.7 permite derivar la serie término a término para obtener:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\frac{1}{(1 - x)^2} &amp;= 1 + 2x + 3x^2 + \dots + n x^{n-1} + \dots \\
+&amp;= \sum_{n=1}^{+\infty} n x^{n-1} = \sum_{n=0}^{+\infty} (n + 1) x^n \quad \text{para } |x| &lt; 1
+\end{aligned}\end{split}\]</div>
+</div></blockquote>
+<p class="rubric">EJEMPLO 6: Desarrollo de la función logarítmica mediante integración.</p>
+<p>Tomando nuevamente como punto de partida la serie geométrica válida para <span class="math notranslate nohighlight">\(|x| &lt; 1\)</span>:</p>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[\frac{1}{1 - x} = \sum_{n=0}^{+\infty} x^n = 1 + x + x^2 + x^3 + \dots + x^n + \dots\]</div>
+<p>Si se sustituye la variable <span class="math notranslate nohighlight">\(x\)</span> por <span class="math notranslate nohighlight">\(-x\)</span> (operación legítima puesto que <span class="math notranslate nohighlight">\(|-x| = |x| &lt; 1\)</span>), se obtiene la representación alternada:</p>
+<div class="math notranslate nohighlight">
+\[\frac{1}{1 + x} = \sum_{n=0}^{+\infty} (-x)^n = \sum_{n=0}^{+\infty} (-1)^n x^n = 1 - x + x^2 - x^3 + \dots \quad \text{para } |x| &lt; 1 \tag{46.7}\]</div>
+<p>Aplicando ahora el Teorema 46.6 para integrar término a término respecto a <span class="math notranslate nohighlight">\(x\)</span>, resulta:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\int \frac{dx}{1 + x} &amp;= \sum_{n=0}^{+\infty} (-1)^n \frac{x^{n+1}}{n + 1} + K = \sum_{n=1}^{+\infty} (-1)^{n-1} \frac{x^n}{n} + K \\
+\ln|1 + x| &amp;= \sum_{n=1}^{+\infty} (-1)^{n-1} \frac{x^n}{n} + K \quad \text{para } |x| &lt; 1
+\end{aligned}\end{split}\]</div>
+<p>Evaluando la identidad anterior en <span class="math notranslate nohighlight">\(x = 0\)</span> y recordando que <span class="math notranslate nohighlight">\(\ln 1 = 0\)</span>, se determina que la constante de integración es <span class="math notranslate nohighlight">\(K = 0\)</span>. Asimismo, dado que <span class="math notranslate nohighlight">\(|x| &lt; 1\)</span> equivale a <span class="math notranslate nohighlight">\(-1 &lt; x &lt; 1\)</span>, se verifica que <span class="math notranslate nohighlight">\(0 &lt; 1 + x &lt; 2\)</span>, por lo que <span class="math notranslate nohighlight">\(1 + x\)</span> es estrictamente positivo y <span class="math notranslate nohighlight">\(|1 + x| = 1 + x\)</span>. De este modo, se establece el desarrollo en serie de potencias para el logaritmo natural:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\ln(1 + x) &amp;= \sum_{n=1}^{+\infty} (-1)^{n-1} \frac{x^n}{n} \\
+&amp;= x - \frac{1}{2}x^2 + \frac{1}{3}x^3 - \frac{1}{4}x^4 + \dots \quad \text{para } |x| &lt; 1
+\end{aligned}\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{46.8}\]</div>
+</div></blockquote>
+<p>El criterio del cociente permite comprobar que la siguiente serie de potencias converge para cualquier valor real:</p>
+<div class="math notranslate nohighlight">
+\[\ln x = \sum_{n=1}^{+\infty} \frac{(-1)^{n-1}(x - 1)^n}{n} \quad \text{para } |x - 1| &lt; 1 \tag{46.9}\]</div>
+<p>Esta condición de convergencia <span class="math notranslate nohighlight">\(|x - 1| &lt; 1\)</span> equivale al intervalo abierto <span class="math notranslate nohighlight">\((0, 2)\)</span>. De este modo, la función logarítmica <span class="math notranslate nohighlight">\(\ln x\)</span> resulta definible mediante una serie de potencias dentro de dicho intervalo.</p>
+<p><strong>Teorema 46.8 (Teorema de Abel).</strong> Supóngase que una serie de potencias <span class="math notranslate nohighlight">\(\sum_{n=0}^{+\infty} a_n(x - c)^n\)</span> posee un intervalo finito de convergencia <span class="math notranslate nohighlight">\(|x - c| &lt; R\)</span>, y sea <span class="math notranslate nohighlight">\(f\)</span> la función cuyos valores en dicho intervalo están definidos por la suma de la serie. Si la serie de potencias converge además en el punto terminal derecho <span class="math notranslate nohighlight">\(b = c + R\)</span>, entonces el límite <span class="math notranslate nohighlight">\(\lim_{x \to b^{-}} f(x)\)</span> existe y es exactamente igual a la suma de la serie evaluada en dicho punto terminal. Un resultado completamente análogo se verifica para el punto terminal izquierdo <span class="math notranslate nohighlight">\(c - R\)</span>.</p>
+<p class="rubric">EJEMPLO 7: Evaluación en el extremo del intervalo de convergencia.</p>
+<p>Tomando como referencia la fórmula obtenida en el Ejemplo 6 para la representación en serie del logaritmo:</p>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[\ln(1 + x) = \sum_{n=1}^{+\infty} \frac{(-1)^{n-1} x^n}{n} \quad \text{para } |x| &lt; 1\]</div>
+<p>Al evaluar la serie en el punto terminal derecho <span class="math notranslate nohighlight">\(x = 1\)</span> del intervalo de convergencia, la expresión se transforma en:</p>
+<div class="math notranslate nohighlight">
+\[\sum_{n=1}^{+\infty} \frac{(-1)^{n-1}}{n} = 1 - \frac{1}{2} + \frac{1}{3} - \frac{1}{4} + \dots\]</div>
+<p>la cual corresponde precisamente a la serie armónica alternada (estudiada en el Capítulo 45), la cual es convergente. En virtud del Teorema de Abel, esta serie es igual al valor límite <span class="math notranslate nohighlight">\(\lim_{x \to 1^{-}} \ln(1 + x) = \ln 2\)</span>. Por consiguiente, se establece la identidad numérica:</p>
+<div class="math notranslate nohighlight">
+\[\ln 2 = 1 - \frac{1}{2} + \frac{1}{3} - \frac{1}{4} + \dots \tag{46.10}\]</div>
+</div></blockquote>
+<p class="rubric">EJEMPLO 8: Desarrollo en serie de la función arco tangente.</p>
+<p>Partiendo nuevamente de la serie geométrica base:</p>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[\frac{1}{1 - x} = \sum_{n=0}^{+\infty} x^n = 1 + x + x^2 + x^3 + \dots + x^n + \dots \quad \text{para } |x| &lt; 1\]</div>
+<p>si se sustituye la variable <span class="math notranslate nohighlight">\(x\)</span> por <span class="math notranslate nohighlight">\(-x^2\)</span>, se obtiene la nueva función racional:</p>
+<div class="math notranslate nohighlight">
+\[\frac{1}{1 + x^2} = \sum_{n=0}^{+\infty} (-x^2)^n = \sum_{n=0}^{+\infty} (-1)^n x^{2n} = 1 - x^2 + x^4 - x^6 + \dots \quad \text{para } |x| &lt; 1\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{46.11}\]</div>
+<p>Dado que la condición <span class="math notranslate nohighlight">\(|-x^2| &lt; 1\)</span> equivale a <span class="math notranslate nohighlight">\(|x| &lt; 1\)</span>, la integración término a término permitida por el Teorema 46.6(a) sobre la función integral de <span class="math notranslate nohighlight">\(\frac{1}{1 + x^2}\)</span> (que define la función trigonométrica inversa arco tangente, <span class="math notranslate nohighlight">\(\operatorname{tg}^{-1}x\)</span>) proporciona:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\operatorname{tg}^{-1} x &amp;= \int \frac{1}{1 + x^2} \, dx = \sum_{n=0}^{+\infty} (-1)^n \frac{x^{2n+1}}{2n + 1} + K \\
+&amp;= K + x - \frac{1}{3}x^3 + \frac{1}{5}x^5 - \frac{1}{7}x^7 + \dots \quad \text{para } |x| &lt; 1
+\end{aligned}\end{split}\]</div>
+</div></blockquote>
+<p>Evaluando esta expresión en <span class="math notranslate nohighlight">\(x = 0\)</span> y sabiendo que <span class="math notranslate nohighlight">\(\operatorname{tg}^{-1} 0 = 0\)</span>, se deduce inmediatamente que la constante de integración es <span class="math notranslate nohighlight">\(K = 0\)</span>. Por consiguiente, se obtiene la representación en serie de potencias de la función arco tangente:</p>
+<div class="math notranslate nohighlight">
+\[\operatorname{tg}^{-1} x = \sum_{n=0}^{+\infty} (-1)^n \frac{x^{2n+1}}{2n + 1} = x - \frac{1}{3}x^3 + \frac{1}{5}x^5 - \frac{1}{7}x^7 + \dots \quad \text{para } |x| &lt; 1\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{46.12}\]</div>
+<p>Al examinar el comportamiento en el punto terminal derecho <span class="math notranslate nohighlight">\(x = 1\)</span> del intervalo de convergencia, la serie adopta la forma numérica:</p>
+<div class="math notranslate nohighlight">
+\[\sum_{n=0}^{+\infty} (-1)^n \frac{1}{2n + 1} = 1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + \dots\]</div>
+<p>la cual converge en virtud del criterio de las series alternadas. En consecuencia, aplicando el Teorema de Abel, el valor de la serie en dicho extremo coincide con el límite lateral de la función:</p>
+<div class="math notranslate nohighlight">
+\[1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + \dots = \lim_{x \to 1^{-}} \operatorname{tg}^{-1} x = \operatorname{tg}^{-1} 1 = \frac{\pi}{4}\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{46.13}\]</div>
+<p class="rubric">EJEMPLO 9: Desarrollo en serie de la función exponencial.</p>
+<p>A partir del resultado del Ejemplo 3, se conoce que la serie de potencias <span class="math notranslate nohighlight">\(\sum_{n=0}^{+\infty} \frac{x^n}{n!}\)</span> converge para todo número real <span class="math notranslate nohighlight">\(x\)</span>. Defínase la función <span class="math notranslate nohighlight">\(f(x) = \sum_{n=0}^{+\infty} \frac{x^n}{n!}\)</span> para todo <span class="math notranslate nohighlight">\(x\)</span>. Aplicando la derivación término a término permitida por el Teorema 46.7:</p>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[f'(x) = \sum_{n=1}^{+\infty} \frac{nx^{n-1}}{n!} = \sum_{n=1}^{+\infty} \frac{x^{n-1}}{(n-1)!} = \sum_{n=0}^{+\infty} \frac{x^n}{n!} = f(x)\]</div>
+<p>Evaluando esta función en el origen, se obtiene <span class="math notranslate nohighlight">\(f(0) = 1\)</span>. Por lo tanto, en virtud de las propiedades analíticas de la función exponencial, se concluye que <span class="math notranslate nohighlight">\(f(x) = e^x\)</span>. De este modo, se obtiene la representación en serie válida para toda la recta real:</p>
+<div class="math notranslate nohighlight">
+\[e^x = \sum_{n=0}^{+\infty} \frac{x^n}{n!} \quad \text{para todo } x\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{46.14}\]</div>
+</div></blockquote>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="capitulo-45.html" class="btn btn-neutral float-left" title="Capítulo 45 - Series alternadas" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="capitulo-47.html" class="btn btn-neutral float-right" title="Capítulo 47 - Series de Taylor y Maclaurin" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Raul Vilchez.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,227 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hoja de Ruta &mdash; TecnicoSistemas (v2.2.0) 2.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=193045fc" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/simulation.png"/>
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/js/theme.js?v=0e654b99"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Fase 1: Registro y limpieza" href="fase_1.html" />
+    <link rel="prev" title="Organización para los Registros de Validación" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+  <div class="wy-side-nav-search" style="background: #2980B9">
+    <a href="https://raulvilchez.org/" class="icon icon-home" title="Técnico de Sistemas">TécnicoSistemas</a>
+
+    <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" />
+    </form>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/Hub/academico/index.html">Técnico Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/Hub/profesional/index.html">Sistema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/Hub/desarrollo/index.html">Development</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../01_Hardware/index.html">Índice de Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../02_Kernel/index.html">Kernel documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../03_Operating_Systems/index.html">Índice de Sistemas Operativos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../04_System_Administration/index.html">Índice de Administración de Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../05_Networking/index.html">Índice de Redes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../06_Software_and_Applications/index.html">Índice de Software, Aplicaciones y Supuestos</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">Índice de Desarrollo</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../../index.html#driver-development">driver_development</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../../index.html">Driver Development</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../Foundry/index.html">Foundry: Laboratorio de Compilación y Kernel Space</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../hwbus-io/index.html">HwBus-IO</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html">HwNet-IO</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../watcherDocs/index.html">Watcher Docs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../drv_refs/index.html">Driver references</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../index.html#scripts">scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/miscellaneous/index.html">Unordered Topics</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/siglas.html">Siglas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../changelog.html">Release Notes &amp; Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">TecnicoSistemas (v2.2.0)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Índice de Desarrollo</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Driver Development</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">HwNet-IO</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Organización para los Registros de Validación</a></li>
+      <li class="breadcrumb-item active">Hoja de Ruta</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/07_Development/driver_development/hwnet-io/Organizacion/hojaDeRuta.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="hoja-de-ruta">
+<h1>Hoja de Ruta<a class="headerlink" href="#hoja-de-ruta" title="Link to this heading"></a></h1>
+<p><strong>Evolución y Funcionalidad de Filtrado para el Controlador hwnet_io</strong></p>
+<dl class="field-list simple">
+<dt class="field-odd">author<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Raúl Vílchez Ruiz</p>
+</dd>
+<dt class="field-even">date<span class="colon">:</span></dt>
+<dd class="field-even"><p>2026-10-19</p>
+</dd>
+<dt class="field-odd">status<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Borrador formal / Actualizado a Sockets Netlink</p>
+</dd>
+</dl>
+<section id="introduccion">
+<h2>Introducción<a class="headerlink" href="#introduccion" title="Link to this heading"></a></h2>
+<p>El presente documento establece la hoja de ruta técnica para la evolución del módulo de kernel Linux <code class="docutils literal notranslate"><span class="pre">hwnet_io</span></code>. Partiendo de una implementación básica de dispositivo virtual de red tipo <em>dummy</em>, el objetivo a medio y largo plazo es transformar el driver en una herramienta de gestión de sistema y filtrado de tráfico a nivel de núcleo, optimizada para entornos de pruebas en QEMU/KVM y pipelines de integración continua (CI).</p>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-text">Fases principales del proyecto</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Fase</p></th>
+<th class="head"><p>Descripción del Objetivo</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Fase 1</p></td>
+<td><p>Estabilización y validación del driver base (en curso).</p></td>
+</tr>
+<tr class="row-odd"><td><p>Fase 2</p></td>
+<td><p>Diseño del punto de intercepción y separación de modos (local vs. Netfilter).</p></td>
+</tr>
+<tr class="row-even"><td><p>Fase 3</p></td>
+<td><p>Implementación de la familia de sockets Netlink para control y transmisión binaria.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Fase 4</p></td>
+<td><p>Integración del motor de políticas de filtrado mediante mensajes estructurados y delimitación de longitud (<em>LF</em>).</p></td>
+</tr>
+<tr class="row-even"><td><p>Fase 5</p></td>
+<td><p>Establecimiento de la interfaz asíncrona de control y monitorización de métricas mediante procfs.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="fase-1-estabilizacion-del-driver-base">
+<h2>Fase 1: Estabilización del Driver Base<a class="headerlink" href="#fase-1-estabilizacion-del-driver-base" title="Link to this heading"></a></h2>
+<p>La primera etapa se centra en asegurar la robustez del ciclo de vida del módulo dentro del entorno de pruebas virtualizado:</p>
+<ul class="simple">
+<li><p><strong>Registro y Limpieza:</strong> Consolidación de las funciones de carga y descarga, evitando fugas de memoria en el núcleo.</p></li>
+<li><p><strong>Gestión de Colas:</strong> Correcta sincronización de las operaciones de apertura, cierre y transmisión de búferes (<em>sk_buff</em>).</p></li>
+<li><p><strong>Integración con CI:</strong> Validación automatizada de compilación y firma criptográfica mediante los scripts de despliegue.</p></li>
+</ul>
+</section>
+<section id="fase-2-punto-de-intercepcion-y-modos-operativos">
+<h2>Fase 2: Punto de Intercepción y Modos Operativos<a class="headerlink" href="#fase-2-punto-de-intercepcion-y-modos-operativos" title="Link to this heading"></a></h2>
+<p>Para supervisar y gestionar el tráfico sin comprometer el rendimiento, se definen los puntos de control:</p>
+<ul class="simple">
+<li><p><strong>Camino Rápido Local</strong> (<em>Fast-Path</em>): Inspección nativa optimizada sobre el tráfico que cruza estrictamente la interfaz virtual <code class="docutils literal notranslate"><span class="pre">hwnet_io</span></code>.</p></li>
+<li><p><strong>Auditoría Global Bajo Demanda:</strong> Integración opcional de ganchos de Netfilter activados exclusivamente por orden explícita del administrador de red.</p></li>
+</ul>
+</section>
+<section id="fase-3-infraestructura-de-sockets-netlink">
+<h2>Fase 3: Infraestructura de Sockets Netlink<a class="headerlink" href="#fase-3-infraestructura-de-sockets-netlink" title="Link to this heading"></a></h2>
+<p>El núcleo funcional encargado de canalizar las directrices del administrador sin parseo de texto:</p>
+<ul class="simple">
+<li><p><strong>Independencia del Código Fuente y Ficheros:</strong> Supresión de reglas hardcodeadas y de intérpretes de texto en el kernel; el driver habilita la familia de sockets <code class="docutils literal notranslate"><span class="pre">AF_NETLINK</span></code> para recibir registros binarios estructurados.</p></li>
+<li><p><strong>Validación de Integridad:</strong> Comprobación estricta de rangos y coherencia sobre los atributos binarios recibidos de manera segura.</p></li>
+</ul>
+</section>
+<section id="fase-4-motor-de-politicas-y-filtrado-policy-engine">
+<h2>Fase 4: Motor de Políticas y Filtrado (Policy Engine)<a class="headerlink" href="#fase-4-motor-de-politicas-y-filtrado-policy-engine" title="Link to this heading"></a></h2>
+<p>Módulo de decisión automatizada basado en la tabla de búsqueda residente en memoria de núcleo:</p>
+<ul class="simple">
+<li><p><strong>Mensajes Secuenciales y Delimitación:</strong> Recepción de bloques estructurados mediante Netlink que incorporan un campo de longitud (<em>LF</em>) para determinar el fin de la regla o conjunto de reglas.</p></li>
+<li><p><strong>Acciones de Control:</strong> Aplicación eficiente de políticas de aceptación o descarte (<em>Drop</em>) evaluadas a máxima velocidad.</p></li>
+</ul>
+</section>
+<section id="fase-5-interfaz-de-control-y-monitorizacion">
+<h2>Fase 5: Interfaz de Control y Monitorización<a class="headerlink" href="#fase-5-interfaz-de-control-y-monitorizacion" title="Link to this heading"></a></h2>
+<p>Canal de comunicación asíncrona y pasiva con el espacio de usuario:</p>
+<ul class="simple">
+<li><p><strong>Netlink Asíncrono y Procfs:</strong> Canales de comunicación bidireccional para el envío de eventos proactivos o alertas desde el kernel, combinados con ficheros virtuales de lectura en procfs para consultar contadores y métricas de filtrado implícitas.</p></li>
+<li><p><strong>Separación de Responsabilidades:</strong> El controlador opera de forma silenciosa bajo demanda, dejando la gestión de archivos de salvaguarda y la traducción de políticas estrictamente en manos del administrador de red.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Organización para los Registros de Validación" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="fase_1.html" class="btn btn-neutral float-right" title="Fase 1: Registro y limpieza" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Raul Vilchez.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

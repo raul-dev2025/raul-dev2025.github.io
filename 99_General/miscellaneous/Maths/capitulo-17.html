@@ -1,0 +1,441 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capítulo 17 - Derivación de funciones trigonométricas &mdash; TecnicoSistemas (v2.2.0) 2.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=193045fc" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/simulation.png"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../../_static/js/theme.js?v=0e654b99"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Capítulo 18 - Funciones trigonométricas inversas" href="capitulo-18.html" />
+    <link rel="prev" title="Capítulo 16 - Repaso de Trigonometría" href="capitulo-16.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+  <div class="wy-side-nav-search" style="background: #2980B9">
+    <a href="https://raulvilchez.org/" class="icon icon-home" title="Técnico de Sistemas">TécnicoSistemas</a>
+
+    <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" />
+    </form>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/academico/index.html">Técnico Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/profesional/index.html">Sistema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/desarrollo/index.html">Development</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../01_Hardware/index.html">Índice de Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../02_Kernel/index.html">Kernel documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../03_Operating_Systems/index.html">Índice de Sistemas Operativos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../04_System_Administration/index.html">Índice de Administración de Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../05_Networking/index.html">Índice de Redes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../06_Software_and_Applications/index.html">Índice de Software, Aplicaciones y Supuestos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../07_Development/index.html">Índice de Desarrollo</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Unordered Topics</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../gitTrackNoStage.html">Tracking Untracked Files Without Staging Them</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gitSplitHunks.html">Splitting Files into Smaller Hunks for Staging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stagedLogs.html">Viewing the Log of Staged Changes in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stashedTask.html">Viewing Stashed Changes in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stashingFiles.html">Stashing Files Independently in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gitIssue.html">How to Open a GitHub Issue for LTP Kernel Headers Problem</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Herramientas de Graficación y Maths</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="index.html#calculo">Cálculo</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="capitulo-1.html">Capítulo 1 - Sistemas de coordenadas lineales. Valor absoluto. Desigualdades</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-2.html">Capítulo 2 - Sistemas de coordenadas rectangulares</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-3.html">Capítulo 3 - Rectas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-4.html">Capítulo 4 - Círculos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-5.html">Capítulo 5 - Ecuaciones y sus gráficas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-6.html">Capítulo 6 - Funciones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-7.html">Capítulo 7 - Límites</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-8.html">Capítulo 8 - Continuidad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-9.html">Capítulo 9 - La derivada</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-10.html">Capítulo 10 - Reglas para derivar funciones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-11.html">Capítulo 11 - Derivación implícita</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-12.html">Capítulo 12 - Rectas tangentes y normales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-13.html">Capítulo 13 - Teorema del valor medio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-14.html">Capítulo 14 - Valores máximos y mínimos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-15.html">Capítulo 15 - Dibujo de curvas. Concavidad. Simetría</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-16.html">Capítulo 16 - Repaso de Trigonometría</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Capítulo 17 - Derivación de funciones trigonométricas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-18.html">Capítulo 18 - Funciones trigonométricas inversas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-19.html">Capítulo 19 - Movimiento rectilíneo y circular</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-20.html">Capítulo 20 - Razones o tasas de cambio relacionadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-21.html">Capítulo 21 - Diferenciales. Método de Newton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-22.html">Capítulo 22 - Antiderivadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-23.html">Capítulo 23 - La integral definida. Área bajo una curva</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-24.html">Capítulo 24 - Teorema fundamental del cálculo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-25.html">Capítulo 25 - El logaritmo natural</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-26.html">Capítulo 26 - Funciones exponenciales y logarítmicas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-27.html">Capítulo 27 - Regla de L’Hôpital</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-28.html">Capítulo 28 - Crecimiento y decrecimiento exponencial</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-29.html">Capítulo 29 - Área y longitud de arco</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-30.html">Capítulo 30 - Aplicaciones de integración II: Volumen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-31.html">Capítulo 31 - Técnicas de integración I: Integración por partes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-32.html">Capítulo 32 - Técnicas de integración II</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-33.html">Capítulo 33 - Técnicas de integración III: Fracciones parciales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-34.html">Capítulo 34 - Sustituciones misceláneas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-35.html">Capítulo 35 - Integrales impropias</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-36.html">Capítulo 36 - Área de una superficie de revolución</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-37.html">Capítulo 37 - Representación paramétrica de curvas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-38.html">Capítulo 38 - Curvatura</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-39.html">Capítulo 39 - Vectores en un plano</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-40.html">Capítulo 40 - Movimiento curvilíneo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-41.html">Capítulo 41 - Coordenadas polares</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-42.html">Capítulo 42 - Sucesiones infinitas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-43.html">Capítulo 43 - Series infinitas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-44.html">Capítulo 44 - Series con términos positivos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-45.html">Capítulo 45 - Series alternadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-46.html">Capítulo 46 - Series de potencias</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-47.html">Capítulo 47 - Series de Taylor y Maclaurin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-48.html">Capítulo 48 - Derivadas parciales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-49.html">Capítulo 49 - Diferencial total y diferenciabilidad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-50.html">Capítulo 50 - Vectores en el espacio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-51.html">Capítulo 51 - Superficies y curvas en el espacio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-52.html">Capítulo 52 - Derivadas direccionales. Valores máximo y mínimo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-53.html">Capítulo 53 - Derivación e integración de vectores</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-54.html">Capítulo 54 - Integrales dobles e iteradas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-55.html">Capítulo 55 - Centroides y momentos de inercia de áreas planas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-56.html">Capítulo 56 - Integración doble aplicada al volumen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-57.html">Capítulo 57 - Integrales triples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-58.html">Capítulo 58 - Masas de densidad variable</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-59.html">Capítulo 59 - Ecuaciones diferenciales de primer y sefundo orden</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Ejercicios/index.html">Ejercicios</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simbolos.html">Símbolos matemáticos</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#contenidos-de-la-seccion">Contenidos de la Sección</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../aws-overview.html">AWS (Amazon Web Services)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mailDrafts.html">Saving Draft Emails with the <code class="docutils literal notranslate"><span class="pre">mail</span></code> Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mailCmds.html">Linux Mail Command Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pathTruncator.html">Integrating Path Truncation into Read the Docs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../regexNotation.html">REGEX notation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_diffCounter.html">How to Get a Resumed (Counter) Output Using <code class="docutils literal notranslate"><span class="pre">diff</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verticalS.html">Vertical Space in reStructuredText</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeToLog.html">What Happens When You Pipe a Build Process to <code class="docutils literal notranslate"><span class="pre">less</span></code>: Processor Impact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardening-timedate-summary.html">Network Debugging Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardening-timedate.html">Network Connectivity Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../keyboard_debug.html">Debugging Linux Keyboard Ctrl Key Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../commitTypes.html">Tipos de Commits Estándar</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../siglas.html">Siglas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../changelog.html">Release Notes &amp; Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">TecnicoSistemas (v2.2.0)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Unordered Topics</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Herramientas de Graficación y Maths</a></li>
+      <li class="breadcrumb-item active">Capítulo 17 - Derivación de funciones trigonométricas</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/99_General/miscellaneous/Maths/capitulo-17.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="capitulo-17-derivacion-de-funciones-trigonometricas">
+<h1>Capítulo 17 - Derivación de funciones trigonométricas<a class="headerlink" href="#capitulo-17-derivacion-de-funciones-trigonometricas" title="Link to this heading"></a></h1>
+<section id="continuidad-de-las-funciones-seno-y-coseno">
+<span id="capitulo-17"></span><h2>Continuidad de las funciones seno y coseno<a class="headerlink" href="#continuidad-de-las-funciones-seno-y-coseno" title="Link to this heading"></a></h2>
+<p>Las funciones trigonométricas fundamentales <span class="math notranslate nohighlight">\(\cos x\)</span> y <span class="math notranslate nohighlight">\(\operatorname{sen} x\)</span> poseen la propiedad de continuidad en todo su dominio. En consecuencia, para cualquier valor angular <span class="math notranslate nohighlight">\(\theta\)</span>, se verifican las siguientes relaciones límite cuando el incremento <span class="math notranslate nohighlight">\(h\)</span> tiende a cero:</p>
+<div class="math notranslate nohighlight">
+\[\lim_{h \to 0} \cos(\theta + h) = \cos \theta \qquad \text{y} \qquad \lim_{h \to 0} \operatorname{sen}(\theta + h) = \operatorname{sen} \theta\]</div>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../../../_images/Fig17-1.jpg"><img alt="Figura 17-1" src="../../../_images/Fig17-1.jpg" style="width: 220px; height: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 17-1</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>A partir de la representación geométrica de la circunferencia unitaria (Figura 17-1), se observa que al disminuir el incremento <span class="math notranslate nohighlight">\(h\)</span> hasta aproximarse a <span class="math notranslate nohighlight">\(0\)</span>, el punto <span class="math notranslate nohighlight">\(C\)</span> converge hacia el punto <span class="math notranslate nohighlight">\(B\)</span>. Por consiguiente, las coordenadas del punto <span class="math notranslate nohighlight">\(C\)</span>, expresadas como <span class="math notranslate nohighlight">\((\cos(\theta + h), \operatorname{sen}(\theta + h))\)</span>, convergen de manera continua hacia las coordenadas correspondientes del punto <span class="math notranslate nohighlight">\(B\)</span>, dadas por <span class="math notranslate nohighlight">\((\cos \theta, \operatorname{sen} \theta)\)</span>.</p>
+</section>
+<section id="limites-fundamentales-para-la-derivacion">
+<h2>Límites fundamentales para la derivación<a class="headerlink" href="#limites-fundamentales-para-la-derivacion" title="Link to this heading"></a></h2>
+<p>Para establecer rigurosamente las fórmulas de derivación de las funciones seno y coseno, resulta indispensable determinar previamente el siguiente límite trigonométrico fundamental:</p>
+<div class="math notranslate nohighlight">
+\[\lim_{\theta \to 0} \frac{\operatorname{sen} \theta}{\theta} = 1 \tag{17.1}\]</div>
+<div class="math notranslate nohighlight">
+\[\quad \lim_{\theta \to 0} \frac{1 - \cos \theta}{\theta} = 0 \tag{17.2}\]</div>
+<p>Para la demostración de la expresión (17.2), a partir del resultado previo de (17.1), se opera multiplicando y dividiendo el numerador y el denominador por el binomio conjugado <span class="math notranslate nohighlight">\(1 + \cos \theta\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\frac{1 - \cos \theta}{\theta} = \frac{(1 - \cos \theta)(1 + \cos \theta)}{\theta(1 + \cos \theta)} = \frac{1 - \cos^2 \theta}{\theta(1 + \cos \theta)} = \frac{\operatorname{sen}^2 \theta}{\theta(1 + \cos \theta)}\]</div>
+<p>Por consiguiente, aplicando las propiedades de los límites y el límite fundamental del seno:</p>
+<div class="math notranslate nohighlight">
+\[\lim_{\theta \to 0} \frac{1 - \cos \theta}{\theta} = \lim_{\theta \to 0} \left( \frac{\operatorname{sen} \theta}{\theta} \cdot \frac{\operatorname{sen} \theta}{1 + \cos \theta} \right) = 1 \cdot \frac{0}{1 + 1} = 0\]</div>
+<p>A partir de estas deducciones analíticas, se establecen las fórmulas fundamentales de derivación para las funciones trigonométricas:</p>
+<div class="math notranslate nohighlight">
+\[\quad D_x(\operatorname{sen} x) = \cos x \tag{17.3}\]</div>
+<div class="math notranslate nohighlight">
+\[\quad D_x(\cos x) = -\operatorname{sen} x \tag{17.4}\]</div>
+<p>La demostración de la derivada del coseno (17.4) se obtiene mediante la ayuda de la regla de la cadena aplicada sobre la identidad <span class="math notranslate nohighlight">\(\cos x = \operatorname{sen}\left(\frac{\pi}{2} - x\right)\)</span>.</p>
+</section>
+<section id="analisis-grafico-y-propiedades-de-las-funciones-trigonometricas">
+<h2>Análisis gráfico y propiedades de las funciones trigonométricas<a class="headerlink" href="#analisis-grafico-y-propiedades-de-las-funciones-trigonometricas" title="Link to this heading"></a></h2>
+<section id="grafica-de-la-funcion-seno">
+<h3>Gráfica de la función seno<a class="headerlink" href="#grafica-de-la-funcion-seno" title="Link to this heading"></a></h3>
+<p>Puesto que <span class="math notranslate nohighlight">\(\operatorname{sen}(x + 2\pi) = \operatorname{sen} x\)</span>, la función exhibe un comportamiento periódico de periodo <span class="math notranslate nohighlight">\(2\pi\)</span>, por lo que su análisis analítico y construcción se estudian en el intervalo <span class="math notranslate nohighlight">\([0, 2\pi]\)</span>. Los puntos críticos se sitúan en <span class="math notranslate nohighlight">\(x = 0\)</span>, <span class="math notranslate nohighlight">\(x = \frac{\pi}{2}\)</span>, <span class="math notranslate nohighlight">\(x = \pi\)</span>, <span class="math notranslate nohighlight">\(x = \frac{3\pi}{2}\)</span> y <span class="math notranslate nohighlight">\(x = 2\pi\)</span>.</p>
+<p>Mediante el criterio de la segunda derivada, dado que <span class="math notranslate nohighlight">\(D^2(\operatorname{sen} x) = D(\cos x) = -\operatorname{sen} x\)</span>, se determina que en <span class="math notranslate nohighlight">\(x = \frac{\pi}{2}\)</span> se presenta un valor máximo relativo, mientras que en <span class="math notranslate nohighlight">\(x = \frac{3\pi}{2}\)</span> se ubica un mínimo relativo. Asimismo, la función es estrictamente creciente en los intervalos <span class="math notranslate nohighlight">\(\left(0, \frac{\pi}{2}\right)\)</span> y <span class="math notranslate nohighlight">\(\left(\frac{3\pi}{2}, 2\pi\right)\)</span>, y decreciente en el intervalo <span class="math notranslate nohighlight">\(\left(\frac{\pi}{2}, \frac{3\pi}{2}\right)\)</span>. La concavidad es hacia abajo en el segundo cuadrante y hacia arriba en el tercero y cuarto, identificando puntos de inflexión en <span class="math notranslate nohighlight">\(x = 0\)</span>, <span class="math notranslate nohighlight">\(x = \pi\)</span> y <span class="math notranslate nohighlight">\(x = 2\pi\)</span> (Figura 17-2).</p>
+<figure class="align-center" id="id2">
+<span id="figura17-2"></span><a class="reference internal image-reference" href="../../../_images/Fig17-2.jpg"><img alt="Figura 17-2" src="../../../_images/Fig17-2.jpg" style="width: 600px; height: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 17-2</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="grafica-de-la-funcion-coseno">
+<h3>Gráfica de la función coseno<a class="headerlink" href="#grafica-de-la-funcion-coseno" title="Link to this heading"></a></h3>
+<p>A partir de la identidad <span class="math notranslate nohighlight">\(\cos x = \operatorname{sen}\left(x + \frac{\pi}{2}\right) = \operatorname{sen}\left(\frac{\pi}{2}\right)\cos x + \cos\left(\frac{\pi}{2}\right)\operatorname{sen} x\)</span>, se observa que la representación gráfica de la función coseno se obtiene mediante un desplazamiento horizontal de la gráfica del seno <span class="math notranslate nohighlight">\(\frac{\pi}{2}\)</span> unidades hacia la izquierda, tal como se ilustra en la Figura 17-3.</p>
+<figure class="align-center" id="id3">
+<a class="reference internal image-reference" href="../../../_images/Fig17-3.jpg"><img alt="Figura 17-3" src="../../../_images/Fig17-3.jpg" style="width: 600px; height: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 17-3</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Las gráficas de las funciones fundamentales <span class="math notranslate nohighlight">\(y = \operatorname{sen} x\)</span> y <span class="math notranslate nohighlight">\(y = \cos x\)</span> están constituidas por ondas repetidas que se extienden a lo largo de intervalos de longitud <span class="math notranslate nohighlight">\(2\pi\)</span>. Las características de estas ondas (periodo y amplitud) pueden modificarse multiplicando el argumento y la función por constantes específicas.</p>
+<p><strong>EJEMPLO 1:</strong> Sea <span class="math notranslate nohighlight">\(y = \cos 3x\)</span>. Su representación gráfica se ilustra en la figura 17-4. Puesto que <span class="math notranslate nohighlight">\(\cos 3\left(x + \frac{2\pi}{3}\right) = \cos(3x + 2\pi) = \cos 3x\)</span>, la función resulta periódica con un periodo <span class="math notranslate nohighlight">\(p = \frac{2\pi}{3}\)</span>, lo cual define la longitud de cada onda. El número de ondas contenidas en un intervalo de longitud <span class="math notranslate nohighlight">\(2\pi\)</span> (equivalente a una rotación completa) es <span class="math notranslate nohighlight">\(3\)</span>, valor que define la frecuencia <span class="math notranslate nohighlight">\(f\)</span> de la función. En general, se cumple la relación <span class="math notranslate nohighlight">\(pf = 2\pi\)</span>, de donde se deduce que <span class="math notranslate nohighlight">\(f = \frac{2\pi}{p}\)</span>.</p>
+<figure class="align-center" id="id4">
+<a class="reference internal image-reference" href="../../../_images/Fig17-4.jpg"><img alt="Figura 17-4" src="../../../_images/Fig17-4.jpg" style="width: 600px; height: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 17-4</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Para todo parámetro <span class="math notranslate nohighlight">\(b &gt; 0\)</span>, las funciones <span class="math notranslate nohighlight">\(\operatorname{sen} bx\)</span> y <span class="math notranslate nohighlight">\(\cos bx\)</span> poseen una frecuencia <span class="math notranslate nohighlight">\(b\)</span> y un periodo <span class="math notranslate nohighlight">\(\frac{2\pi}{b}\)</span>.</p>
+<p><strong>EJEMPLO 2:</strong> Sea <span class="math notranslate nohighlight">\(y = 2\operatorname{sen} x\)</span>. La gráfica de esta función (véase la figura 17-5) se obtiene duplicando los valores de ordenadas de <span class="math notranslate nohighlight">\(y = \operatorname{sen} x\)</span>. Su periodo y frecuencia coinciden con los de la función seno básica (<span class="math notranslate nohighlight">\(p = 2\pi\)</span> y <span class="math notranslate nohighlight">\(f = 1\)</span>), mientras que su amplitud, entendida como la altura máxima de cada onda, toma el valor de <span class="math notranslate nohighlight">\(2\)</span>.</p>
+<p><strong>EJEMPLO 3:</strong> De manera general, si <span class="math notranslate nohighlight">\(b &gt; 0\)</span>, las funciones de la forma <span class="math notranslate nohighlight">\(y = A\operatorname{sen} bx\)</span> y <span class="math notranslate nohighlight">\(y = A\cos bx\)</span> presentan un periodo de <span class="math notranslate nohighlight">\(\frac{2\pi}{b}\)</span>, una frecuencia <span class="math notranslate nohighlight">\(b\)</span> y una amplitud igual a <span class="math notranslate nohighlight">\(|A|\)</span>. A modo de ilustración, la figura 17-6 muestra la gráfica correspondiente a la función <span class="math notranslate nohighlight">\(y = 1.5\operatorname{sen} 4x\)</span>.</p>
+<figure class="align-center" id="id5">
+<a class="reference internal image-reference" href="../../../_images/Fig17-5.jpg"><img alt="Figura 17-5" src="../../../_images/Fig17-5.jpg" style="width: 600px; height: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 17-5</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id6">
+<a class="reference internal image-reference" href="../../../_images/Fig17-6.jpg"><img alt="Figura 17-6" src="../../../_images/Fig17-6.jpg" style="width: 600px; height: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 17-6</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="otras-funciones-trigonometricas">
+<h2>Otras funciones trigonométricas<a class="headerlink" href="#otras-funciones-trigonometricas" title="Link to this heading"></a></h2>
+<p>Además de las funciones fundamentales seno y coseno, se definen otras cuatro razones trigonométricas esenciales en el análisis matemático, las cuales se expresan formalmente a partir de cocientes e inversas recíprocas:</p>
+<ul>
+<li><p><strong>Tangente:</strong> Se define como el cociente entre la función seno y la función coseno:</p>
+<div class="math notranslate nohighlight">
+\[\operatorname{tg} x = \frac{\operatorname{sen} x}{\cos x}\]</div>
+</li>
+<li><p><strong>Cotangente:</strong> Corresponde al recíproco de la tangente, expresado como el cociente entre el coseno y el seno:</p>
+<div class="math notranslate nohighlight">
+\[\cot x = \frac{\cos x}{\operatorname{sen} x} = \frac{1}{\operatorname{tg} x}\]</div>
+</li>
+<li><p><strong>Secante:</strong> Se define como la función recíproca o inversa multiplicativa del coseno:</p>
+<div class="math notranslate nohighlight">
+\[\sec x = \frac{1}{\cos x}\]</div>
+</li>
+<li><p><strong>Cosecante:</strong> Se define como la función recíproca o inversa multiplicativa del seno:</p>
+<div class="math notranslate nohighlight">
+\[\csc x = \frac{1}{\operatorname{sen} x}\]</div>
+</li>
+</ul>
+</section>
+<section id="derivadas-de-las-funciones-trigonometricas-continuacion">
+<h2>Derivadas de las funciones trigonométricas (continuación)<a class="headerlink" href="#derivadas-de-las-funciones-trigonometricas-continuacion" title="Link to this heading"></a></h2>
+<p>A partir de los conceptos analíticos desarrollados, se establecen las fórmulas de derivación para el resto de las funciones trigonométricas:</p>
+<div class="math notranslate nohighlight">
+\[\quad D_x(\operatorname{tg} x) = \sec^2 x \tag{17.5}\]</div>
+<div class="math notranslate nohighlight">
+\[\quad D_x(\operatorname{cot} x) = -\csc^2 x \tag{17.6}\]</div>
+<div class="math notranslate nohighlight">
+\[\quad D_x(\sec x) = \sec x \operatorname{tg} x \tag{17.7}\]</div>
+<div class="math notranslate nohighlight">
+\[\quad D_x(\csc x) = -\cot x \csc x \tag{17.8}\]</div>
+</section>
+<section id="otras-relaciones-trigonometricas">
+<h2>Otras relaciones trigonométricas<a class="headerlink" href="#otras-relaciones-trigonometricas" title="Link to this heading"></a></h2>
+<p>Entre las identidades fundamentales que relacionan estas funciones se encuentran las siguientes:</p>
+<div class="math notranslate nohighlight">
+\[\quad \operatorname{tg}^2 x + 1 = \sec^2 x \tag{17.9}\]</div>
+<p>Esta relación se verifica algebraicamente expresando los términos en función de seno y coseno:</p>
+<div class="math notranslate nohighlight">
+\[\frac{\operatorname{sen}^2 x}{\cos^2 x} + 1 = \frac{\operatorname{sen}^2 x + \cos^2 x}{\cos^2 x} = \frac{1}{\cos^2 x} = \sec^2 x\]</div>
+<p>Asimismo, se cumplen las siguientes propiedades de periodicidad y paridad:</p>
+<ul class="simple">
+<li><p><strong>Periodo</strong> <span class="math notranslate nohighlight">\(\pi\)</span>:  Las funciones tangente y cotangente poseen un periodo fundamental <span class="math notranslate nohighlight">\(\pi\)</span>, de modo que</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[\operatorname{tg}(x + \pi) = \operatorname{tg} x \quad \text{y} \quad \operatorname{cot}(x + \pi) = \operatorname{cot} x \tag{17.10}\]</div>
+<ul class="simple">
+<li><p><strong>Simetría impar:</strong> Las funciones son impares respecto al origen, verificándose que</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[\operatorname{tg}(-x) = -\operatorname{tg} x \quad \text{y} \quad \operatorname{cot}(-x) = -\operatorname{cot} x \tag{17.11}\]</div>
+<p>por ejemplo, para la tangente:</p>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[\operatorname{tg}(-x) = \frac{\operatorname{sen}(-x)}{\cos(-x)} = \frac{-\operatorname{sen} x}{\cos x} = -\operatorname{tg} x\]</div>
+</div></blockquote>
+<section id="grafica-de-la-funcion-tangente">
+<h3>Gráfica de la función tangente<a class="headerlink" href="#grafica-de-la-funcion-tangente" title="Link to this heading"></a></h3>
+<p>Dado que la función <span class="math notranslate nohighlight">\(\operatorname{tg} x\)</span> es periódica con periodo <span class="math notranslate nohighlight">\(\pi\)</span>, basta con analizar su comportamiento en el intervalo <span class="math notranslate nohighlight">\(\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)\)</span>. Al ser una función impar, su representación se construye inicialmente en <span class="math notranslate nohighlight">\(\left[0, \frac{\pi}{2}\right)\)</span> y se refleja simétricamente respecto al origen.</p>
+<p>Puesto que la tangente se define como el cociente <span class="math notranslate nohighlight">\(\frac{\operatorname{sen} x}{\cos x}\)</span>, presenta asíntotas verticales en aquellos puntos donde el coseno se anula, es decir, en <span class="math notranslate nohighlight">\(x = \frac{\pi}{2}\)</span> y <span class="math notranslate nohighlight">\(x = -\frac{\pi}{2}\)</span>. De acuerdo con la fórmula de derivación (17.5), la derivada <span class="math notranslate nohighlight">\(D_x(\operatorname{tg} x) = \sec^2 x\)</span> es estricta y positivamente mayor que cero en su dominio, lo que indica que la función tangente es estrictamente creciente.</p>
+<p>Asimismo, analizando la segunda derivada:</p>
+<div class="math notranslate nohighlight">
+\[D_x^2(\operatorname{tg} x) = D_x(\sec^2 x) = 2\sec x (\sec x \operatorname{tg} x) = 2\operatorname{tg} x \sec^2 x\]</div>
+<p>se deduce que la gráfica es cóncava hacia arriba cuando <span class="math notranslate nohighlight">\(\operatorname{tg} x &gt; 0\)</span> (en el intervalo <span class="math notranslate nohighlight">\(\left(0, \frac{\pi}{2}\right)\)</span>), presentando un punto de inflexión en el origen <span class="math notranslate nohighlight">\((0, 0)\)</span>.</p>
+<p>Algunos valores notables de la función tangente se resumen en la siguiente tabla:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p><span class="math notranslate nohighlight">\(x\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\operatorname{tg} x\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\frac{\pi}{6}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac{\sqrt{3}}{3} \approx 0.58\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\frac{\pi}{4}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\frac{\pi}{3}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\sqrt{3} \approx 1.73\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="grafica-de-la-funcion-secante">
+<h3>Gráfica de la función secante<a class="headerlink" href="#grafica-de-la-funcion-secante" title="Link to this heading"></a></h3>
+<p>Para la función <span class="math notranslate nohighlight">\(y = \sec x\)</span>, definida como <span class="math notranslate nohighlight">\(\frac{1}{\cos x}\)</span>, la gráfica posee asíntotas verticales en todos los puntos donde <span class="math notranslate nohighlight">\(\cos x_0 = 0\)</span>, esto es, en <span class="math notranslate nohighlight">\(x = (2n + 1)\frac{\pi}{2}\)</span> para cualquier número entero <span class="math notranslate nohighlight">\(n\)</span>. Al igual que el coseno, la secante tiene un periodo de <span class="math notranslate nohighlight">\(2\pi\)</span>, por lo que su estudio suele concentrarse en el intervalo <span class="math notranslate nohighlight">\((-\pi, \pi]\)</span>. Dado que el valor absoluto del coseno es menor o igual a la unidad, se cumple que <span class="math notranslate nohighlight">\(|\sec x| \ge 1\)</span>.</p>
+<p>Al igualar a cero la primera derivada de la función secante, <span class="math notranslate nohighlight">\(D_x(\sec x) = \operatorname{tg} x \sec x = 0\)</span>, se identifican los números críticos en <span class="math notranslate nohighlight">\(x = 0\)</span> y <span class="math notranslate nohighlight">\(x = \pi\)</span>. Aplicando el criterio de la primera derivada, se concluye que la función alcanza un mínimo relativo en <span class="math notranslate nohighlight">\(x = 0\)</span> y un máximo relativo en <span class="math notranslate nohighlight">\(x = \pi\)</span>.</p>
+<figure class="align-center" id="id7">
+<a class="reference internal image-reference" href="../../../_images/Fig17-7.jpg"><img alt="Figura 17-7" src="../../../_images/Fig17-7.jpg" style="width: 400px; height: 500px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 17-7</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Por otra parte, al evaluar la segunda derivada:</p>
+<div class="math notranslate nohighlight">
+\[D_x^2(\sec x) = D_x(\operatorname{tg} x \sec x) = \operatorname{tg} x (\operatorname{tg} x \sec x) + \sec x (\sec^2 x) = \sec x (\operatorname{tg}^2 x + \sec^2 x)\]</div>
+<figure class="align-center" id="id8">
+<a class="reference internal image-reference" href="../../../_images/Fig17-8.jpg"><img alt="Figura 17-8" src="../../../_images/Fig17-8.jpg" style="width: 300px; height: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 17-8</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>se deduce que la curva carece de puntos de inflexión y mantiene una concavidad orientada hacia arriba en el intervalo abierto <span class="math notranslate nohighlight">\(-\frac{\pi}{2} &lt; x &lt; \frac{\pi}{2}\)</span>. La representación gráfica completa de esta función se ilustra en la figura 17-8.</p>
+</section>
+</section>
+<section id="angulos-entre-curvas">
+<h2>Ángulos entre curvas<a class="headerlink" href="#angulos-entre-curvas" title="Link to this heading"></a></h2>
+<p>Se define el <strong>ángulo de inclinación</strong> de una recta no vertical <span class="math notranslate nohighlight">\(\mathcal{L}\)</span> como el menor ángulo positivo <span class="math notranslate nohighlight">\(\alpha\)</span> medido en sentido antihorario desde el semieje positivo de las abscisas (<span class="math notranslate nohighlight">\(x\)</span>) hasta dicha recta (véase la figura 17-9). Si <span class="math notranslate nohighlight">\(m\)</span> denota la pendiente de <span class="math notranslate nohighlight">\(\mathcal{L}\)</span>, se establece la relación fundamental:</p>
+<div class="math notranslate nohighlight">
+\[m = \operatorname{tg} \alpha\]</div>
+<figure class="align-center" id="id9">
+<a class="reference internal image-reference" href="../../../_images/Fig17-9.jpg"><img alt="Figura 17-9" src="../../../_images/Fig17-9.jpg" style="width: 430px; height: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 17-9</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Esta equivalencia se verifica geométricamente considerando una recta auxiliar <span class="math notranslate nohighlight">\(\mathcal{L}^*\)</span> paralela a <span class="math notranslate nohighlight">\(\mathcal{L}\)</span> que pasa por el origen (figura 17-10) e interseca a la circunferencia unitaria en el punto <span class="math notranslate nohighlight">\(P(\cos \alpha, \operatorname{sen} \alpha)\)</span>. Dado que ambas rectas comparten la misma pendiente <span class="math notranslate nohighlight">\(m\)</span>, se deduce analíticamente que:</p>
+<figure class="align-center" id="id10">
+<a class="reference internal image-reference" href="../../../_images/Fig17-10.jpg"><img alt="Figura 17-10" src="../../../_images/Fig17-10.jpg" style="width: 230px; height: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 17-10</span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="math notranslate nohighlight">
+\[m = \frac{\operatorname{sen} \alpha - 0}{\cos \alpha - 0} = \frac{\operatorname{sen} \alpha}{\cos \alpha} = \operatorname{tg} \alpha\]</div>
+<p>Por extensión, el <strong>ángulo entre dos curvas</strong> en un punto de intersección <span class="math notranslate nohighlight">\(P\)</span> se define como el menor de los dos ángulos suplementarios formados por las respectivas rectas tangentes a ambas curvas trazadas en dicho punto <span class="math notranslate nohighlight">\(P\)</span> (véanse los problemas 17–18).</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="capitulo-16.html" class="btn btn-neutral float-left" title="Capítulo 16 - Repaso de Trigonometría" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="capitulo-18.html" class="btn btn-neutral float-right" title="Capítulo 18 - Funciones trigonométricas inversas" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Raul Vilchez.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,193 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Herramientas de Automatización e Integración &mdash; TecnicoSistemas (v2.2.0) 2.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=193045fc" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/simulation.png"/>
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/js/theme.js?v=0e654b99"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Servicios Complementarios / Futuros (Opcionales)" href="netSrv.html" />
+    <link rel="prev" title="Garantía de Persistencia e Infraestructura de Almacenamiento" href="ivDisk.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+  <div class="wy-side-nav-search" style="background: #2980B9">
+    <a href="https://raulvilchez.org/" class="icon icon-home" title="Técnico de Sistemas">TécnicoSistemas</a>
+
+    <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" />
+    </form>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/Hub/academico/index.html">Técnico Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/Hub/profesional/index.html">Sistema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/Hub/desarrollo/index.html">Development</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../01_Hardware/index.html">Índice de Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../02_Kernel/index.html">Kernel documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../03_Operating_Systems/index.html">Índice de Sistemas Operativos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../04_System_Administration/index.html">Índice de Administración de Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../05_Networking/index.html">Índice de Redes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../06_Software_and_Applications/index.html">Índice de Software, Aplicaciones y Supuestos</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">Índice de Desarrollo</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../../index.html#driver-development">driver_development</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../../index.html">Driver Development</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../Foundry/index.html">Foundry: Laboratorio de Compilación y Kernel Space</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../hwbus-io/index.html">HwBus-IO</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html">HwNet-IO</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../watcherDocs/index.html">Watcher Docs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../drv_refs/index.html">Driver references</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../index.html#scripts">scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/miscellaneous/index.html">Unordered Topics</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/siglas.html">Siglas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../changelog.html">Release Notes &amp; Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">TecnicoSistemas (v2.2.0)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Índice de Desarrollo</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Driver Development</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">HwNet-IO</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Nodo Router</a></li>
+      <li class="breadcrumb-item active">Herramientas de Automatización e Integración</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/07_Development/driver_development/hwnet-io/Nodo_router/ciTools.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="herramientas-de-automatizacion-e-integracion">
+<h1>Herramientas de Automatización e Integración<a class="headerlink" href="#herramientas-de-automatizacion-e-integracion" title="Link to this heading"></a></h1>
+<p>Para evitar la intervención manual repetitiva y garantizar la repetibilidad en las operaciones sobre el nodo de pruebas, la infraestructura incorpora un conjunto de utilidades de desarrollo en la estación de trabajo (<code class="docutils literal notranslate"><span class="pre">buildlab</span></code>) y en el propio nodo enrutador (<code class="docutils literal notranslate"><span class="pre">router-node</span></code>). Estas herramientas están versionadas y gestionadas directamente dentro de la rama de trabajo en curso.</p>
+<section id="herramienta-de-recoleccion-diagnostica-datagrabber-sh">
+<h2>Herramienta de Recolección Diagnóstica (dataGrabber.sh)<a class="headerlink" href="#herramienta-de-recoleccion-diagnostica-datagrabber-sh" title="Link to this heading"></a></h2>
+<p>El script <code class="docutils literal notranslate"><span class="pre">dataGrabber.sh</span></code> actúa como el componente centralizado de auditoría y recolección de estado del sistema operativo huésped. Su diseño evita la comprobación redundante de paquetes y se centra en la inspección dinámica de los subsistemas activos del kernel y del cortafuegos.</p>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-text">Módulos de Inspección de dataGrabber.sh</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Subsistema Auditado</p></th>
+<th class="head"><p>Comando o Verificación Ejecutada</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Información del Sistema</p></td>
+<td><p>Versión del kernel (<code class="docutils literal notranslate"><span class="pre">uname</span> <span class="pre">-r</span></code>) y distribución (<code class="docutils literal notranslate"><span class="pre">/etc/os-release</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p>Estado del Kernel y Módulos</p></td>
+<td><p>Comprobación de módulos cargados y parámetros de enrutamiento (<code class="docutils literal notranslate"><span class="pre">sysctl</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p>Topología de Enlaces</p></td>
+<td><p>Listado resumido de interfaces de red activas (<code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">-br</span> <span class="pre">link</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p>Seguridad y Enmascaramiento</p></td>
+<td><p>Estado de zonas activas en <code class="docutils literal notranslate"><span class="pre">firewalld</span></code> e inspección de reglas de <code class="docutils literal notranslate"><span class="pre">nftables</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="despachador-remoto-y-orquestacion-dispatcher-rn">
+<h2>Despachador Remoto y Orquestación (dispatcher-rn)<a class="headerlink" href="#despachador-remoto-y-orquestacion-dispatcher-rn" title="Link to this heading"></a></h2>
+<p>Para coordinar la ejecución de los scripts de mantenimiento y pruebas desde la estación de trabajo hacia el entorno virtualizado sin comprometer la seguridad ni requerir despliegues complejos de CI/CD externos, se emplea la utilidad de despacho remoto <code class="docutils literal notranslate"><span class="pre">dispatcher-rn</span></code>.</p>
+<p>El flujo de trabajo automatizado mediante esta utilidad comprende las siguientes fases secuenciales:</p>
+<ol class="arabic">
+<li><p><strong>Sincronización de Versiones:</strong>
+Propagación automática del estado actual del repositorio Git desde la estación de trabajo hacia la rama correspondiente en el host remoto <code class="docutils literal notranslate"><span class="pre">router-node</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>push<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">REMOTE_HOST</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="sb">``</span>nombre_rama_en_curso<span class="sb">``</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Ejecución Remota No Interactiva:</strong>
+Invocación segura mediante protocolo SSH de las rutinas de configuración o diagnóstico residentes en el repositorio remoto:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">REMOTE_HOST</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="s2">&quot;bash </span><span class="si">${</span><span class="nv">SCRIPT_PATH</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">OUTPUT_LOG</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Captura y Volcado de Trazas:</strong>
+Redirección unificada de la salida estándar y de error hacia un archivo de registro temporal local (<code class="docutils literal notranslate"><span class="pre">/tmp/out.log</span></code>), permitiendo una auditoría inmediata del resultado de la ejecución sin necesidad de mantener sesiones persistentes abiertas.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ivDisk.html" class="btn btn-neutral float-left" title="Garantía de Persistencia e Infraestructura de Almacenamiento" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="netSrv.html" class="btn btn-neutral float-right" title="Servicios Complementarios / Futuros (Opcionales)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Raul Vilchez.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

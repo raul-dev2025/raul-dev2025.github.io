@@ -1,0 +1,187 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Informe Técnico: Análisis del Conflicto de Enlace Estático en LTP (hwnet_io01) &mdash; TecnicoSistemas (v2.2.0) 2.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/custom.css?v=193045fc" />
+
+  
+    <link rel="shortcut icon" href="../../../../../_static/simulation.png"/>
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../../_static/js/theme.js?v=0e654b99"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" />
+    <link rel="next" title="Análisis Técnico por Comandos y Evidencias Extrapoladas" href="struct_tst_test2.html" />
+    <link rel="prev" title="Auditoría y depuración" href="auditoriaStructura.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+  <div class="wy-side-nav-search" style="background: #2980B9">
+    <a href="https://raulvilchez.org/" class="icon icon-home" title="Técnico de Sistemas">TécnicoSistemas</a>
+
+    <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" />
+    </form>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../99_General/Hub/academico/index.html">Técnico Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../99_General/Hub/profesional/index.html">Sistema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../99_General/Hub/desarrollo/index.html">Development</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../01_Hardware/index.html">Índice de Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../02_Kernel/index.html">Kernel documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../03_Operating_Systems/index.html">Índice de Sistemas Operativos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../04_System_Administration/index.html">Índice de Administración de Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../05_Networking/index.html">Índice de Redes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../06_Software_and_Applications/index.html">Índice de Software, Aplicaciones y Supuestos</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../../index.html">Índice de Desarrollo</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../../../index.html#driver-development">driver_development</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../../../index.html">Driver Development</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../../Foundry/index.html">Foundry: Laboratorio de Compilación y Kernel Space</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hwbus-io/index.html">HwBus-IO</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../../index.html">HwNet-IO</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../watcherDocs/index.html">Watcher Docs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../drv_refs/index.html">Driver references</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../index.html#scripts">scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../99_General/miscellaneous/index.html">Unordered Topics</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../99_General/siglas.html">Siglas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../changelog.html">Release Notes &amp; Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">TecnicoSistemas (v2.2.0)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Índice de Desarrollo</a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Driver Development</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">HwNet-IO</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Estrategia TDD/LTP</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Índice de incidencias</a></li>
+      <li class="breadcrumb-item active">Informe Técnico: Análisis del Conflicto de Enlace Estático en LTP (hwnet_io01)</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../../_sources/07_Development/driver_development/hwnet-io/LTP/Incidencias/struct_tst_test.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="informe-tecnico-analisis-del-conflicto-de-enlace-estatico-en-ltp-hwnet-io01">
+<h1>Informe Técnico: Análisis del Conflicto de Enlace Estático en LTP (hwnet_io01)<a class="headerlink" href="#informe-tecnico-analisis-del-conflicto-de-enlace-estatico-en-ltp-hwnet-io01" title="Link to this heading"></a></h1>
+<section id="resumen-ejecutivo-y-explicacion-de-la-incidencia">
+<h2>Resumen Ejecutivo y Explicación de la Incidencia<a class="headerlink" href="#resumen-ejecutivo-y-explicacion-de-la-incidencia" title="Link to this heading"></a></h2>
+<p>Durante la fase de validación del driver de red en espacio de usuario/kernel
+para <code class="docutils literal notranslate"><span class="pre">hwnet_io</span></code>, al ejecutar el binario resultante del test de pruebas
+<code class="docutils literal notranslate"><span class="pre">hwnet_io01</span></code> compilado contra el framework Linux Test Project (LTP), se
+desencadenó una interrupción fatal en tiempo de ejecución:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>tst_test.c:1047: TBROK: You can define only one test function
+</pre></div>
+</div>
+<section id="origen-y-mecanica-del-error">
+<h3>Origen y Mecánica del Error<a class="headerlink" href="#origen-y-mecanica-del-error" title="Link to this heading"></a></h3>
+<ol class="arabic">
+<li><p><strong>Definición duplicada en el espacio de nombres</strong>:
+El mensaje de error emitido por LTP indica que el binario final cargó en
+memoria más de una estructura global de control de pruebas <code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">tst_test</span></code>.</p></li>
+<li><p><strong>Comportamiento del enlazador estático (ld)</strong>:
+Al enlazar contra la biblioteca estática <code class="docutils literal notranslate"><span class="pre">libltp.a</span></code>, el linker extrae los
+archivos objeto (<code class="docutils literal notranslate"><span class="pre">.o</span></code>) de forma granular únicamente cuando detecta un
+símbolo sin resolver.</p></li>
+<li><p><strong>Inclusión involuntaria por dependencias en cadena</strong>:
+El código fuente del test <code class="docutils literal notranslate"><span class="pre">hwnet_io01.c</span></code> define correctamente su propia
+estructura de pruebas. Sin embargo, el objeto principal del framework LTP
+(<code class="docutils literal notranslate"><span class="pre">tst_test.o</span></code>) mantiene una referencia no resuelta al subsistema de
+temporizadores (<code class="docutils literal notranslate"><span class="pre">tst_timer_test_setup</span></code>).</p>
+<p>Esto obligó al enlazador a extraer automáticamente el módulo
+<code class="docutils literal notranslate"><span class="pre">tst_timer_test.o</span></code> presente en <code class="docutils literal notranslate"><span class="pre">libltp.a</span></code>, el cual incorpora internamente
+su propia variable estática de test, produciendo una colisión de símbolos al
+generar el ejecutable.</p>
+</li>
+</ol>
+</section>
+</section>
+<section id="divergencia-respecto-a-otros-tests">
+<h2>Divergencia respecto a otros tests<a class="headerlink" href="#divergencia-respecto-a-otros-tests" title="Link to this heading"></a></h2>
+<p>Para dar respuesta analítica a por qué este test específico (<code class="docutils literal notranslate"><span class="pre">hwnet_io01</span></code>) desencadena la inclusión del submódulo de temporizadores mientras que otros tests anteriores con un patrón estructural similar no lo hacían, debemos examinar los factores diferenciales que distinguen a este test a nivel de estructuración y requerimientos dentro de la infraestructura LTP.</p>
+<ol class="arabic simple">
+<li><p><strong>Diferencias funcionales en los campos de</strong> <code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">tst_test</span></code>:
+Aunque los tests compartan una armadura sintáctica base, <code class="docutils literal notranslate"><span class="pre">hwnet_io01</span></code> valida un driver de red y controladores de sockets del kernel. Esto exige configurar en la estructura de control de pruebas parámetros específicos de interacción con la red (como la gestión de dispositivos virtuales, restricciones de ejecución o políticas de control de tiempos de espera ante llamadas bloqueantes de E/S como <code class="docutils literal notranslate"><span class="pre">ioctl</span></code> o operaciones de red).</p></li>
+<li><p><strong>Activación de mecanismos de vigilancia en el núcleo de LTP</strong> (<code class="docutils literal notranslate"><span class="pre">tst_test.c</span></code>):
+El framework LTP implementa su lógica de forma condicional. Ciertas características orientadas a la sincronización de red o a la supervisión de plazos máximos de ejecución activan dependencias internas dentro de <code class="docutils literal notranslate"><span class="pre">tst_test.c</span></code> que no se invocan en tests genéricos o síncronos simples. Al utilizar estas capacidades en <code class="docutils literal notranslate"><span class="pre">hwnet_io01</span></code>, el núcleo del framework pasa a requerir formalmente el símbolo de inicialización de temporizadores (<code class="docutils literal notranslate"><span class="pre">tst_timer_test_setup</span></code>).</p></li>
+<li><p><strong>Naturaleza de los tests anteriores</strong>:
+Los tests previos del entorno operaban sobre subsistemas más simples que no requerían supervisión temporal avanzada ni la inicialización de comodines de red del framework. En consecuencia, sus estructuras de control no forzaban ninguna referencia cruzada hacia el subsistema de temporizadores, permitiendo que el enlazador resolviera los símbolos de manera limpia sin arrastrar el módulo huérfano <code class="docutils literal notranslate"><span class="pre">tst_timer_test.o</span></code>.</p></li>
+</ol>
+<p>Esta divergencia confirma que el conflicto no surge de un defecto en la codificación del test, sino de la activación natural de los mecanismos de control temporal que el framework asocia a las pruebas de componentes de red y E/S compleja.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="auditoriaStructura.html" class="btn btn-neutral float-left" title="Auditoría y depuración" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="struct_tst_test2.html" class="btn btn-neutral float-right" title="Análisis Técnico por Comandos y Evidencias Extrapoladas" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Raul Vilchez.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

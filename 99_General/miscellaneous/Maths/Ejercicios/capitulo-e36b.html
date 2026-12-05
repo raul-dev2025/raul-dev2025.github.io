@@ -1,0 +1,151 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fundamentación geométrica del factor \(\pi\) en las fórmulas de área lateral &mdash; TecnicoSistemas (v2.2.0) 2.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=193045fc" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/simulation.png"/>
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../../../_static/js/theme.js?v=0e654b99"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+  <div class="wy-side-nav-search" style="background: #2980B9">
+    <a href="https://raulvilchez.org/" class="icon icon-home" title="Técnico de Sistemas">TécnicoSistemas</a>
+
+    <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" />
+    </form>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../Hub/academico/index.html">Técnico Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Hub/profesional/index.html">Sistema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Hub/desarrollo/index.html">Development</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../01_Hardware/index.html">Índice de Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../02_Kernel/index.html">Kernel documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../03_Operating_Systems/index.html">Índice de Sistemas Operativos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../04_System_Administration/index.html">Índice de Administración de Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../05_Networking/index.html">Índice de Redes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../06_Software_and_Applications/index.html">Índice de Software, Aplicaciones y Supuestos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../07_Development/index.html">Índice de Desarrollo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">Unordered Topics</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../siglas.html">Siglas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../changelog.html">Release Notes &amp; Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">TecnicoSistemas (v2.2.0)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Fundamentación geométrica del factor <span class="math notranslate nohighlight">\(\pi\)</span> en las fórmulas de área lateral</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/99_General/miscellaneous/Maths/Ejercicios/capitulo-e36b.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="fundamentacion-geometrica-del-factor-pi-en-las-formulas-de-area-lateral">
+<span id="la-constante-pi"></span><h1>Fundamentación geométrica del factor <span class="math notranslate nohighlight">\(\pi\)</span> en las fórmulas de área lateral<a class="headerlink" href="#fundamentacion-geometrica-del-factor-pi-en-las-formulas-de-area-lateral" title="Link to this heading"></a></h1>
+<p>La presencia de la constante <span class="math notranslate nohighlight">\(\pi\)</span> en la formulación de las superficies de revolución surge de la geometría circular asociada a la <strong>rotación completa</strong> de un segmento espacial alrededor de un eje coordinado.</p>
+<section id="la-constante-pi-y-el-perimetro-circular">
+<h2>La constante <span class="math notranslate nohighlight">\(\pi\)</span> y el perímetro circular<a class="headerlink" href="#la-constante-pi-y-el-perimetro-circular" title="Link to this heading"></a></h2>
+<p>En la geometría euclídea elemental, la longitud de la circunferencia (o perímetro de un círculo de radio <span class="math notranslate nohighlight">\(r\)</span>) se expresa como:</p>
+<div class="math notranslate nohighlight">
+\[C = 2\pi r\]</div>
+<p>Al efectuar un giro completo de <span class="math notranslate nohighlight">\(360^\circ\)</span> (<span class="math notranslate nohighlight">\(2\pi\)</span> radianes) del segmento de generatriz <span class="math notranslate nohighlight">\(L\)</span> alrededor del eje <span class="math notranslate nohighlight">\(x\)</span>, los extremos del segmento describen trayectorias circulares en el espacio tridimensional:</p>
+<ul class="simple">
+<li><p>El extremo izquierdo, definido por el radio <span class="math notranslate nohighlight">\(r_1 = f(x_{k-1})\)</span>, engendra una circunferencia de longitud <span class="math notranslate nohighlight">\(2\pi f(x_{k-1})\)</span>.</p></li>
+<li><p>El extremo derecho, definido por el radio <span class="math notranslate nohighlight">\(r_2 = f(x_k)\)</span>, engendra una circunferencia de longitud <span class="math notranslate nohighlight">\(2\pi f(x_k)\)</span>.</p></li>
+</ul>
+</section>
+<section id="de-la-longitud-rectilinea-l-al-area-lateral-a-l">
+<h2>De la longitud rectilínea <span class="math notranslate nohighlight">\(L\)</span> al área lateral <span class="math notranslate nohighlight">\(A_L\)</span><a class="headerlink" href="#de-la-longitud-rectilinea-l-al-area-lateral-a-l" title="Link to this heading"></a></h2>
+<p>La fórmula inicial representa la <strong>longitud rectilínea del segmento</strong> en el plano cartesiano bidimensional, actuando como la generatriz <span class="math notranslate nohighlight">\(L\)</span> según el Teorema de Pitágoras:</p>
+<div class="math notranslate nohighlight">
+\[L = \sqrt{(\Delta x)^2 + (\Delta y)^2}\]</div>
+<ul class="simple">
+<li><p><a class="reference internal" href="capitulo-e36c.html#aclaracion-delta"><span class="std std-ref">Aclaración.</span></a></p></li>
+</ul>
+<p>Al desplegarse en el espacio tridimensional, la envolvente generada constituye un tronco de cono. El área lateral <span class="math notranslate nohighlight">\(A_L\)</span> de esta estructura equivale al producto del <strong>perímetro medio de rotación</strong> por la longitud de su generatriz <span class="math notranslate nohighlight">\(L\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[A_L = \text{Perímetro medio} \times L\]</div>
+<div class="math notranslate nohighlight">
+\[\text{Perímetro medio} = 2\pi \cdot \bar{r} = 2\pi \left( \frac{f(x_{k-1}) + f(x_k)}{2} \right) = \pi \big( f(x_{k-1}) + f(x_k) \big)\]</div>
+</section>
+<section id="sintesis-de-la-relacion">
+<h2>Síntesis de la relación<a class="headerlink" href="#sintesis-de-la-relacion" title="Link to this heading"></a></h2>
+<p>La multiplicación de la distancia euclídea <span class="math notranslate nohighlight">\(L = \sqrt{(\Delta x)^2 + (\Delta y)^2}\)</span> por el factor <span class="math notranslate nohighlight">\(\pi\)</span> y la suma de las ordenadas <span class="math notranslate nohighlight">\((f(x_{k-1}) + f(x_k))\)</span> constituye la operación formal que proyecta la medida diferencial unidimensional <span class="math notranslate nohighlight">\(L\)</span> a través de un barrido angular completo de <span class="math notranslate nohighlight">\(2\pi\)</span> radianes, transformando la magnitud lineal en una medida bidimensional de superficie en el espacio tridimensional:</p>
+<div class="math notranslate nohighlight">
+\[A_L = \pi \big( f(x_{k-1}) + f(x_k) \big) \sqrt{(\Delta x)^2 + (\Delta y)^2}\]</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Raul Vilchez.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

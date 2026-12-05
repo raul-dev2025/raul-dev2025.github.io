@@ -1,0 +1,162 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Análisis de la topología &mdash; TecnicoSistemas (v2.2.0) 2.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=193045fc" />
+
+  
+    <link rel="shortcut icon" href="../../_static/simulation.png"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/js/theme.js?v=0e654b99"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Especificaciones de componentes" href="specs.html" />
+    <link rel="prev" title="Cableado Cat-6" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+  <div class="wy-side-nav-search" style="background: #2980B9">
+    <a href="https://raulvilchez.org/" class="icon icon-home" title="Técnico de Sistemas">TécnicoSistemas</a>
+
+    <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" />
+    </form>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../99_General/Hub/academico/index.html">Técnico Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../99_General/Hub/profesional/index.html">Sistema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../99_General/Hub/desarrollo/index.html">Development</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../01_Hardware/index.html">Índice de Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../02_Kernel/index.html">Kernel documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../03_Operating_Systems/index.html">Índice de Sistemas Operativos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../04_System_Administration/index.html">Índice de Administración de Sistemas</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Índice de Redes</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../index.html#networking">Networking</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html#infraestructura-de-red">Infraestructura de Red</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="index.html">Cableado Cat-6</a><ul class="current">
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Análisis de la topología</a></li>
+<li class="toctree-l4"><a class="reference internal" href="specs.html">Especificaciones de componentes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="procedimiento.html">Directrices de Instalación Física y Apantallamiento</a></li>
+<li class="toctree-l4"><a class="reference internal" href="certificacion.html">Pruebas de Certificación y Protocolo de Validación</a></li>
+<li class="toctree-l4"><a class="reference internal" href="consideraciones.html">Consideraciones Operativas y de Mantenimiento</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../index.html#redes-lan">Redes LAN</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../06_Software_and_Applications/index.html">Índice de Software, Aplicaciones y Supuestos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../07_Development/index.html">Índice de Desarrollo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../99_General/miscellaneous/index.html">Unordered Topics</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../99_General/siglas.html">Siglas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Release Notes &amp; Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">TecnicoSistemas (v2.2.0)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Índice de Redes</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Cableado Cat-6</a></li>
+      <li class="breadcrumb-item active">Análisis de la topología</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/05_Networking/Cableado/preambulo.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="analisis-de-la-topologia">
+<h1>Análisis de la topología<a class="headerlink" href="#analisis-de-la-topologia" title="Link to this heading"></a></h1>
+<section id="preambulo">
+<h2>Preámbulo<a class="headerlink" href="#preambulo" title="Link to this heading"></a></h2>
+<p>Este documento técnico establece las directrices, el marco de diseño y las soluciones de ingeniería adoptadas para el despliegue de una red de comunicaciones de alta velocidad en inmuebles que carecen de una infraestructura centralizada o de espacio físico dedicado para la instalación de armarios de distribución (racks).</p>
+</section>
+<section id="contexto-de-la-infraestructura">
+<h2>Contexto de la Infraestructura<a class="headerlink" href="#contexto-de-la-infraestructura" title="Link to this heading"></a></h2>
+<p>En entornos profesionales de dimensiones reducidas u oficinas distribuidas en múltiples plantas, la planificación de redes se enfrenta con frecuencia a severas limitaciones arquitectónicas. La ausencia de un cuarto de comunicaciones o de canalizaciones principales dedicadas obliga a repensar el trazado físico de los medios de transmisión. Para solventar este obstáculo, el proyecto contempla la reutilización de los conductos tubulares preexistentes —originalmente destinados a la distribución de señales de antena y telecomunicaciones analógicas— para el despliegue de cableado de datos de altas prestaciones de categoría 6 con malla (FTP/STP).</p>
+</section>
+<section id="desafios-tecnicos-y-restricciones-fisicas">
+<h2>Desafíos Técnicos y Restricciones Físicas<a class="headerlink" href="#desafios-tecnicos-y-restricciones-fisicas" title="Link to this heading"></a></h2>
+<p>La sustitución del cableado coaxial tradicional por pares trenzados blindados de categoría 6 plantea desafíos técnicos críticos que deben ser abordados bajo estrictos criterios de ingeniería de sistemas:</p>
+<ul class="simple">
+<li><p><strong>Confluencia de Líneas (Topología en Estrellas Parciales):</strong> La convergencia de varios tramos de cable en puntos específicos del recorrido, condicionados por la ubicación de las cajas de registro empotradas originales, genera una topologia de interconexión compleja que no admite métodos de empalme pasivo convencionales.</p></li>
+<li><p><strong>Integridad de la Señal y Alta Frecuencia:</strong> Al operar en frecuencias elevadas propias de redes Gigabit y 10G, cualquier alteración de la impedancia característica, la ruptura de la torsión de los pares o la introducción de derivaciones en paralelo provoca reflexiones de señal, diafonía severa y la degradación irreversible del enlace.</p></li>
+<li><p><strong>Apantallamiento y Compatibilidad Electromagnética (CEM):</strong> La utilización de cableado apantallado (FTP/STP) exige mantener una continuidad eléctrica ininterrumpida de la malla de protección en todo el trayecto para preservar el efecto de jaula de Faraday frente a interferencias electromagnéticas inducidas por el tendido eléctrico adyacente.</p></li>
+<li><p><strong>Restricciones Espaciales y Térmicas:</strong> Las cajas de registro empotradas en tabiques ofrecen un volumen útil muy reducido y carecen de ventilación forzada, lo que condiciona de manera drástica el factor de forma y la disipación térmica de los elementos activos o pasivos albergados en su interior.</p></li>
+</ul>
+</section>
+<section id="objetivo-del-documento">
+<h2>Objetivo del Documento<a class="headerlink" href="#objetivo-del-documento" title="Link to this heading"></a></h2>
+<p>El presente dosier documenta de manera formal las soluciones técnicas adoptadas para resolver la confluencia de líneas en espacios confinados, garantizando el cumplimiento de los estándares de transmisión de datos, la seguridad eléctrica de la instalación y la robustez exigida en entornos corporativos.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Cableado Cat-6" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="specs.html" class="btn btn-neutral float-right" title="Especificaciones de componentes" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Raul Vilchez.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

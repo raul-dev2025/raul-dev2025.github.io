@@ -1,0 +1,283 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Análisis Técnico por Comandos y Evidencias Extrapoladas &mdash; TecnicoSistemas (v2.2.0) 2.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/custom.css?v=193045fc" />
+
+  
+    <link rel="shortcut icon" href="../../../../../_static/simulation.png"/>
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../../_static/js/theme.js?v=0e654b99"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" />
+    <link rel="next" title="Hito de Consolidación" href="tdd_milestone.html" />
+    <link rel="prev" title="Informe Técnico: Análisis del Conflicto de Enlace Estático en LTP (hwnet_io01)" href="struct_tst_test.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+  <div class="wy-side-nav-search" style="background: #2980B9">
+    <a href="https://raulvilchez.org/" class="icon icon-home" title="Técnico de Sistemas">TécnicoSistemas</a>
+
+    <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" />
+    </form>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../99_General/Hub/academico/index.html">Técnico Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../99_General/Hub/profesional/index.html">Sistema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../99_General/Hub/desarrollo/index.html">Development</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../01_Hardware/index.html">Índice de Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../02_Kernel/index.html">Kernel documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../03_Operating_Systems/index.html">Índice de Sistemas Operativos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../04_System_Administration/index.html">Índice de Administración de Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../05_Networking/index.html">Índice de Redes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../06_Software_and_Applications/index.html">Índice de Software, Aplicaciones y Supuestos</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../../index.html">Índice de Desarrollo</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../../../index.html#driver-development">driver_development</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../../../index.html">Driver Development</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../../Foundry/index.html">Foundry: Laboratorio de Compilación y Kernel Space</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hwbus-io/index.html">HwBus-IO</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../../index.html">HwNet-IO</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../watcherDocs/index.html">Watcher Docs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../drv_refs/index.html">Driver references</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../index.html#scripts">scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../99_General/miscellaneous/index.html">Unordered Topics</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../99_General/siglas.html">Siglas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../changelog.html">Release Notes &amp; Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">TecnicoSistemas (v2.2.0)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Índice de Desarrollo</a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Driver Development</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">HwNet-IO</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Estrategia TDD/LTP</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Índice de incidencias</a></li>
+      <li class="breadcrumb-item active">Análisis Técnico por Comandos y Evidencias Extrapoladas</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../../_sources/07_Development/driver_development/hwnet-io/LTP/Incidencias/struct_tst_test2.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="analisis-tecnico-por-comandos-y-evidencias-extrapoladas">
+<h1>Análisis Técnico por Comandos y Evidencias Extrapoladas<a class="headerlink" href="#analisis-tecnico-por-comandos-y-evidencias-extrapoladas" title="Link to this heading"></a></h1>
+<p>A continuación se detalla la secuencia analítica ejecutada para aislar de forma
+matemática el motivo por el cual el enlazador estático incorporó el módulo
+conflictivo.</p>
+<section id="fase-1-aislamiento-de-la-compilacion-cc">
+<h2>Fase 1: Aislamiento de la Compilación (cc)<a class="headerlink" href="#fase-1-aislamiento-de-la-compilacion-cc" title="Link to this heading"></a></h2>
+<p>Antes de la fase de enlace, se limpió cualquier ejecutable previo y se generó de
+forma aislada el fichero objeto intermedio <code class="docutils literal notranslate"><span class="pre">hwnet_io01.o</span></code> mediante la opción
+<code class="docutils literal notranslate"><span class="pre">-c</span></code>.</p>
+<p>Comandos ejecutados:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rm<span class="w"> </span>-f<span class="w"> </span>hwnet_io01<span class="w"> </span>hwnet_io01.o
+cc<span class="w"> </span>-DMODULE_DIR<span class="o">=</span><span class="s1">&#39;&quot;/mnt/build-output/Repos/hwnet-io.git/src/core&quot;&#39;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">   </span>-Wall<span class="w"> </span>-I../../include<span class="w"> </span>-I/home/builder/Repos/ltp/include<span class="w"> </span><span class="se">\</span>
+<span class="w">   </span>-c<span class="w"> </span>hwnet_io01.c
+</pre></div>
+</div>
+<dl class="simple">
+<dt>Propósito y Resultado:</dt><dd><p>Garantizar que el código fuente de la prueba compile limpiamente a nivel de
+unidad de traducción y permitir la inspección de sus símbolos no resueltos en
+estado puro.</p>
+</dd>
+</dl>
+</section>
+<section id="fase-2-auditoria-de-simbolos-indefinidos-en-el-objeto-nm-u">
+<h2>Fase 2: Auditoría de Símbolos Indefinidos en el Objeto (nm -u)<a class="headerlink" href="#fase-2-auditoria-de-simbolos-indefinidos-en-el-objeto-nm-u" title="Link to this heading"></a></h2>
+<p>Se inspeccionaron los símbolos no resueltos (<code class="docutils literal notranslate"><span class="pre">U</span></code>) en el fichero objeto
+preliminar para comprobar si existía alguna llamada directa o indirecta a
+funciones del módulo de temporizadores dentro de <code class="docutils literal notranslate"><span class="pre">hwnet_io01.c</span></code>.</p>
+<p>Comando ejecutado:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>nm<span class="w"> </span>-u<span class="w"> </span>hwnet_io01.o
+</pre></div>
+</div>
+<p>Salida obtenida:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>U close
+U __errno_location
+U if_nametoindex
+U ioctl
+U memset
+U socket
+U strncpy
+U tst_brk_
+U tst_res_
+U tst_run_tcases
+</pre></div>
+</div>
+<dl class="simple">
+<dt>Interpretación Analítica:</dt><dd><p>El fichero objeto local es completamente neutro respecto al subsistema de
+temporización: únicamente requiere la biblioteca estándar de C y las funciones
+básicas del framework (<code class="docutils literal notranslate"><span class="pre">tst_run_tcases</span></code>, <code class="docutils literal notranslate"><span class="pre">tst_brk_</span></code>, <code class="docutils literal notranslate"><span class="pre">tst_res_</span></code>). Esto
+descarta categóricamente cualquier error de codificación en el fuente del test.</p>
+</dd>
+</dl>
+</section>
+<section id="fase-3-inspeccion-del-archivo-estatico-ar">
+<h2>Fase 3: Inspección del Archivo Estático (ar)<a class="headerlink" href="#fase-3-inspeccion-del-archivo-estatico-ar" title="Link to this heading"></a></h2>
+<p>Para identificar la composición interna de la biblioteca estática contra la que
+se realiza el enlace final, se procedió a listar la tabla de contenidos del
+fichero de archivo <code class="docutils literal notranslate"><span class="pre">libltp.a</span></code>.</p>
+<p>Comando ejecutado:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ar<span class="w"> </span>-t<span class="w"> </span>/home/builder/Repos/ltp/lib/libltp.a
+</pre></div>
+</div>
+<dl class="simple">
+<dt>Hallazgos clave:</dt><dd><p>Entre los más de 70 ficheros objeto presentes en la biblioteca, se constató la
+existencia coordinada de:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">tst_test.o</span></code> (Núcleo ejecutor del framework LTP)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tst_timer_test.o</span></code> (Módulo auxiliar de pruebas de temporización)</p></li>
+</ul>
+</dd>
+</dl>
+</section>
+<section id="fase-4-analisis-forense-de-simbolos-en-la-libreria-nm">
+<h2>Fase 4: Análisis Forense de Símbolos en la Librería (nm)<a class="headerlink" href="#fase-4-analisis-forense-de-simbolos-en-la-libreria-nm" title="Link to this heading"></a></h2>
+<p>Con el fin de descubrir la referencia cruzada fantasma que desencadenaba la
+tracción del módulo de temporizadores, se auditaron los símbolos globales y no
+resueltos del contenedor estático completo.</p>
+<p>Comando ejecutado:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>nm<span class="w"> </span>/home/builder/Repos/ltp/lib/libltp.a<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="nb">test</span>
+</pre></div>
+</div>
+<p>Resultados relevantes extraídos:</p>
+<ol class="arabic">
+<li><p><strong>En tst_test.o</strong>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>tst_test.o:
+0000000000000020 B tst_test
+                 U tst_timer_test_setup
+</pre></div>
+</div>
+</li>
+<li><p><strong>En tst_timer_test.o</strong>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>tst_timer_test.o:
+0000000000000040 b test
+0000000000000ec0 T tst_timer_test_setup
+                 U tst_test
+</pre></div>
+</div>
+</li>
+</ol>
+<dl class="simple">
+<dt>Conclusión de la Auditoría:</dt><dd><p>El módulo principal <code class="docutils literal notranslate"><span class="pre">tst_test.o</span></code> requiere obligatoriamente el símbolo
+<code class="docutils literal notranslate"><span class="pre">tst_timer_test_setup</span></code>. Cuando <code class="docutils literal notranslate"><span class="pre">ld</span></code> enlaza <code class="docutils literal notranslate"><span class="pre">hwnet_io01.o</span></code> con <code class="docutils literal notranslate"><span class="pre">libltp.a</span></code>:</p>
+<ol class="arabic simple">
+<li><p>Incluye <code class="docutils literal notranslate"><span class="pre">tst_test.o</span></code> para satisfacer <code class="docutils literal notranslate"><span class="pre">tst_run_tcases</span></code>.</p></li>
+<li><p>Detecta la referencia no resuelta a <code class="docutils literal notranslate"><span class="pre">tst_timer_test_setup</span></code>.</p></li>
+<li><p>Extrae automáticamente <code class="docutils literal notranslate"><span class="pre">tst_timer_test.o</span></code> para resolverla.</p></li>
+<li><p>Al extraerlo, arrastra la variable <code class="docutils literal notranslate"><span class="pre">b</span> <span class="pre">test</span></code> propia de dicho objeto, lo
+que entra en colisión directa con la estructura <code class="docutils literal notranslate"><span class="pre">test</span></code> definida en nuestro
+fichero de prueba.</p></li>
+</ol>
+</dd>
+</dl>
+<section id="estrategia-de-mitigacion-propuesta">
+<h3>Estrategia de Mitigación Propuesta<a class="headerlink" href="#estrategia-de-mitigacion-propuesta" title="Link to this heading"></a></h3>
+<ul>
+<li><dl>
+<dt><strong>Definir localmente una función stub vacía</strong>:</dt><dd><p>para <code class="docutils literal notranslate"><span class="pre">tst_timer_test_setup</span></code> dentro de <code class="docutils literal notranslate"><span class="pre">hwnet_io01.c</span></code> satisface de forma inmediata la referencia de <code class="docutils literal notranslate"><span class="pre">tst_test.o</span></code> a nivel del primer fichero objeto. Esto evita que el enlazador busque dicho símbolo en <code class="docutils literal notranslate"><span class="pre">libltp.a</span></code>, impidiendo la extracción de <code class="docutils literal notranslate"><span class="pre">tst_timer_test.o</span></code> y solucionando el choque de símbolos globales sin modificar la librería externa.</p>
+<div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">tst_timer_test_setup</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</li>
+<li><dl>
+<dt><strong>Auditoría y depuración de los campos de la estructura de prueba</strong>:</dt><dd><p>Podemos analizar exhaustivamente qué miembro, bandera o parámetro dentro de la estructura de control del framework está activando la dependencia del subsistema de temporizadores en <code class="docutils literal notranslate"><span class="pre">hwnet_io01</span></code>. Si dicho parámetro no es imprescindible para validar las operaciones de E/S y sockets del driver, su eliminación o ajuste en la definición del test cortaría la dependencia de raíz en el propio núcleo de LTP, evitando que se genere la referencia cruzada.</p>
+<p>ver <a class="reference internal" href="auditoriaStructura.html"><span class="doc">Auditoría y depuración</span></a></p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>Manipulación controlada de la biblioteca estática local</strong>:</dt><dd><p>En lugar de modificar el código fuente de la prueba con un <em>stub</em>, podríamos intervenir directamente sobre la copia local de la biblioteca estática del entorno de compilación. Mediante las herramientas del sistema para gestionar archivos de almacenamiento, se podría extraer el objeto conflictivo de la biblioteca, neutralizar o renombrar la estructura duplicada en su interior y volver a empaquetar el archivo estático. Esto aíslaría la solución en el entorno de dependencias del compilador y mantendría el código fuente del test completamente limpio.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>Control avanzado de símbolos y directivas del enlazador</strong>:</dt><dd><p>Se puede evaluar el uso de banderas específicas del enlazador que permitan gestionar colisiones de símbolos globales de manera controlada, o bien aplicar atributos de visibilidad y enlace débil a nivel de compilación para alterar el comportamiento por defecto de la resolución estática de nombres, permitiendo que coexistan o se resuelvan de forma jerárquica sin generar errores fatales.</p>
+</dd>
+</dl>
+</li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="struct_tst_test.html" class="btn btn-neutral float-left" title="Informe Técnico: Análisis del Conflicto de Enlace Estático en LTP (hwnet_io01)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="tdd_milestone.html" class="btn btn-neutral float-right" title="Hito de Consolidación" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Raul Vilchez.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,179 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nodo Router &mdash; TecnicoSistemas (v2.2.0) 2.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=193045fc" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/simulation.png"/>
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/js/theme.js?v=0e654b99"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Visión General y Topología de Red" href="topologia.html" />
+    <link rel="prev" title="Nodo Ruter" href="../ci-cd/router-node.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+  <div class="wy-side-nav-search" style="background: #2980B9">
+    <a href="https://raulvilchez.org/" class="icon icon-home" title="Técnico de Sistemas">TécnicoSistemas</a>
+
+    <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" />
+    </form>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/Hub/academico/index.html">Técnico Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/Hub/profesional/index.html">Sistema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/Hub/desarrollo/index.html">Development</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../01_Hardware/index.html">Índice de Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../02_Kernel/index.html">Kernel documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../03_Operating_Systems/index.html">Índice de Sistemas Operativos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../04_System_Administration/index.html">Índice de Administración de Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../05_Networking/index.html">Índice de Redes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../06_Software_and_Applications/index.html">Índice de Software, Aplicaciones y Supuestos</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">Índice de Desarrollo</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../../index.html#driver-development">driver_development</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../../index.html">Driver Development</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../Foundry/index.html">Foundry: Laboratorio de Compilación y Kernel Space</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../hwbus-io/index.html">HwBus-IO</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html">HwNet-IO</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../watcherDocs/index.html">Watcher Docs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../drv_refs/index.html">Driver references</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../index.html#scripts">scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/miscellaneous/index.html">Unordered Topics</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/siglas.html">Siglas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../changelog.html">Release Notes &amp; Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">TecnicoSistemas (v2.2.0)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Índice de Desarrollo</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Driver Development</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">HwNet-IO</a></li>
+      <li class="breadcrumb-item active">Nodo Router</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/07_Development/driver_development/hwnet-io/Nodo_router/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="nodo-router">
+<h1>Nodo Router<a class="headerlink" href="#nodo-router" title="Link to this heading"></a></h1>
+<p>Documentación técnica de la infraestructura virtualizada del nodo enrutador basada en Rocky Linux 10, detallando la topología de red, el enrutamiento base con NetworkManager y firewalld, la persistencia de almacenamiento con VDO y las herramientas de automatización integradas.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="topologia.html">Visión General y Topología de Red</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="topologia.html#topologia-de-interfaces">Topología de Interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="topologia.html#flujo-de-trafico">Flujo de Tráfico</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="baseConfig.html">Configuración de Red y Enrutamiento Base</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="baseConfig.html#inhabilitacion-de-dependencias-externas">Inhabilitación de Dependencias Externas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="baseConfig.html#activacion-del-reenvio-de-paquetes-ip-forwarding">Activación del Reenvío de Paquetes (IP Forwarding)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="baseConfig.html#mapeo-de-zonas-en-networkmanager-y-firewalld">Mapeo de Zonas en NetworkManager y Firewalld</a></li>
+<li class="toctree-l2"><a class="reference internal" href="baseConfig.html#verificacion-en-la-pila-subyacente-nftables">Verificación en la Pila Subyacente (nftables)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ivDisk.html">Garantía de Persistencia e Infraestructura de Almacenamiento</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ivDisk.html#arquitectura-de-almacenamiento-vdo-virtual-data-optimizer">Arquitectura de Almacenamiento VDO (Virtual Data Optimizer)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ivDisk.html#estrategia-de-instantaneas-snapshots-mediante-reflink">Estrategia de Instantáneas (<em>Snapshots</em>) mediante Reflink</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ivDisk.html#trazabilidad-del-directorio-de-resguardo">Trazabilidad del Directorio de Resguardo</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ciTools.html">Herramientas de Automatización e Integración</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ciTools.html#herramienta-de-recoleccion-diagnostica-datagrabber-sh">Herramienta de Recolección Diagnóstica (dataGrabber.sh)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ciTools.html#despachador-remoto-y-orquestacion-dispatcher-rn">Despachador Remoto y Orquestación (dispatcher-rn)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="netSrv.html">Servicios Complementarios / Futuros (Opcionales)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="netSrv.html#servicios-de-asignacion-y-resolucion-dnsmasq">Servicios de Asignación y Resolución (dnsmasq)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="netSrv.html#protocolos-de-enrutamiento-dinamico-frrouting-frr">Protocolos de Enrutamiento Dinámico (FRRouting / FRR)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="netSrv.html#criterios-de-adopcion">Criterios de Adopción</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="hwRouter.html"><code class="docutils literal notranslate"><span class="pre">dnsmasq</span></code> convierte al router-node en un Router Físico Real</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="hwRouter.html#por-que-lo-convierte-en-un-router-fisico-real">Por qué lo convierte en un Router Físico Real</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hwRouter.html#configuracion-base-objetivo-para-dnsmasq-clase-c">Configuración Base Objetivo para <code class="docutils literal notranslate"><span class="pre">dnsmasq</span></code> (Clase C)</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../ci-cd/router-node.html" class="btn btn-neutral float-left" title="Nodo Ruter" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="topologia.html" class="btn btn-neutral float-right" title="Visión General y Topología de Red" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Raul Vilchez.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,316 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capítulo 45 - Series alternadas &mdash; TecnicoSistemas (v2.2.0) 2.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=193045fc" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/simulation.png"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../../_static/js/theme.js?v=0e654b99"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Capítulo 46 - Series de potencias" href="capitulo-46.html" />
+    <link rel="prev" title="Capítulo 44 - Series con términos positivos" href="capitulo-44.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+  <div class="wy-side-nav-search" style="background: #2980B9">
+    <a href="https://raulvilchez.org/" class="icon icon-home" title="Técnico de Sistemas">TécnicoSistemas</a>
+
+    <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" />
+    </form>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/academico/index.html">Técnico Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/profesional/index.html">Sistema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/desarrollo/index.html">Development</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../01_Hardware/index.html">Índice de Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../02_Kernel/index.html">Kernel documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../03_Operating_Systems/index.html">Índice de Sistemas Operativos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../04_System_Administration/index.html">Índice de Administración de Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../05_Networking/index.html">Índice de Redes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../06_Software_and_Applications/index.html">Índice de Software, Aplicaciones y Supuestos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../07_Development/index.html">Índice de Desarrollo</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Unordered Topics</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../gitTrackNoStage.html">Tracking Untracked Files Without Staging Them</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gitSplitHunks.html">Splitting Files into Smaller Hunks for Staging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stagedLogs.html">Viewing the Log of Staged Changes in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stashedTask.html">Viewing Stashed Changes in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stashingFiles.html">Stashing Files Independently in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gitIssue.html">How to Open a GitHub Issue for LTP Kernel Headers Problem</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Herramientas de Graficación y Maths</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="index.html#calculo">Cálculo</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="capitulo-1.html">Capítulo 1 - Sistemas de coordenadas lineales. Valor absoluto. Desigualdades</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-2.html">Capítulo 2 - Sistemas de coordenadas rectangulares</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-3.html">Capítulo 3 - Rectas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-4.html">Capítulo 4 - Círculos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-5.html">Capítulo 5 - Ecuaciones y sus gráficas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-6.html">Capítulo 6 - Funciones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-7.html">Capítulo 7 - Límites</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-8.html">Capítulo 8 - Continuidad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-9.html">Capítulo 9 - La derivada</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-10.html">Capítulo 10 - Reglas para derivar funciones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-11.html">Capítulo 11 - Derivación implícita</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-12.html">Capítulo 12 - Rectas tangentes y normales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-13.html">Capítulo 13 - Teorema del valor medio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-14.html">Capítulo 14 - Valores máximos y mínimos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-15.html">Capítulo 15 - Dibujo de curvas. Concavidad. Simetría</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-16.html">Capítulo 16 - Repaso de Trigonometría</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-17.html">Capítulo 17 - Derivación de funciones trigonométricas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-18.html">Capítulo 18 - Funciones trigonométricas inversas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-19.html">Capítulo 19 - Movimiento rectilíneo y circular</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-20.html">Capítulo 20 - Razones o tasas de cambio relacionadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-21.html">Capítulo 21 - Diferenciales. Método de Newton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-22.html">Capítulo 22 - Antiderivadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-23.html">Capítulo 23 - La integral definida. Área bajo una curva</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-24.html">Capítulo 24 - Teorema fundamental del cálculo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-25.html">Capítulo 25 - El logaritmo natural</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-26.html">Capítulo 26 - Funciones exponenciales y logarítmicas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-27.html">Capítulo 27 - Regla de L’Hôpital</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-28.html">Capítulo 28 - Crecimiento y decrecimiento exponencial</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-29.html">Capítulo 29 - Área y longitud de arco</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-30.html">Capítulo 30 - Aplicaciones de integración II: Volumen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-31.html">Capítulo 31 - Técnicas de integración I: Integración por partes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-32.html">Capítulo 32 - Técnicas de integración II</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-33.html">Capítulo 33 - Técnicas de integración III: Fracciones parciales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-34.html">Capítulo 34 - Sustituciones misceláneas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-35.html">Capítulo 35 - Integrales impropias</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-36.html">Capítulo 36 - Área de una superficie de revolución</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-37.html">Capítulo 37 - Representación paramétrica de curvas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-38.html">Capítulo 38 - Curvatura</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-39.html">Capítulo 39 - Vectores en un plano</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-40.html">Capítulo 40 - Movimiento curvilíneo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-41.html">Capítulo 41 - Coordenadas polares</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-42.html">Capítulo 42 - Sucesiones infinitas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-43.html">Capítulo 43 - Series infinitas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-44.html">Capítulo 44 - Series con términos positivos</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Capítulo 45 - Series alternadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-46.html">Capítulo 46 - Series de potencias</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-47.html">Capítulo 47 - Series de Taylor y Maclaurin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-48.html">Capítulo 48 - Derivadas parciales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-49.html">Capítulo 49 - Diferencial total y diferenciabilidad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-50.html">Capítulo 50 - Vectores en el espacio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-51.html">Capítulo 51 - Superficies y curvas en el espacio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-52.html">Capítulo 52 - Derivadas direccionales. Valores máximo y mínimo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-53.html">Capítulo 53 - Derivación e integración de vectores</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-54.html">Capítulo 54 - Integrales dobles e iteradas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-55.html">Capítulo 55 - Centroides y momentos de inercia de áreas planas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-56.html">Capítulo 56 - Integración doble aplicada al volumen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-57.html">Capítulo 57 - Integrales triples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-58.html">Capítulo 58 - Masas de densidad variable</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-59.html">Capítulo 59 - Ecuaciones diferenciales de primer y sefundo orden</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Ejercicios/index.html">Ejercicios</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simbolos.html">Símbolos matemáticos</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#contenidos-de-la-seccion">Contenidos de la Sección</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../aws-overview.html">AWS (Amazon Web Services)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mailDrafts.html">Saving Draft Emails with the <code class="docutils literal notranslate"><span class="pre">mail</span></code> Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mailCmds.html">Linux Mail Command Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pathTruncator.html">Integrating Path Truncation into Read the Docs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../regexNotation.html">REGEX notation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_diffCounter.html">How to Get a Resumed (Counter) Output Using <code class="docutils literal notranslate"><span class="pre">diff</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verticalS.html">Vertical Space in reStructuredText</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeToLog.html">What Happens When You Pipe a Build Process to <code class="docutils literal notranslate"><span class="pre">less</span></code>: Processor Impact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardening-timedate-summary.html">Network Debugging Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardening-timedate.html">Network Connectivity Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../keyboard_debug.html">Debugging Linux Keyboard Ctrl Key Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../commitTypes.html">Tipos de Commits Estándar</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../siglas.html">Siglas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../changelog.html">Release Notes &amp; Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">TecnicoSistemas (v2.2.0)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Unordered Topics</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Herramientas de Graficación y Maths</a></li>
+      <li class="breadcrumb-item active">Capítulo 45 - Series alternadas</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/99_General/miscellaneous/Maths/capitulo-45.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="capitulo-45-series-alternadas">
+<h1>Capítulo 45 - Series alternadas<a class="headerlink" href="#capitulo-45-series-alternadas" title="Link to this heading"></a></h1>
+<p><strong>Series alternadas. Convergencia absoluta y condicional. Criterio del cociente</strong></p>
+<section id="series-alternadas">
+<h2>Series alternadas<a class="headerlink" href="#series-alternadas" title="Link to this heading"></a></h2>
+<p>Se denomina <strong>serie alternada</strong> a toda serie infinita cuyos términos poseen signos alternativamente positivos y negativos. Analíticamente, una serie de esta naturaleza puede expresarse formalmente mediante la notación:</p>
+<div class="math notranslate nohighlight">
+\[\sum (-1)^{n-1} a_n = a_1 - a_2 + a_3 - a_4 + a_5 - \dots\]</div>
+<p>donde la sucesión de coeficientes <span class="math notranslate nohighlight">\(\langle a_n \rangle\)</span> está constituida exclusivamente por números estrictamente positivos.</p>
+<section id="criterio-de-las-series-alternadas">
+<h3>Criterio de las series alternadas<a class="headerlink" href="#criterio-de-las-series-alternadas" title="Link to this heading"></a></h3>
+<p><strong>Teorema 45.1 (Criterio de Leibniz para series alternadas).</strong> Considérese una serie alternada de la forma <span class="math notranslate nohighlight">\(\sum (-1)^{n-1} a_n\)</span> en la cual se satisfacen las siguientes condiciones esenciales:</p>
+<ol class="arabic simple">
+<li><p>La sucesión de términos positivos <span class="math notranslate nohighlight">\(\langle a_n \rangle\)</span> es monótona decreciente (es decir, <span class="math notranslate nohighlight">\(a_{n+1} \le a_n\)</span> para todo <span class="math notranslate nohighlight">\(n\)</span>).</p></li>
+<li><p>El límite de los términos generales tiende a cero, esto es, <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} a_n = 0\)</span>.</p></li>
+</ol>
+<p>Bajo estas hipótesis, se garantizan los siguientes resultados fundamentales:</p>
+<ul class="simple">
+<li><p>La serie alternada <span class="math notranslate nohighlight">\(\sum (-1)^{n-1} a_n\)</span> es <strong>convergente</strong> y su suma converge hacia un valor finito <span class="math notranslate nohighlight">\(A\)</span>.</p></li>
+<li><p>Si <span class="math notranslate nohighlight">\(A_n\)</span> denota la <span class="math notranslate nohighlight">\(n\)</span>-ésima suma parcial y <span class="math notranslate nohighlight">\(R_n = A - A_n\)</span> representa el error de aproximación cometido, se cumple la acotación <span class="math notranslate nohighlight">\(|R_n| &lt; a_{n+1}\)</span>, lo que indica que el error absoluto es estrictamente menor en magnitud que el primer término omitido.</p></li>
+</ul>
+<p>Para justificar la convergencia a partir de la monotonía de la sucesión <span class="math notranslate nohighlight">\(\langle a_n \rangle\)</span>, se observa que <span class="math notranslate nohighlight">\(a_{2n+1} &gt; a_{2n+2}\)</span> y, por tanto, <span class="math notranslate nohighlight">\(a_{2n+1} - a_{2n+2} &gt; 0\)</span>. Agrupando términos pares e impares de las sumas parciales, se verifica que la sucesión de sumas parciales de orden par <span class="math notranslate nohighlight">\(\langle A_{2n} \rangle\)</span> es estrictamente creciente:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+A_{2n+2} &amp;= (a_1 - a_2) + (a_3 - a_4) + \dots + (a_{2n-1} - a_{2n}) + (a_{2n+1} - a_{2n+2}) \\
+&amp;= A_{2n} + (a_{2n+1} - a_{2n+2}) &gt; A_{2n} &gt; 0
+\end{aligned}\end{split}\]</div>
+<p>De manera complementaria, expresando la suma parcial par en función de una cota superior fija <span class="math notranslate nohighlight">\(A_{2n} = a_1 - (a_2 - a_3) - (a_4 - a_5) - \dots - (a_{2n-2} - a_{2n-1}) - a_{2n} &lt; a_1\)</span>, se deduce que la sucesión <span class="math notranslate nohighlight">\(\langle A_{2n} \rangle\)</span> se encuentra acotada superiormente. Al ser monótona creciente y acotada, posee un límite finito <span class="math notranslate nohighlight">\(A\)</span>. Al tender simultáneamente el término <span class="math notranslate nohighlight">\(a_{n} \to 0\)</span>, las sumas parciales impares convergen al mismo límite <span class="math notranslate nohighlight">\(A\)</span>, probando la convergencia global de la serie.</p>
+<p>En consecuencia, la subsucesión de sumas parciales de orden par <span class="math notranslate nohighlight">\(\langle A_{2n} \rangle\)</span> se encuentra acotada y, al ser monótona creciente, converge hacia un límite finito <span class="math notranslate nohighlight">\(L\)</span>. Dado que las sumas parciales de orden impar verifican la relación <span class="math notranslate nohighlight">\(A_{2n+1} = A_{2n} + a_{2n+1}\)</span>, se deduce que:</p>
+<div class="math notranslate nohighlight">
+\[\lim_{n \to +\infty} A_{2n+1} = \lim_{n \to +\infty} A_{2n} + \lim_{n \to +\infty} a_{2n+1} = L + 0 = L\]</div>
+<p>Por tanto, la sucesión completa de sumas parciales converge hacia el mismo valor, esto es, <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} A_n = L\)</span>, lo que demuestra que la serie alternada <span class="math notranslate nohighlight">\(\sum (-1)^{n-1} a_n\)</span> converge.</p>
+<p>Para establecer la acotación del error de aproximación (apartado II del teorema), se examina el residuo tras <span class="math notranslate nohighlight">\(2n\)</span> términos:</p>
+<div class="math notranslate nohighlight">
+\[R_{2n} = (a_{2n+1} - a_{2n+2}) + (a_{2n+3} - a_{2n+4}) + \dots &gt; 0\]</div>
+<p>y reordenando los paréntesis como <span class="math notranslate nohighlight">\(R_{2n} = a_{2n+1} - (a_{2n+2} - a_{2n+3}) - (a_{2n+4} - a_{2n+5}) - \dots &lt; a_{2n+1}\)</span>, se obtiene que <span class="math notranslate nohighlight">\(|R_{2n}| &lt; a_{2n+1}\)</span>. De forma análoga, para índices impares:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+R_{2n+1} &amp;= -(a_{2n+2} - a_{2n+3}) - (a_{2n+4} - a_{2n+5}) - \dots &lt; 0 \\
+R_{2n+1} &amp;= -a_{2n+2} + (a_{2n+3} - a_{2n+4}) + (a_{2n+5} - a_{2n+6}) + \dots &gt; -a_{2n+2}
+\end{aligned}\end{split}\]</div>
+<p>De ello se desprende que <span class="math notranslate nohighlight">\(|R_{2n+1}| &lt; a_{2n+2}\)</span>, verificándose así de forma general que <span class="math notranslate nohighlight">\(|R_k| &lt; a_{k+1}\)</span> para todo entero positivo <span class="math notranslate nohighlight">\(k\)</span>.</p>
+<p class="rubric">EJEMPLO 1: (Estimación en la serie armónica alternada)</p>
+<p>Considérese la serie armónica alternada:</p>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[1 - \frac{1}{2} + \frac{1}{3} - \frac{1}{4} + \frac{1}{5} - \frac{1}{6} + \dots\]</div>
+<p>En virtud del criterio de las series alternadas, esta serie resulta convergente. De acuerdo con el segundo apartado de dicho teorema, la magnitud del error <span class="math notranslate nohighlight">\(|R_n|\)</span> cometido al truncar la serie tras <span class="math notranslate nohighlight">\(n\)</span> términos es estrictamente inferior a <span class="math notranslate nohighlight">\(\frac{1}{n+1}\)</span>. Si se requiere garantizar una cota de error menor que <span class="math notranslate nohighlight">\(0.1\)</span>, basta imponer la condición <span class="math notranslate nohighlight">\(\frac{1}{n+1} \le 0.1 = \frac{1}{10}\)</span>, desigualdad equivalente a <span class="math notranslate nohighlight">\(10 \le n + 1\)</span>, es decir, <span class="math notranslate nohighlight">\(n \ge 9\)</span>. Por consiguiente, tomando la novena suma parcial se obtiene la aproximación deseada:</p>
+<div class="math notranslate nohighlight">
+\[A_9 = 1 - \frac{1}{2} + \frac{1}{3} - \frac{1}{4} + \frac{1}{5} - \frac{1}{6} + \frac{1}{7} - \frac{1}{8} + \frac{1}{9} = \frac{1879}{2520} \approx 0.7456\]</div>
+</div></blockquote>
+</section>
+</section>
+<section id="convergencia-absoluta-y-condicional">
+<h2>Convergencia absoluta y condicional<a class="headerlink" href="#convergencia-absoluta-y-condicional" title="Link to this heading"></a></h2>
+<p><strong>Definición.</strong> Considérese una serie infinita arbitraria <span class="math notranslate nohighlight">\(\sum s_n\)</span>. Se establece la siguiente clasificación según el comportamiento de la serie formada por los valores absolutos de sus términos:</p>
+<ul class="simple">
+<li><p>Se dice que la serie <span class="math notranslate nohighlight">\(\sum s_n\)</span> es <strong>absolutamente convergente</strong> si la serie de términos no negativos asociada <span class="math notranslate nohighlight">\(\sum |s_n|\)</span> es convergente.</p></li>
+<li><p>Se dice que la serie <span class="math notranslate nohighlight">\(\sum s_n\)</span> es <strong>condicionalmente convergente</strong> si la serie original es convergente, pero la serie de valores absolutos <span class="math notranslate nohighlight">\(\sum |s_n|\)</span> resulta divergente.</p></li>
+</ul>
+<p class="rubric">EJEMPLO 2:</p>
+<p>La serie armónica alternada <span class="math notranslate nohighlight">\(\sum (-1)^{n-1} \frac{1}{n}\)</span> es <strong>condicionalmente convergente</strong>, dado que converge por el criterio de Leibniz, mientras que la serie de sus valores absolutos (la serie armónica <span class="math notranslate nohighlight">\(\sum \frac{1}{n}\)</span>) diverge.</p>
+<p class="rubric">EJEMPLO 3:</p>
+<p>La serie alternada <span class="math notranslate nohighlight">\(\sum (-1)^{n-1} \frac{1}{n^2}\)</span> es <strong>absolutamente convergente</strong>, puesto que la serie de sus valores absolutos <span class="math notranslate nohighlight">\(\sum \frac{1}{n^2}\)</span> es una serie-<span class="math notranslate nohighlight">\(p\)</span> convergente (con <span class="math notranslate nohighlight">\(p = 2 &gt; 1\)</span>).</p>
+<section id="propiedades-de-reordenamiento-de-series">
+<h3>Propiedades de reordenamiento de series<a class="headerlink" href="#propiedades-de-reordenamiento-de-series" title="Link to this heading"></a></h3>
+<p>Se denomina <strong>reorganización</strong> (o reordenamiento) de una serie infinita a toda nueva serie obtenida mediante una biyección en el orden en que aparecen sus términos. El impacto de estas permutaciones difiere radicalmente según el tipo de convergencia:</p>
+<p><strong>Teorema 45.2 (Teorema de Riemann sobre reordenamientos).</strong> Sea <span class="math notranslate nohighlight">\(\sum s_n\)</span> una serie infinita convergente:</p>
+<ol class="arabic simple">
+<li><p>Si <span class="math notranslate nohighlight">\(\sum s_n\)</span> es <strong>absolutamente convergente</strong>, entonces cualquier reorganización arbitraria de sus términos resulta también convergente y suma exactamente el mismo valor que la serie original <span class="math notranslate nohighlight">\(\sum s_n\)</span>.</p></li>
+<li><p>Si <span class="math notranslate nohighlight">\(\sum s_n\)</span> es <strong>condicionalmente convergente</strong>, entonces para cualquier número real prefijado <span class="math notranslate nohighlight">\(c\)</span> (así como para <span class="math notranslate nohighlight">\(+\infty\)</span> o <span class="math notranslate nohighlight">\(-\infty\)</span>), existe al menos una reorganización de los términos de <span class="math notranslate nohighlight">\(\sum s_n\)</span> que converge (o diverge) hacia <span class="math notranslate nohighlight">\(c\)</span>.</p></li>
+</ol>
+<p>Asimismo, cabe destacar la propiedad fundamental de que <strong>toda serie absolutamente convergente es convergente</strong> (en el sentido ordinario), resultado cuya demostración se apoya en la comparación directa de los términos positivos y negativos frente a sus valores absolutos.</p>
+</section>
+</section>
+<section id="criterio-del-cociente">
+<h2>Criterio del cociente<a class="headerlink" href="#criterio-del-cociente" title="Link to this heading"></a></h2>
+<p><strong>Teorema 45.3 (Criterio del cociente o de D’Alembert).</strong> Sea <span class="math notranslate nohighlight">\(\sum s_n\)</span> una serie infinita arbitraria de términos no nulos (cuya formulación completa se desarrolla a continuación como una de las herramientas más versátiles para determinar la convergencia absoluta).</p>
+<p>Evaluando el límite del cociente de dos términos consecutivos en valor absoluto, se establecen los siguientes casos:</p>
+<ol class="arabic simple">
+<li><p>Si <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} \left| \frac{s_{n+1}}{s_n} \right| = r &lt; 1\)</span>, entonces la serie <span class="math notranslate nohighlight">\(\sum s_n\)</span> es <strong>absolutamente convergente</strong>.</p></li>
+<li><p>Si <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} \left| \frac{s_{n+1}}{s_n} \right| = r\)</span> con <span class="math notranslate nohighlight">\(r &gt; 1\)</span> o bien <span class="math notranslate nohighlight">\(r = +\infty\)</span>, entonces la serie <span class="math notranslate nohighlight">\(\sum s_n\)</span> <strong>diverge</strong>.</p></li>
+<li><p>Si <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} \left| \frac{s_{n+1}}{s_n} \right| = 1\)</span>, el criterio resulta inconcluyente y no permite extraer ninguna deducción sobre la convergencia o divergencia de <span class="math notranslate nohighlight">\(\sum s_n\)</span>.</p></li>
+</ol>
+</section>
+<section id="criterio-de-la-raiz">
+<h2>Criterio de la raíz<a class="headerlink" href="#criterio-de-la-raiz" title="Link to this heading"></a></h2>
+<p><strong>Teorema 45.4 (Criterio de la raíz o de Cauchy).</strong> Sea <span class="math notranslate nohighlight">\(\sum s_n\)</span> una serie infinita arbitraria. Al analizar el comportamiento límite de la raíz <span class="math notranslate nohighlight">\(n\)</span>-ésima del valor absoluto de su término general, se presentan las siguientes posibilidades:</p>
+<ol class="arabic simple">
+<li><p>Si <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} \sqrt[n]{|s_n|} = r &lt; 1\)</span>, entonces la serie <span class="math notranslate nohighlight">\(\sum s_n\)</span> es <strong>absolutamente convergente</strong>.</p></li>
+<li><p>Si <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} \sqrt[n]{|s_n|} = r\)</span> donde <span class="math notranslate nohighlight">\(r &gt; 1\)</span> o bien <span class="math notranslate nohighlight">\(r = +\infty\)</span>, entonces la serie <span class="math notranslate nohighlight">\(\sum s_n\)</span> es <strong>absolutamente divergente</strong> (diverge).</p></li>
+<li><p>Si <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} \sqrt[n]{|s_n|} = 1\)</span>, el criterio no decide y no es posible concluir si <span class="math notranslate nohighlight">\(\sum s_n\)</span> converge o diverge.</p></li>
+</ol>
+<p class="rubric">EJEMPLO 4: Aplicación del criterio de la raíz</p>
+<p>Considérese la serie infinita de términos positivos:</p>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[\sum \frac{2^{2n}}{n^n}\]</div>
+<p>Para evaluar su convergencia mediante el criterio de la raíz, se calcula el límite de la raíz <span class="math notranslate nohighlight">\(n\)</span>-ésima de su término general <span class="math notranslate nohighlight">\(s_n = \frac{2^{2n}}{n^n}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\lim_{n \to +\infty} \sqrt[n]{|s_n|} = \lim_{n \to +\infty} \sqrt[n]{\frac{4^n}{n^n}} = \lim_{n \to +\infty} \frac{4}{n} = 0\]</div>
+<p>Dado que el límite obtenido es <span class="math notranslate nohighlight">\(r = 0 &lt; 1\)</span>, el criterio de la raíz permite afirmar de manera concluyente que la serie <span class="math notranslate nohighlight">\(\sum \frac{2^{2n}}{n^n}\)</span> <strong>converge absolutamente</strong>.</p>
+</div></blockquote>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="capitulo-44.html" class="btn btn-neutral float-left" title="Capítulo 44 - Series con términos positivos" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="capitulo-46.html" class="btn btn-neutral float-right" title="Capítulo 46 - Series de potencias" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Raul Vilchez.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

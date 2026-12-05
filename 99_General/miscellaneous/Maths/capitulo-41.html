@@ -1,0 +1,563 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capítulo 41 - Coordenadas polares &mdash; TecnicoSistemas (v2.2.0) 2.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=193045fc" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/simulation.png"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../../_static/js/theme.js?v=0e654b99"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Capítulo 42 - Sucesiones infinitas" href="capitulo-42.html" />
+    <link rel="prev" title="Capítulo 40 - Movimiento curvilíneo" href="capitulo-40.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+  <div class="wy-side-nav-search" style="background: #2980B9">
+    <a href="https://raulvilchez.org/" class="icon icon-home" title="Técnico de Sistemas">TécnicoSistemas</a>
+
+    <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" />
+    </form>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/academico/index.html">Técnico Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/profesional/index.html">Sistema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/desarrollo/index.html">Development</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../01_Hardware/index.html">Índice de Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../02_Kernel/index.html">Kernel documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../03_Operating_Systems/index.html">Índice de Sistemas Operativos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../04_System_Administration/index.html">Índice de Administración de Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../05_Networking/index.html">Índice de Redes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../06_Software_and_Applications/index.html">Índice de Software, Aplicaciones y Supuestos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../07_Development/index.html">Índice de Desarrollo</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Unordered Topics</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../gitTrackNoStage.html">Tracking Untracked Files Without Staging Them</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gitSplitHunks.html">Splitting Files into Smaller Hunks for Staging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stagedLogs.html">Viewing the Log of Staged Changes in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stashedTask.html">Viewing Stashed Changes in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stashingFiles.html">Stashing Files Independently in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gitIssue.html">How to Open a GitHub Issue for LTP Kernel Headers Problem</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Herramientas de Graficación y Maths</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="index.html#calculo">Cálculo</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="capitulo-1.html">Capítulo 1 - Sistemas de coordenadas lineales. Valor absoluto. Desigualdades</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-2.html">Capítulo 2 - Sistemas de coordenadas rectangulares</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-3.html">Capítulo 3 - Rectas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-4.html">Capítulo 4 - Círculos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-5.html">Capítulo 5 - Ecuaciones y sus gráficas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-6.html">Capítulo 6 - Funciones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-7.html">Capítulo 7 - Límites</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-8.html">Capítulo 8 - Continuidad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-9.html">Capítulo 9 - La derivada</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-10.html">Capítulo 10 - Reglas para derivar funciones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-11.html">Capítulo 11 - Derivación implícita</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-12.html">Capítulo 12 - Rectas tangentes y normales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-13.html">Capítulo 13 - Teorema del valor medio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-14.html">Capítulo 14 - Valores máximos y mínimos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-15.html">Capítulo 15 - Dibujo de curvas. Concavidad. Simetría</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-16.html">Capítulo 16 - Repaso de Trigonometría</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-17.html">Capítulo 17 - Derivación de funciones trigonométricas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-18.html">Capítulo 18 - Funciones trigonométricas inversas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-19.html">Capítulo 19 - Movimiento rectilíneo y circular</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-20.html">Capítulo 20 - Razones o tasas de cambio relacionadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-21.html">Capítulo 21 - Diferenciales. Método de Newton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-22.html">Capítulo 22 - Antiderivadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-23.html">Capítulo 23 - La integral definida. Área bajo una curva</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-24.html">Capítulo 24 - Teorema fundamental del cálculo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-25.html">Capítulo 25 - El logaritmo natural</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-26.html">Capítulo 26 - Funciones exponenciales y logarítmicas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-27.html">Capítulo 27 - Regla de L’Hôpital</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-28.html">Capítulo 28 - Crecimiento y decrecimiento exponencial</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-29.html">Capítulo 29 - Área y longitud de arco</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-30.html">Capítulo 30 - Aplicaciones de integración II: Volumen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-31.html">Capítulo 31 - Técnicas de integración I: Integración por partes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-32.html">Capítulo 32 - Técnicas de integración II</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-33.html">Capítulo 33 - Técnicas de integración III: Fracciones parciales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-34.html">Capítulo 34 - Sustituciones misceláneas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-35.html">Capítulo 35 - Integrales impropias</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-36.html">Capítulo 36 - Área de una superficie de revolución</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-37.html">Capítulo 37 - Representación paramétrica de curvas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-38.html">Capítulo 38 - Curvatura</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-39.html">Capítulo 39 - Vectores en un plano</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-40.html">Capítulo 40 - Movimiento curvilíneo</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Capítulo 41 - Coordenadas polares</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-42.html">Capítulo 42 - Sucesiones infinitas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-43.html">Capítulo 43 - Series infinitas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-44.html">Capítulo 44 - Series con términos positivos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-45.html">Capítulo 45 - Series alternadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-46.html">Capítulo 46 - Series de potencias</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-47.html">Capítulo 47 - Series de Taylor y Maclaurin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-48.html">Capítulo 48 - Derivadas parciales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-49.html">Capítulo 49 - Diferencial total y diferenciabilidad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-50.html">Capítulo 50 - Vectores en el espacio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-51.html">Capítulo 51 - Superficies y curvas en el espacio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-52.html">Capítulo 52 - Derivadas direccionales. Valores máximo y mínimo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-53.html">Capítulo 53 - Derivación e integración de vectores</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-54.html">Capítulo 54 - Integrales dobles e iteradas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-55.html">Capítulo 55 - Centroides y momentos de inercia de áreas planas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-56.html">Capítulo 56 - Integración doble aplicada al volumen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-57.html">Capítulo 57 - Integrales triples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-58.html">Capítulo 58 - Masas de densidad variable</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-59.html">Capítulo 59 - Ecuaciones diferenciales de primer y sefundo orden</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Ejercicios/index.html">Ejercicios</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simbolos.html">Símbolos matemáticos</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#contenidos-de-la-seccion">Contenidos de la Sección</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../aws-overview.html">AWS (Amazon Web Services)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mailDrafts.html">Saving Draft Emails with the <code class="docutils literal notranslate"><span class="pre">mail</span></code> Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mailCmds.html">Linux Mail Command Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pathTruncator.html">Integrating Path Truncation into Read the Docs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../regexNotation.html">REGEX notation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_diffCounter.html">How to Get a Resumed (Counter) Output Using <code class="docutils literal notranslate"><span class="pre">diff</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verticalS.html">Vertical Space in reStructuredText</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeToLog.html">What Happens When You Pipe a Build Process to <code class="docutils literal notranslate"><span class="pre">less</span></code>: Processor Impact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardening-timedate-summary.html">Network Debugging Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardening-timedate.html">Network Connectivity Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../keyboard_debug.html">Debugging Linux Keyboard Ctrl Key Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../commitTypes.html">Tipos de Commits Estándar</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../siglas.html">Siglas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../changelog.html">Release Notes &amp; Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">TecnicoSistemas (v2.2.0)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Unordered Topics</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Herramientas de Graficación y Maths</a></li>
+      <li class="breadcrumb-item active">Capítulo 41 - Coordenadas polares</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/99_General/miscellaneous/Maths/capitulo-41.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="capitulo-41-coordenadas-polares">
+<h1>Capítulo 41 - Coordenadas polares<a class="headerlink" href="#capitulo-41-coordenadas-polares" title="Link to this heading"></a></h1>
+<section id="sistema-de-coordenadas-polares">
+<h2>Sistema de Coordenadas Polares<a class="headerlink" href="#sistema-de-coordenadas-polares" title="Link to this heading"></a></h2>
+<p>La posición de un punto <span class="math notranslate nohighlight">\(P\)</span> en el plano se describe habitualmente mediante sus coordenadas cartesianas o rectangulares <span class="math notranslate nohighlight">\((x, y)\)</span>. De forma alternativa, dicha ubicación puede especificarse en un sistema de coordenadas polares haciendo uso de un punto fijo de referencia <span class="math notranslate nohighlight">\(O\)</span>, denominado <strong>polo</strong>, y una semirrecta fija <span class="math notranslate nohighlight">\(OX\)</span>, denominada <strong>eje polar</strong>.</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../../../_images/fig41-1.jpg"><img alt="Sistema de coordenadas polares" src="../../../_images/fig41-1.jpg" style="width: 200px; height: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 41-1</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<section id="definicion-de-las-coordenadas-polares">
+<h3>Definición de las coordenadas polares<a class="headerlink" href="#definicion-de-las-coordenadas-polares" title="Link to this heading"></a></h3>
+<p>La posición del punto <span class="math notranslate nohighlight">\(P\)</span> se representa por el par ordenado <span class="math notranslate nohighlight">\((\rho, \theta)\)</span>, donde:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\rho = OP\)</span> representa la distancia dirigida desde el polo <span class="math notranslate nohighlight">\(O\)</span> hasta el punto <span class="math notranslate nohighlight">\(P\)</span> (radio vector).</p></li>
+<li><p><span class="math notranslate nohighlight">\(\theta\)</span> representa el ángulo vectorial que forma la semirrecta <span class="math notranslate nohighlight">\(OP\)</span> con el eje polar <span class="math notranslate nohighlight">\(OX\)</span>.</p></li>
+</ul>
+</section>
+<section id="multiplicidad-de-representaciones">
+<h3>Multiplicidad de representaciones<a class="headerlink" href="#multiplicidad-de-representaciones" title="Link to this heading"></a></h3>
+<p>A diferencia del sistema cartesiano, en el que a cada punto le corresponde un único par de coordenadas, en el sistema polar un mismo punto gráfico <span class="math notranslate nohighlight">\(P\)</span> admite infinitas representaciones en forma de pares de números <span class="math notranslate nohighlight">\((\rho, \theta)\)</span>:</p>
+<ul class="simple">
+<li><p><strong>Ángulo vectorial:</strong> Un ángulo <span class="math notranslate nohighlight">\(\theta\)</span> positivo se mide en sentido contrario a las agujas del reloj a partir del eje polar <span class="math notranslate nohighlight">\(OX\)</span>. Si <span class="math notranslate nohighlight">\(\theta\)</span> es negativo, la rotación se efectúa en el sentido de las agujas del reloj.</p></li>
+<li><p><strong>Radio vector negativo:</strong> Si <span class="math notranslate nohighlight">\(\rho\)</span> es positivo, el punto se sitúa a una distancia <span class="math notranslate nohighlight">\(\rho\)</span> sobre el rayo terminal del ángulo <span class="math notranslate nohighlight">\(\theta\)</span>. Si <span class="math notranslate nohighlight">\(\rho\)</span> es negativo, el punto se desplaza una distancia <span class="math notranslate nohighlight">\(|\rho|\)</span> en sentido opuesto, a lo largo de la semirrecta opuesta <span class="math notranslate nohighlight">\(OX'\)</span>.</p></li>
+</ul>
+<p>Por consiguiente, las coordenadas del punto <span class="math notranslate nohighlight">\(P(\rho, \theta)\)</span> se pueden expresar de las siguientes formas equivalentes para cualquier entero <span class="math notranslate nohighlight">\(n\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[(\rho, \theta \pm 2n\pi) \quad \text{y} \quad (-\rho, \theta \pm (2n + 1)\pi)\]</div>
+<p>Asimismo, el polo <span class="math notranslate nohighlight">\(O\)</span> queda representado por <span class="math notranslate nohighlight">\((0, \theta)\)</span>, donde <span class="math notranslate nohighlight">\(\theta\)</span> puede tomar cualquier valor real arbitrario.</p>
+</section>
+</section>
+<section id="ecuaciones-polares-y-lugares-geometricos">
+<h2>Ecuaciones Polares y Lugares Geométricos<a class="headerlink" href="#ecuaciones-polares-y-lugares-geometricos" title="Link to this heading"></a></h2>
+<p>Una ecuación polar descrita por la forma <span class="math notranslate nohighlight">\(\rho = f(\theta)\)</span> o <span class="math notranslate nohighlight">\(F(\rho, \theta) = 0\)</span> define una curva o lugar geométrico constituido por el conjunto de todos los puntos cuyos pares de coordenadas polares <span class="math notranslate nohighlight">\((\rho, \theta)\)</span> satisfacen dicha relación matemática.</p>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-text">Coordenadas polares de los puntos representados y su equivalencia angular</span><a class="headerlink" href="#id2" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 15.0%" />
+<col style="width: 42.0%" />
+<col style="width: 43.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Punto</p></th>
+<th class="head"><p>Coordenadas polares <span class="math notranslate nohighlight">\((\rho, \theta)\)</span> (Radianes)</p></th>
+<th class="head"><p>Equivalencia en Grados <span class="math notranslate nohighlight">\((\rho, \theta^\circ)\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(A\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((1, 0)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((1, 0^\circ)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(B\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\left(1, \frac{\pi}{2}\right)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((1, 90^\circ)\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(C\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((1, \pi)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((1, 180^\circ)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\left(1, \frac{3\pi}{2}\right)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((1, 270^\circ)\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(E\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\left(1, \frac{3\pi}{4}\right)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((1, 135^\circ)\)</span></p></td>
+</tr>
+</tbody>
+</table>
+<section id="ejemplo-1">
+<h3>EJEMPLO 1<a class="headerlink" href="#ejemplo-1" title="Link to this heading"></a></h3>
+<p>En la siguiente figura se ilustran diversos puntos representados mediante sus respectivas coordenadas polares. Se observa formalmente que el punto <span class="math notranslate nohighlight">\(C\)</span> admite la representación polar <span class="math notranslate nohighlight">\(\left(1, \frac{3\pi}{2}\right)\)</span>.</p>
+<figure class="align-left" id="id3">
+<a class="reference internal image-reference" href="../../../_images/fig41-2.jpg"><img alt="Coordenadas polares" src="../../../_images/fig41-2.jpg" style="width: 300px; height: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 41-2</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-right" id="id4">
+<a class="reference internal image-reference" href="../../../_images/fig41-22.jpg"><img alt="Puntos ejemplo uno" src="../../../_images/fig41-22.jpg" style="width: 300px; height: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 41-22</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="admonition-titulo admonition">
+<p class="admonition-title">Título</p>
+<p>En coordenadas polares la primera componente es el radio ρ y la segunda es el ángulo θ, en el formato <span class="math notranslate nohighlight">\((\rho, \theta)\)</span>.</p>
+<p>El punto <span class="math notranslate nohighlight">\((1, 2\pi)\)</span> es equivalente a <span class="math notranslate nohighlight">\((1,0)\)</span> (radio 1, ángulo <span class="math notranslate nohighlight">\(0^\circ\)</span> / <span class="math notranslate nohighlight">\(360^\circ\)</span>).</p>
+<p>La expresión <span class="math notranslate nohighlight">\((\pi, 0)\)</span> significaría un radio de longitud π≈3.14 sobre el ángulo <span class="math notranslate nohighlight">\(0^\circ\)</span>.</p>
+</div>
+</section>
+<section id="ejemplo-ecuacion-del-circulo">
+<h3>Ejemplo: Ecuación del círculo<a class="headerlink" href="#ejemplo-ecuacion-del-circulo" title="Link to this heading"></a></h3>
+<p>La ecuación polar de la forma:</p>
+<div class="math notranslate nohighlight">
+\[\rho = c\]</div>
+<p>donde <span class="math notranslate nohighlight">\(c\)</span> representa una constante real, define un círculo con centro en el polo <span class="math notranslate nohighlight">\(O\)</span> y radio de longitud <span class="math notranslate nohighlight">\(|c|\)</span>. Por ejemplo, tanto la ecuación <span class="math notranslate nohighlight">\(\rho = 2\)</span> como <span class="math notranslate nohighlight">\(\rho = -2\)</span> representan exactamente el mismo conjunto de puntos correspondiente al círculo de radio 2 centrado en el origen.</p>
+</section>
+<section id="ecuacion-de-una-recta-en-coordenadas-polares">
+<h3>Ecuación de una recta en coordenadas polares<a class="headerlink" href="#ecuacion-de-una-recta-en-coordenadas-polares" title="Link to this heading"></a></h3>
+<p>Una ecuación polar de la forma:</p>
+<div class="math notranslate nohighlight">
+\[\theta = c\]</div>
+<p>donde <span class="math notranslate nohighlight">\(c\)</span> representa una constante medida en radianes, define el lugar geométrico de una recta que pasa por el polo <span class="math notranslate nohighlight">\(O\)</span> y que forma un ángulo de inclinación de <span class="math notranslate nohighlight">\(c\)</span> radianes respecto al eje polar.</p>
+<p>Por ejemplo, la ecuación <span class="math notranslate nohighlight">\(\theta = \pi/2\)</span> representa una recta que pasa por el polo y es perpendicular al eje polar.</p>
+</section>
+</section>
+<section id="relacion-entre-coordenadas-polares-y-cartesianas">
+<h2>Relación entre Coordenadas Polares y Cartesianas<a class="headerlink" href="#relacion-entre-coordenadas-polares-y-cartesianas" title="Link to this heading"></a></h2>
+<p>Para establecer una conversión entre el sistema de coordenadas polares <span class="math notranslate nohighlight">\((\rho, \theta)\)</span> y el sistema de coordenadas cartesianas o rectangulares <span class="math notranslate nohighlight">\((x, y)\)</span>, se hace coincidir el polo <span class="math notranslate nohighlight">\(O\)</span> con el origen cartesiano <span class="math notranslate nohighlight">\((0, 0)\)</span> y el eje polar con el semieje positivo del eje <span class="math notranslate nohighlight">\(x\)</span>. El eje <span class="math notranslate nohighlight">\(y\)</span> cartesiano se ubica en la recta <span class="math notranslate nohighlight">\(\theta = \pi/2\)</span>.</p>
+<figure class="align-center" id="id5">
+<a class="reference internal image-reference" href="../../../_images/fig41-3.jpg"><img alt="Coordenadas polares y cartesianas" src="../../../_images/fig41-3.jpg" style="width: 200px; height: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 41-3</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<section id="transformacion-de-coordenadas-polares-a-cartesianas">
+<h3>Transformación de coordenadas polares a cartesianas<a class="headerlink" href="#transformacion-de-coordenadas-polares-a-cartesianas" title="Link to this heading"></a></h3>
+<p>Dado un punto <span class="math notranslate nohighlight">\(P\)</span> cuyas coordenadas polares son <span class="math notranslate nohighlight">\((\rho, \theta)\)</span>, sus correspondientes coordenadas cartesianas <span class="math notranslate nohighlight">\((x, y)\)</span> se obtienen mediante las relaciones trigonométricas directas:</p>
+<div class="math notranslate nohighlight">
+\[x = \rho \cos\theta \quad \text{y} \quad y = \rho \sin\theta \quad \tag{41.1}\]</div>
+</section>
+<section id="transformacion-de-coordenadas-cartesianas-a-polares">
+<h3>Transformación de coordenadas cartesianas a polares<a class="headerlink" href="#transformacion-de-coordenadas-cartesianas-a-polares" title="Link to this heading"></a></h3>
+<p>De forma recíproca, dadas las coordenadas cartesianas <span class="math notranslate nohighlight">\((x, y)\)</span> de un punto <span class="math notranslate nohighlight">\(P\)</span>, sus coordenadas polares <span class="math notranslate nohighlight">\((\rho, \theta)\)</span> se deducen a partir de las siguientes expresiones algebraicas y trigonométricas:</p>
+<div class="math notranslate nohighlight">
+\[\rho^2 = x^2 + y^2 \quad \text{y} \quad \tan\theta = \frac{y}{x} \quad \tag{41.2}\]</div>
+</section>
+<section id="ejemplo-2">
+<h3>EJEMPLO 2<a class="headerlink" href="#ejemplo-2" title="Link to this heading"></a></h3>
+<p>Se considera la curva cuya ecuación polar es <span class="math notranslate nohighlight">\(\rho = \cos\theta\)</span>. Al multiplicar ambos miembros por <span class="math notranslate nohighlight">\(\rho\)</span>, se obtiene la expresión <span class="math notranslate nohighlight">\(\rho^2 = \rho\cos\theta\)</span>. Dado que se cumplen las relaciones <span class="math notranslate nohighlight">\(x^2 + y^2 = \rho^2\)</span> y <span class="math notranslate nohighlight">\(x = \rho\cos\theta\)</span>, las coordenadas cartesianas o rectangulares de los puntos de la curva satisfacen la ecuación algebraicamente equivalente <span class="math notranslate nohighlight">\(x^2 + y^2 = x\)</span>, es decir, <span class="math notranslate nohighlight">\(x^2 - x + y^2 = 0\)</span>.</p>
+<p>Completando el cuadrado en <span class="math notranslate nohighlight">\(x\)</span>, esta relación se transforma en:</p>
+<div class="math notranslate nohighlight">
+\[\left(x - \frac{1}{2}\right)^2 + y^2 = \frac{1}{4}\]</div>
+<p>Por consiguiente, la gráfica de la curva corresponde a una circunferencia con centro en el punto <span class="math notranslate nohighlight">\(\left(\frac{1}{2}, 0\right)\)</span> y radio <span class="math notranslate nohighlight">\(r = \frac{1}{2}\)</span>.</p>
+<section id="analisis-del-trazado-de-la-curva">
+<h4>Análisis del trazado de la curva<a class="headerlink" href="#analisis-del-trazado-de-la-curva" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Cuando el ángulo <span class="math notranslate nohighlight">\(\theta\)</span> varía en el intervalo de <span class="math notranslate nohighlight">\(0\)</span> a <span class="math notranslate nohighlight">\(\pi/2\)</span>, se describe el semicírculo superior iniciando en el punto <span class="math notranslate nohighlight">\((1, 0)\)</span> y finalizando en el origen <span class="math notranslate nohighlight">\((0, 0)\)</span>.</p></li>
+<li><p>A medida que <span class="math notranslate nohighlight">\(\theta\)</span> continúa variando desde <span class="math notranslate nohighlight">\(\pi/2\)</span> hasta <span class="math notranslate nohighlight">\(\pi\)</span>, se traza el semicírculo inferior desde <span class="math notranslate nohighlight">\((0, 0)\)</span> de retorno al punto inicial <span class="math notranslate nohighlight">\((1, 0)\)</span>.</p></li>
+</ul>
+<p>Al alcanzar <span class="math notranslate nohighlight">\(\theta = \pi\)</span>, la circunferencia ha sido descrita en su totalidad. Dado que la función <span class="math notranslate nohighlight">\(\cos\theta\)</span> posee un período fundamental de <span class="math notranslate nohighlight">\(2\pi\)</span>, al variar <span class="math notranslate nohighlight">\(\theta\)</span> en el rango de <span class="math notranslate nohighlight">\(\pi\)</span> a <span class="math notranslate nohighlight">\(2\pi\)</span> la trayectoria se superpone exactamente sobre el trazado anterior.</p>
+</section>
+</section>
+<section id="ejemplo-3">
+<h3>EJEMPLO 3<a class="headerlink" href="#ejemplo-3" title="Link to this heading"></a></h3>
+<p>Se considera la parábola definida por la ecuación cartesiana <span class="math notranslate nohighlight">\(y = x^2\)</span>. Sustituyendo las transformaciones a coordenadas polares <span class="math notranslate nohighlight">\(x = \rho\cos\theta\)</span> y <span class="math notranslate nohighlight">\(y = \rho\sin\theta\)</span>, se obtiene:</p>
+<div class="math notranslate nohighlight">
+\[\rho\sin\theta = \rho^2\cos^2\theta\]</div>
+<p>De lo cual se deduce la ecuación polar explícita de la parábola:</p>
+<div class="math notranslate nohighlight">
+\[\rho = \tan\theta \sec\theta\]</div>
+</section>
+</section>
+<section id="algunas-curvas-polares-tipicas">
+<h2>Algunas Curvas Polares Típicas<a class="headerlink" href="#algunas-curvas-polares-tipicas" title="Link to this heading"></a></h2>
+<p>A continuación se presentan algunas ecuaciones características en coordenadas polares y la denominación formal de sus respectivas representaciones geométricas:</p>
+<table class="docutils align-default" id="id6">
+<caption><span class="caption-text">Curvas polares representativas</span><a class="headerlink" href="#id6" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Ecuación polar</p></th>
+<th class="head"><p>Nombre y figura asociada</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\rho = 1 + \sin\theta\)</span></p></td>
+<td><p><strong>Cardioide</strong> (Ver figura 41-4(a))</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\rho = 1 + 2\cos\theta\)</span></p></td>
+<td><p><strong>Caracol de Pascal</strong> (Ver figura 41-4(b))</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\rho = \cos 3\theta\)</span></p></td>
+<td><p><strong>Rosa de tres pétalos</strong> (Ver figura 41-4(c))</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\rho^2 = \cos 2\theta\)</span></p></td>
+<td><p><strong>Lemniscata</strong> (Ver figura 41-4(d))</p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-center" id="id7">
+<a class="reference internal image-reference" href="../../../_images/fig41-4.jpg"><img alt="Curvas polares" src="../../../_images/fig41-4.jpg" style="width: 500px; height: 500px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 41-4</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="angulo-entre-el-radio-vector-y-la-tangente">
+<h2>Ángulo entre el Radio Vector y la Tangente<a class="headerlink" href="#angulo-entre-el-radio-vector-y-la-tangente" title="Link to this heading"></a></h2>
+<p>En un punto <span class="math notranslate nohighlight">\(P\)</span> sobre una curva polar, el ángulo <span class="math notranslate nohighlight">\(\psi\)</span> medido desde el radio vector <span class="math notranslate nohighlight">\(OP\)</span> hasta la recta tangente <span class="math notranslate nohighlight">\(PT\)</span> a la curva (Ver Figura 41-5) viene determinado por la relación:</p>
+<div class="math notranslate nohighlight">
+\[\tan\psi = \rho \frac{d\theta}{d\rho} = \frac{\rho}{\rho'} \quad \text{donde: } \quad \rho' = \frac{d\rho}{d\theta} \tag{41.3}\]</div>
+<figure class="align-center" id="id8">
+<a class="reference internal image-reference" href="../../../_images/fig41-5.jpg"><img alt="Ángulo entre el Radio Vector y la Tangente" src="../../../_images/fig41-5.jpg" style="width: 200px; height: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 41-5</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="angulo-de-inclinacion-de-la-tangente">
+<h2>Ángulo de Inclinación de la Tangente<a class="headerlink" href="#angulo-de-inclinacion-de-la-tangente" title="Link to this heading"></a></h2>
+<p>El ángulo de inclinación <span class="math notranslate nohighlight">\(\tau\)</span> de la recta tangente a una curva en un punto <span class="math notranslate nohighlight">\(P(\rho, \theta)\)</span> respecto al eje polar está dado formalmente por la expresión:</p>
+<div class="math notranslate nohighlight">
+\[\tan\tau = \frac{\rho\cos\theta + \rho'\sin\theta}{-\rho\sin\theta + \rho'\cos\theta} \quad \tag{41.4}\]</div>
+</section>
+<section id="puntos-de-interseccion-de-curvas-polares">
+<h2>Puntos de Intersección de Curvas Polares<a class="headerlink" href="#puntos-de-interseccion-de-curvas-polares" title="Link to this heading"></a></h2>
+<p>Algunos o todos los puntos de intersección entre dos curvas polares definidas por <span class="math notranslate nohighlight">\(\rho = f_1(\theta)\)</span> y <span class="math notranslate nohighlight">\(\rho = f_2(\theta)\)</span> (o ecuaciones equivalentes) pueden determinarse igualando ambas expresiones:</p>
+<div class="math notranslate nohighlight">
+\[f_1(\theta) = f_2(\theta) \quad \tag{41.5}\]</div>
+<p>Dado que un punto en coordenadas polares admite múltiples representaciones mediante distintos pares ordenados, la intersección de dos curvas puede contener puntos para los cuales ningún par de coordenadas polares común satisface simultáneamente la ecuación (41.5).</p>
+<section id="ejemplo-4">
+<h3>EJEMPLO 4<a class="headerlink" href="#ejemplo-4" title="Link to this heading"></a></h3>
+<p>Hallar los puntos de intersección de las curvas <span class="math notranslate nohighlight">\(\rho = 1 + \sin\theta\)</span> y <span class="math notranslate nohighlight">\(\rho = 5 - 3\sin\theta\)</span>.</p>
+<p>Igualando ambas ecuaciones:</p>
+<div class="math notranslate nohighlight">
+\[1 + \sin\theta = 5 - 3\sin\theta \implies 4\sin\theta = 4 \implies \sin\theta = 1\]</div>
+<p>De lo cual se obtiene <span class="math notranslate nohighlight">\(\theta = \pi/2\)</span>. Sustituyendo este valor, se determina que <span class="math notranslate nohighlight">\(\rho = 2\)</span>. Por tanto, el único punto de intersección obtenido directamente mediante este sistema de ecuaciones es <span class="math notranslate nohighlight">\((2, \pi/2)\)</span>.</p>
+</section>
+<section id="ejemplo-5">
+<h3>EJEMPLO 5<a class="headerlink" href="#ejemplo-5" title="Link to this heading"></a></h3>
+<p>Hallar los puntos de intersección entre la curva <span class="math notranslate nohighlight">\(\rho = 2\sin 2\theta\)</span> y la circunferencia <span class="math notranslate nohighlight">\(\rho = 1\)</span>.</p>
+<p>La resolución de la ecuación <span class="math notranslate nohighlight">\(2\sin 2\theta = 1\)</span> conduce a <span class="math notranslate nohighlight">\(\sin 2\theta = 1/2\)</span>. En el intervalo <span class="math notranslate nohighlight">\([0, 2\pi)\)</span>, los valores correspondientes para el ángulo son:</p>
+<div class="math notranslate nohighlight">
+\[\theta = \frac{\pi}{12}, \quad \frac{5\pi}{12}, \quad \frac{13\pi}{12}, \quad \frac{17\pi}{12}\]</div>
+<p>Con lo cual se obtienen los cuatro puntos de intersección de la forma <span class="math notranslate nohighlight">\((1, \theta)\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\left(1, \frac{\pi}{12}\right), \quad \left(1, \frac{5\pi}{12}\right), \quad \left(1, \frac{13\pi}{12}\right), \quad \left(1, \frac{17\pi}{12}\right)\]</div>
+<p>Sin embargo, dado que el círculo <span class="math notranslate nohighlight">\(\rho = 1\)</span> también admite la representación equivalente <span class="math notranslate nohighlight">\(\rho = -1\)</span>, despejando <span class="math notranslate nohighlight">\(2\sin 2\theta = -1\)</span> se obtiene <span class="math notranslate nohighlight">\(\sin 2\theta = -1/2\)</span>, lo que genera los valores angulares:</p>
+<div class="math notranslate nohighlight">
+\[\theta = \frac{7\pi}{12}, \quad \frac{11\pi}{12}, \quad \frac{19\pi}{12}, \quad \frac{23\pi}{12}\]</div>
+<p>De esta forma se hallan cuatro puntos adicionales de intersección en la forma <span class="math notranslate nohighlight">\((-1, \theta)\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\left(-1, \frac{7\pi}{12}\right), \quad \left(-1, \frac{11\pi}{12}\right), \quad \left(-1, \frac{19\pi}{12}\right), \quad \left(-1, \frac{23\pi}{12}\right)\]</div>
+</section>
+<section id="interseccion-en-el-polo">
+<h3>Intersección en el Polo<a class="headerlink" href="#interseccion-en-el-polo" title="Link to this heading"></a></h3>
+<p>Cuando el polo constituye un punto de intersección entre dos curvas, puede no manifestarse directamente como una solución del sistema (41.5). El polo es un punto de intersección si existen valores <span class="math notranslate nohighlight">\(\theta_1\)</span> y <span class="math notranslate nohighlight">\(\theta_2\)</span> tales que <span class="math notranslate nohighlight">\(f_1(\theta_1) = 0\)</span> y <span class="math notranslate nohighlight">\(f_2(\theta_2) = 0\)</span>.</p>
+</section>
+<section id="ejemplo-6">
+<h3>EJEMPLO 6<a class="headerlink" href="#ejemplo-6" title="Link to this heading"></a></h3>
+<p>Determinación de los puntos de intersección entre las curvas <span class="math notranslate nohighlight">\(\rho = \sin\theta\)</span> y <span class="math notranslate nohighlight">\(\rho = \cos\theta\)</span>.</p>
+<p>Al igualar ambas ecuaciones, <span class="math notranslate nohighlight">\(\sin\theta = \cos\theta\)</span>, se obtiene la solución <span class="math notranslate nohighlight">\(\theta = \pi/4\)</span>, correspondiente al punto de intersección <span class="math notranslate nohighlight">\((\sqrt{2}/2, \pi/4)\)</span> y su equivalente <span class="math notranslate nohighlight">\((-\sqrt{2}/2, 5\pi/4)\)</span>. Sin embargo, se observa que ambas curvas pasan por el polo: en <span class="math notranslate nohighlight">\(\rho = \sin\theta\)</span> el polo corresponde a <span class="math notranslate nohighlight">\((0, 0)\)</span>, mientras que en <span class="math notranslate nohighlight">\(\rho = \cos\theta\)</span> se alcanza en <span class="math notranslate nohighlight">\((0, \pi/2)\)</span>.</p>
+</section>
+<section id="ejemplo-7">
+<h3>EJEMPLO 7<a class="headerlink" href="#ejemplo-7" title="Link to this heading"></a></h3>
+<p>Determinación de los puntos de intersección entre las curvas <span class="math notranslate nohighlight">\(\rho = \cos 2\theta\)</span> y <span class="math notranslate nohighlight">\(\rho = \cos\theta\)</span>.</p>
+<p>Aplicando la identidad del ángulo doble <span class="math notranslate nohighlight">\(\cos 2\theta = 2\cos^2\theta - 1\)</span>, se establece la igualdad:</p>
+<div class="math notranslate nohighlight">
+\[2\cos^2\theta - \cos\theta - 1 = 0 \implies (\cos\theta - 1)(2\cos\theta + 1) = 0\]</div>
+<p>De lo cual se deducen dos condiciones:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\cos\theta = 1 \implies \theta = 0\)</span>, obteniéndose el punto <span class="math notranslate nohighlight">\((1, 0)\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\cos\theta = -1/2 \implies \theta = 2\pi/3\)</span> y <span class="math notranslate nohighlight">\(\theta = 4\pi/3\)</span>, generando los puntos <span class="math notranslate nohighlight">\((-1/2, 2\pi/3)\)</span> y <span class="math notranslate nohighlight">\((-1/2, 4\pi/3)\)</span>.</p></li>
+</ul>
+<p>Adicionalmente, el polo representa un punto de intersección no reflejado directamente por la igualdad anterior: se obtiene en <span class="math notranslate nohighlight">\((0, \pi/4)\)</span> para la curva <span class="math notranslate nohighlight">\(\rho = \cos 2\theta\)</span> y en <span class="math notranslate nohighlight">\((0, \pi/2)\)</span> para <span class="math notranslate nohighlight">\(\rho = \cos\theta\)</span>.</p>
+</section>
+</section>
+<section id="angulo-de-interseccion-entre-dos-curvas-polares">
+<h2>Ángulo de Intersección Entre Dos Curvas Polares<a class="headerlink" href="#angulo-de-interseccion-entre-dos-curvas-polares" title="Link to this heading"></a></h2>
+<p>El ángulo de intersección <span class="math notranslate nohighlight">\(\phi\)</span> comprendido entre dos curvas en un punto común <span class="math notranslate nohighlight">\(P(\rho, \theta)\)</span>, excluyendo el polo, se define por la relación:</p>
+<div class="math notranslate nohighlight">
+\[\phi = \psi_1 - \psi_2 \quad \text{o} \quad \phi = \psi_2 - \psi_1\]</div>
+<figure class="align-center" id="id9">
+<a class="reference internal image-reference" href="../../../_images/fig41-6.jpg"><img alt="Ángulo de intersección" src="../../../_images/fig41-6.jpg" style="width: 200px; height: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 41-6</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>donde <span class="math notranslate nohighlight">\(\psi_1\)</span> y <span class="math notranslate nohighlight">\(\psi_2\)</span> son los ángulos formados por la recta tangente a cada curva con el radio vector <span class="math notranslate nohighlight">\(OP\)</span>. Aplicando la identidad trigonométrica correspondiente, la tangente del ángulo de intersección viene dada por:</p>
+<div class="math notranslate nohighlight">
+\[\tan\phi = \frac{\tan\psi_1 - \tan\psi_2}{1 + \tan\psi_1 \tan\psi_2} \quad \tag{41.6}\]</div>
+<section id="ejemplo-8">
+<h3>EJEMPLO 8<a class="headerlink" href="#ejemplo-8" title="Link to this heading"></a></h3>
+<p>Cálculo de los ángulos agudos de intersección entre las curvas <span class="math notranslate nohighlight">\(\rho = \cos 2\theta\)</span> y <span class="math notranslate nohighlight">\(\rho = \cos\theta\)</span>.</p>
+<p>Para la primera curva <span class="math notranslate nohighlight">\(\rho = \cos 2\theta\)</span>, se tiene <span class="math notranslate nohighlight">\(\tan\psi_1 = -1/2 \cot 2\theta\)</span> empleando la fórmula (41.3). Para la segunda curva <span class="math notranslate nohighlight">\(\rho = \cos\theta\)</span>, se obtiene <span class="math notranslate nohighlight">\(\tan\psi_2 = -\cot\theta\)</span>.</p>
+<section id="analisis-en-el-punto-de-interseccion-1-2-2-pi-3">
+<h4>Análisis en el punto de intersección <span class="math notranslate nohighlight">\((-1/2, 2\pi/3)\)</span><a class="headerlink" href="#analisis-en-el-punto-de-interseccion-1-2-2-pi-3" title="Link to this heading"></a></h4>
+<p>Evaluando las pendientes angulares en <span class="math notranslate nohighlight">\(\theta = 2\pi/3\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\tan\psi_1 = -\frac{\sqrt{3}}{6}, \quad \tan\psi_2 = \frac{\sqrt{3}}{3}\]</div>
+<p>Sustituyendo estos valores en la expresión (41.6):</p>
+<div class="math notranslate nohighlight">
+\[\tan\phi = \frac{\frac{\sqrt{3}}{3} - \left(-\frac{\sqrt{3}}{6}\right)}{1 + \left(\frac{\sqrt{3}}{3}\right)\left(-\frac{\sqrt{3}}{6}\right)} = \frac{3\sqrt{3}}{5}\]</div>
+<p>Por consiguiente, el ángulo agudo de intersección resulta en <span class="math notranslate nohighlight">\(\phi = 46^\circ 6'\)</span>. Por simetría, este valor coincide con el del punto <span class="math notranslate nohighlight">\((-1/2, 4\pi/3)\)</span>.</p>
+</section>
+<section id="analisis-en-el-punto-1-0">
+<h4>Análisis en el punto <span class="math notranslate nohighlight">\((1, 0)\)</span><a class="headerlink" href="#analisis-en-el-punto-1-0" title="Link to this heading"></a></h4>
+<p>Para <span class="math notranslate nohighlight">\(\theta = 0\)</span>, se tiene <span class="math notranslate nohighlight">\(\tan\psi_1 = -\infty\)</span> y <span class="math notranslate nohighlight">\(\tan\psi_2 = -\infty\)</span>, lo que implica <span class="math notranslate nohighlight">\(\psi_1 = \psi_2 = \pi/2\)</span> y, por lo tanto, el ángulo de intersección es <span class="math notranslate nohighlight">\(\phi = 0\)</span>.</p>
+</section>
+<section id="analisis-en-el-polo">
+<h4>Análisis en el polo<a class="headerlink" href="#analisis-en-el-polo" title="Link to this heading"></a></h4>
+<p>En el polo, las tangentes a las curvas vienen dadas por sus rectas tangentes en el origen:</p>
+<ul class="simple">
+<li><p>Para <span class="math notranslate nohighlight">\(\rho = \cos 2\theta\)</span>, la condición <span class="math notranslate nohighlight">\(\rho = 0\)</span> da <span class="math notranslate nohighlight">\(\theta = \pi/4\)</span>.</p></li>
+<li><p>Para <span class="math notranslate nohighlight">\(\rho = \cos\theta\)</span>, la condición <span class="math notranslate nohighlight">\(\rho = 0\)</span> da <span class="math notranslate nohighlight">\(\theta = \pi/2\)</span>.</p></li>
+</ul>
+<p>El ángulo agudo de intersección en el polo entre ambas rectas tangentes es <span class="math notranslate nohighlight">\(\theta = \pi/2 - \pi/4 = \pi/4\)</span>.</p>
+</section>
+</section>
+</section>
+<section id="derivada-de-la-longitud-de-arco">
+<h2>Derivada de la Longitud de Arco<a class="headerlink" href="#derivada-de-la-longitud-de-arco" title="Link to this heading"></a></h2>
+<p>La derivada de la longitud de arco <span class="math notranslate nohighlight">\(s\)</span> respecto al ángulo <span class="math notranslate nohighlight">\(\theta\)</span> para una curva expresada en coordenadas polares viene dada por la relación:</p>
+<div class="math notranslate nohighlight">
+\[\frac{ds}{d\theta} = \sqrt{\rho^2 + (\rho')^2} \quad \tag{41.7}\]</div>
+<p>donde <span class="math notranslate nohighlight">\(\rho' = \frac{d\rho}{d\theta}\)</span>. Se asume que la variable <span class="math notranslate nohighlight">\(s\)</span> se incrementa a medida que el ángulo <span class="math notranslate nohighlight">\(\theta\)</span> aumenta.</p>
+</section>
+<section id="curvatura-en-coordenadas-polares">
+<h2>Curvatura en Coordenadas Polares<a class="headerlink" href="#curvatura-en-coordenadas-polares" title="Link to this heading"></a></h2>
+<p>La curvatura <span class="math notranslate nohighlight">\(K\)</span> de una curva plana representada en forma polar se define mediante la siguiente expresión:</p>
+<div class="math notranslate nohighlight">
+\[K = \frac{\rho^2 + 2(\rho')^2 - \rho \rho''}{[\rho^2 + (\rho')^2]^{3/2}} \quad \tag{41.8}\]</div>
+<p>donde <span class="math notranslate nohighlight">\(\rho'' = \frac{d^2\rho}{d\theta^2}\)</span>.</p>
+</section>
+<section id="problemas-resueltos">
+<h2>Problemas Resueltos<a class="headerlink" href="#problemas-resueltos" title="Link to this heading"></a></h2>
+<section id="problema-1">
+<h3>Problema 1<a class="headerlink" href="#problema-1" title="Link to this heading"></a></h3>
+<p>Demostrar la expresión <span class="math notranslate nohighlight">\(\tan\psi = \rho \frac{d\theta}{d\rho} = \frac{\rho}{\rho'}\)</span> correspondiente a la fórmula (41.3).</p>
+<p><strong>Demostración:</strong></p>
+<p>Dado un punto <span class="math notranslate nohighlight">\(P(\rho, \theta)\)</span> sobre la curva y un punto próximo <span class="math notranslate nohighlight">\(Q(\rho + \Delta\rho, \theta + \Delta\theta)\)</span> (ver Figura 41-7). A partir del triángulo rectángulo <span class="math notranslate nohighlight">\(PSQ\)</span>, se establece la relación trigonométrica:</p>
+<div class="math notranslate nohighlight">
+\[\tan\lambda = \frac{SP}{SQ} = \frac{\rho \sin\Delta\theta}{OQ - OS} = \frac{\rho \sin\Delta\theta}{\rho + \Delta\rho - \rho \cos\Delta\theta} = \frac{\rho \sin\Delta\theta}{\rho(1 - \cos\Delta\theta) + \Delta\rho}\]</div>
+<p>Dividiendo el numerador y el denominador entre <span class="math notranslate nohighlight">\(\Delta\theta\)</span>, se obtiene:</p>
+<div class="math notranslate nohighlight">
+\[\tan\lambda = \frac{\rho \frac{\sin\Delta\theta}{\Delta\theta}}{\rho \frac{1 - \cos\Delta\theta}{\Delta\theta} + \frac{\Delta\rho}{\Delta\theta}}\]</div>
+<p>Cuando el punto <span class="math notranslate nohighlight">\(Q\)</span> tiende hacia <span class="math notranslate nohighlight">\(P\)</span> a lo largo de la trayectoria de la curva, el incremento angular tiende a cero (<span class="math notranslate nohighlight">\(\Delta\theta \to 0\)</span>). En este límite, se cumplen las siguientes condiciones fundamentales:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(OQ \to OP\)</span> y la recta secante <span class="math notranslate nohighlight">\(PQ \to PT\)</span> (recta tangente), por lo que el ángulo <span class="math notranslate nohighlight">\(\lambda \to \psi\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\lim_{\Delta\theta \to 0} \frac{\sin\Delta\theta}{\Delta\theta} = 1\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\lim_{\Delta\theta \to 0} \frac{1 - \cos\Delta\theta}{\Delta\theta} = 0\)</span>.</p></li>
+</ul>
+<p>Tomando el límite cuando <span class="math notranslate nohighlight">\(\Delta\theta \to 0\)</span> en la expresión de <span class="math notranslate nohighlight">\(\tan\lambda\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\tan\psi = \lim_{\Delta\theta \to 0} \tan\lambda = \frac{\rho(1)}{0 + \frac{d\rho}{d\theta}} = \frac{\rho}{\frac{d\rho}{d\theta}} = \rho \frac{d\theta}{d\rho}\]</div>
+<p>Quedando así demostrada formalmente la relación requerida.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="capitulo-40.html" class="btn btn-neutral float-left" title="Capítulo 40 - Movimiento curvilíneo" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="capitulo-42.html" class="btn btn-neutral float-right" title="Capítulo 42 - Sucesiones infinitas" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Raul Vilchez.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

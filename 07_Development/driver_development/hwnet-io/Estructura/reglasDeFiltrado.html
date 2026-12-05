@@ -1,0 +1,199 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mecanismo de Inyección de Reglas de Filtrado mediante Netlink &mdash; TecnicoSistemas (v2.2.0) 2.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=193045fc" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/simulation.png"/>
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/js/theme.js?v=0e654b99"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Laboratorio de red" href="netlab.html" />
+    <link rel="prev" title="Arquitectura y Gestión de Filtros: Controlador hwnet_io" href="gestionFiltros.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+  <div class="wy-side-nav-search" style="background: #2980B9">
+    <a href="https://raulvilchez.org/" class="icon icon-home" title="Técnico de Sistemas">TécnicoSistemas</a>
+
+    <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" />
+    </form>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/Hub/academico/index.html">Técnico Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/Hub/profesional/index.html">Sistema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/Hub/desarrollo/index.html">Development</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../01_Hardware/index.html">Índice de Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../02_Kernel/index.html">Kernel documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../03_Operating_Systems/index.html">Índice de Sistemas Operativos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../04_System_Administration/index.html">Índice de Administración de Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../05_Networking/index.html">Índice de Redes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../06_Software_and_Applications/index.html">Índice de Software, Aplicaciones y Supuestos</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">Índice de Desarrollo</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../../index.html#driver-development">driver_development</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../../index.html">Driver Development</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../Foundry/index.html">Foundry: Laboratorio de Compilación y Kernel Space</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../hwbus-io/index.html">HwBus-IO</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html">HwNet-IO</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../watcherDocs/index.html">Watcher Docs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../drv_refs/index.html">Driver references</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../index.html#scripts">scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/miscellaneous/index.html">Unordered Topics</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/siglas.html">Siglas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../changelog.html">Release Notes &amp; Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">TecnicoSistemas (v2.2.0)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Índice de Desarrollo</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Driver Development</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">HwNet-IO</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Estructura del Controlador, HwNet-IO</a></li>
+      <li class="breadcrumb-item active">Mecanismo de Inyección de Reglas de Filtrado mediante Netlink</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/07_Development/driver_development/hwnet-io/Estructura/reglasDeFiltrado.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="mecanismo-de-inyeccion-de-reglas-de-filtrado-mediante-netlink">
+<h1>Mecanismo de Inyección de Reglas de Filtrado mediante Netlink<a class="headerlink" href="#mecanismo-de-inyeccion-de-reglas-de-filtrado-mediante-netlink" title="Link to this heading"></a></h1>
+<section id="introduccion">
+<h2>Introducción<a class="headerlink" href="#introduccion" title="Link to this heading"></a></h2>
+<p>El presente documento formaliza la decisión de ingeniería adoptada para la implementación del canal de control e inyección de reglas de filtrado en el módulo de kernel <code class="docutils literal notranslate"><span class="pre">hwnet_io</span></code>. Tras analizar diversas alternativas de interacción entre el espacio de usuario (<em>user space</em>) y el espacio de núcleo (<em>kernel space</em>), se ha seleccionado la tecnología de <strong>Sockets Netlink</strong> como el mecanismo oficial para la transferencia de estructuras de control y reglas binarias.</p>
+</section>
+<section id="descripcion-de-la-tecnologia-netlink">
+<h2>Descripción de la Tecnología Netlink<a class="headerlink" href="#descripcion-de-la-tecnologia-netlink" title="Link to this heading"></a></h2>
+<p>Netlink es una interfaz de comunicación IPC (<em>Inter-Process Communication</em>) nativa de Linux, diseñada específicamente para el intercambio de información asíncrona y bidireccional entre los procesos en espacio de usuario y los subsistemas internos del núcleo, con especial énfasis en el subsistema de red.</p>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-text">Características fundamentales de Netlink</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Característica</p></th>
+<th class="head"><p>Descripción</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Familia de Sockets</p></td>
+<td><p>Opera bajo la familia de direcciones dedicada <code class="docutils literal notranslate"><span class="pre">AF_NETLINK</span></code> utilizando descriptores de archivo estándar de socket.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Orientación a Mensajes</p></td>
+<td><p>Transfiere datos agrupados en mensajes estructurados dotados de cabeceras de control (<code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">nlmsghdr</span></code>) e información de longitud.</p></td>
+</tr>
+<tr class="row-even"><td><p>Comunicación Bidireccional</p></td>
+<td><p>Permite tanto el envío de comandos desde el usuario al kernel como la emisión de eventos y notificaciones proactivas desde el kernel hacia el usuario.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Modelo de Atributos (TLV)</p></td>
+<td><p>Empaqueta la información mediante la estructura <em>Type-Length-Value</em> (Tipo-Longitud-Valor), asegurando la extensibilidad y la integridad de los datos.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="argumentacion-e-idoneidad-para-el-controlador-hwnet-io">
+<h2>Argumentación e Idoneidad para el Controlador hwnet_io<a class="headerlink" href="#argumentacion-e-idoneidad-para-el-controlador-hwnet-io" title="Link to this heading"></a></h2>
+<p>La selección de Netlink frente a otras alternativas (dispositivos de caracteres en <code class="docutils literal notranslate"><span class="pre">/dev</span></code>, llamadas <code class="docutils literal notranslate"><span class="pre">ioctl</span></code> o atributos en <code class="docutils literal notranslate"><span class="pre">/sys</span></code>) se fundamenta en las siguientes ventajas de diseño e ingeniería:</p>
+<section id="ausencia-de-parseo-de-texto-en-el-kernel">
+<h3>1. Ausencia de Parseo de Texto en el Kernel<a class="headerlink" href="#ausencia-de-parseo-de-texto-en-el-kernel" title="Link to this heading"></a></h3>
+<p>Netlink permite transferir directamente las reglas de filtrado como registros binarios delimitados (estructuras compuestas por campos atómicos y delimitadores de longitud <code class="docutils literal notranslate"><span class="pre">LF</span></code>). Esto elimina la necesidad de implementar <em>parsers</em> de cadenas de texto dentro del núcleo, reduciendo la complejidad del código, el consumo de ciclos de CPU y el riesgo de vulnerabilidades asociadas a la manipulación de cadenas.</p>
+</section>
+<section id="integridad-con-la-filosofia-sysfs-y-mantenimiento-del-entorno">
+<h3>2. Integridad con la Filosofía Sysfs y Mantenimiento del Entorno<a class="headerlink" href="#integridad-con-la-filosofia-sysfs-y-mantenimiento-del-entorno" title="Link to this heading"></a></h3>
+<p>Las directrices de diseño del kernel dictan que el sistema de archivos virtual <code class="docutils literal notranslate"><span class="pre">/sys</span></code> debe cumplir con la regla de “un valor por archivo”. Utilizar <code class="docutils literal notranslate"><span class="pre">/sys</span></code> para transferir tablas complejas de filtrado obligaría a disgregar las reglas en múltiples nodos o a violar este estándar. Netlink absorbe toda la carga de inyección de reglas complejas, dejando a <code class="docutils literal notranslate"><span class="pre">/sys</span></code> limpio y limitado únicamente a parámetros de control globales del dispositivo.</p>
+</section>
+<section id="alineacion-con-las-herramientas-estandar-de-red">
+<h3>3. Alineación con las Herramientas Estándar de Red<a class="headerlink" href="#alineacion-con-las-herramientas-estandar-de-red" title="Link to this heading"></a></h3>
+<p>Netlink es el estándar maduro y consolidado que emplean las herramientas de gestión de red profesionales en Linux (tales como la suite <code class="docutils literal notranslate"><span class="pre">iproute2</span></code>, <code class="docutils literal notranslate"><span class="pre">ethtool</span></code> o subsistemas de filtrado de paquetes). Implementar Netlink en <code class="docutils literal notranslate"><span class="pre">hwnet_io</span></code> alinea nuestro controlador con las mejores prácticas de la comunidad del kernel.</p>
+</section>
+<section id="comunicacion-asincrona-y-notificacion-de-eventos">
+<h3>4. Comunicación Asíncrona y Notificación de Eventos<a class="headerlink" href="#comunicacion-asincrona-y-notificacion-de-eventos" title="Link to this heading"></a></h3>
+<p>A diferencia de llamadas sincrónicas tradicionales como <code class="docutils literal notranslate"><span class="pre">ioctl</span></code> o lecturas/escrituras simples sobre dispositivos de caracteres, Netlink soporta notificaciones asíncronas. Esto habilita que el módulo <code class="docutils literal notranslate"><span class="pre">hwnet_io</span></code> no solo reciba reglas, sino que pueda emitir alertas o métricas de filtrado en tiempo real hacia el espacio de usuario cuando se detecte un evento anómalo en el tráfico supervisado.</p>
+</section>
+</section>
+<section id="conclusion">
+<h2>Conclusión<a class="headerlink" href="#conclusion" title="Link to this heading"></a></h2>
+<p>La adopción de Sockets Netlink garantiza una arquitectura limpia, escalable y de alto rendimiento. Permite que el administrador de red diseñe y gestione sus políticas en espacio de usuario mediante archivos de configuración externos, traduciéndolas a estructuras binarias que el driver consume y evalúa en memoria de núcleo a máxima velocidad (<em>fast-path</em>), consolidando la separación estricta de responsabilidades entre el plano de control y el plano de datos.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="gestionFiltros.html" class="btn btn-neutral float-left" title="Arquitectura y Gestión de Filtros: Controlador hwnet_io" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="netlab.html" class="btn btn-neutral float-right" title="Laboratorio de red" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Raul Vilchez.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

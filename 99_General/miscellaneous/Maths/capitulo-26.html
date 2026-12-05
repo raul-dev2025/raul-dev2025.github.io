@@ -1,0 +1,479 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capítulo 26 - Funciones exponenciales y logarítmicas &mdash; TecnicoSistemas (v2.2.0) 2.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=193045fc" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/simulation.png"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../../_static/js/theme.js?v=0e654b99"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Capítulo 27 - Regla de L’Hôpital" href="capitulo-27.html" />
+    <link rel="prev" title="Capítulo 25 - El logaritmo natural" href="capitulo-25.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+  <div class="wy-side-nav-search" style="background: #2980B9">
+    <a href="https://raulvilchez.org/" class="icon icon-home" title="Técnico de Sistemas">TécnicoSistemas</a>
+
+    <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" />
+    </form>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/academico/index.html">Técnico Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/profesional/index.html">Sistema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/desarrollo/index.html">Development</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../01_Hardware/index.html">Índice de Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../02_Kernel/index.html">Kernel documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../03_Operating_Systems/index.html">Índice de Sistemas Operativos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../04_System_Administration/index.html">Índice de Administración de Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../05_Networking/index.html">Índice de Redes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../06_Software_and_Applications/index.html">Índice de Software, Aplicaciones y Supuestos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../07_Development/index.html">Índice de Desarrollo</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Unordered Topics</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../gitTrackNoStage.html">Tracking Untracked Files Without Staging Them</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gitSplitHunks.html">Splitting Files into Smaller Hunks for Staging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stagedLogs.html">Viewing the Log of Staged Changes in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stashedTask.html">Viewing Stashed Changes in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stashingFiles.html">Stashing Files Independently in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gitIssue.html">How to Open a GitHub Issue for LTP Kernel Headers Problem</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Herramientas de Graficación y Maths</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="index.html#calculo">Cálculo</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="capitulo-1.html">Capítulo 1 - Sistemas de coordenadas lineales. Valor absoluto. Desigualdades</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-2.html">Capítulo 2 - Sistemas de coordenadas rectangulares</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-3.html">Capítulo 3 - Rectas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-4.html">Capítulo 4 - Círculos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-5.html">Capítulo 5 - Ecuaciones y sus gráficas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-6.html">Capítulo 6 - Funciones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-7.html">Capítulo 7 - Límites</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-8.html">Capítulo 8 - Continuidad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-9.html">Capítulo 9 - La derivada</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-10.html">Capítulo 10 - Reglas para derivar funciones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-11.html">Capítulo 11 - Derivación implícita</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-12.html">Capítulo 12 - Rectas tangentes y normales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-13.html">Capítulo 13 - Teorema del valor medio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-14.html">Capítulo 14 - Valores máximos y mínimos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-15.html">Capítulo 15 - Dibujo de curvas. Concavidad. Simetría</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-16.html">Capítulo 16 - Repaso de Trigonometría</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-17.html">Capítulo 17 - Derivación de funciones trigonométricas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-18.html">Capítulo 18 - Funciones trigonométricas inversas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-19.html">Capítulo 19 - Movimiento rectilíneo y circular</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-20.html">Capítulo 20 - Razones o tasas de cambio relacionadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-21.html">Capítulo 21 - Diferenciales. Método de Newton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-22.html">Capítulo 22 - Antiderivadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-23.html">Capítulo 23 - La integral definida. Área bajo una curva</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-24.html">Capítulo 24 - Teorema fundamental del cálculo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-25.html">Capítulo 25 - El logaritmo natural</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Capítulo 26 - Funciones exponenciales y logarítmicas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-27.html">Capítulo 27 - Regla de L’Hôpital</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-28.html">Capítulo 28 - Crecimiento y decrecimiento exponencial</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-29.html">Capítulo 29 - Área y longitud de arco</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-30.html">Capítulo 30 - Aplicaciones de integración II: Volumen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-31.html">Capítulo 31 - Técnicas de integración I: Integración por partes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-32.html">Capítulo 32 - Técnicas de integración II</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-33.html">Capítulo 33 - Técnicas de integración III: Fracciones parciales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-34.html">Capítulo 34 - Sustituciones misceláneas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-35.html">Capítulo 35 - Integrales impropias</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-36.html">Capítulo 36 - Área de una superficie de revolución</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-37.html">Capítulo 37 - Representación paramétrica de curvas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-38.html">Capítulo 38 - Curvatura</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-39.html">Capítulo 39 - Vectores en un plano</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-40.html">Capítulo 40 - Movimiento curvilíneo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-41.html">Capítulo 41 - Coordenadas polares</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-42.html">Capítulo 42 - Sucesiones infinitas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-43.html">Capítulo 43 - Series infinitas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-44.html">Capítulo 44 - Series con términos positivos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-45.html">Capítulo 45 - Series alternadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-46.html">Capítulo 46 - Series de potencias</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-47.html">Capítulo 47 - Series de Taylor y Maclaurin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-48.html">Capítulo 48 - Derivadas parciales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-49.html">Capítulo 49 - Diferencial total y diferenciabilidad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-50.html">Capítulo 50 - Vectores en el espacio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-51.html">Capítulo 51 - Superficies y curvas en el espacio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-52.html">Capítulo 52 - Derivadas direccionales. Valores máximo y mínimo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-53.html">Capítulo 53 - Derivación e integración de vectores</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-54.html">Capítulo 54 - Integrales dobles e iteradas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-55.html">Capítulo 55 - Centroides y momentos de inercia de áreas planas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-56.html">Capítulo 56 - Integración doble aplicada al volumen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-57.html">Capítulo 57 - Integrales triples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-58.html">Capítulo 58 - Masas de densidad variable</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-59.html">Capítulo 59 - Ecuaciones diferenciales de primer y sefundo orden</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Ejercicios/index.html">Ejercicios</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simbolos.html">Símbolos matemáticos</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#contenidos-de-la-seccion">Contenidos de la Sección</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../aws-overview.html">AWS (Amazon Web Services)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mailDrafts.html">Saving Draft Emails with the <code class="docutils literal notranslate"><span class="pre">mail</span></code> Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mailCmds.html">Linux Mail Command Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pathTruncator.html">Integrating Path Truncation into Read the Docs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../regexNotation.html">REGEX notation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_diffCounter.html">How to Get a Resumed (Counter) Output Using <code class="docutils literal notranslate"><span class="pre">diff</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verticalS.html">Vertical Space in reStructuredText</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeToLog.html">What Happens When You Pipe a Build Process to <code class="docutils literal notranslate"><span class="pre">less</span></code>: Processor Impact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardening-timedate-summary.html">Network Debugging Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardening-timedate.html">Network Connectivity Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../keyboard_debug.html">Debugging Linux Keyboard Ctrl Key Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../commitTypes.html">Tipos de Commits Estándar</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../siglas.html">Siglas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../changelog.html">Release Notes &amp; Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">TecnicoSistemas (v2.2.0)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Unordered Topics</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Herramientas de Graficación y Maths</a></li>
+      <li class="breadcrumb-item active">Capítulo 26 - Funciones exponenciales y logarítmicas</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/99_General/miscellaneous/Maths/capitulo-26.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="capitulo-26-funciones-exponenciales-y-logaritmicas">
+<h1>Capítulo 26 - Funciones exponenciales y logarítmicas<a class="headerlink" href="#capitulo-26-funciones-exponenciales-y-logaritmicas" title="Link to this heading"></a></h1>
+<section id="la-funcion-exponencial-natural">
+<h2>La función exponencial natural<a class="headerlink" href="#la-funcion-exponencial-natural" title="Link to this heading"></a></h2>
+<p>En el capítulo 25 se definió el logaritmo natural <span class="math notranslate nohighlight">\(\ln x\)</span> como una función derivable y estrictamente creciente cuyo dominio es el conjunto de los números reales positivos <span class="math notranslate nohighlight">\((0, +\infty)\)</span> y cuyo rango es la totalidad de los números reales <span class="math notranslate nohighlight">\((-\infty, +\infty)\)</span>. Al ser una función estrictamente creciente, es biyectiva (uno a uno) y, por lo tanto, admite una función inversa, la cual se denota como <span class="math notranslate nohighlight">\(e^x\)</span>.</p>
+<section id="definicion-de-e-x">
+<span id="definicion-exponencial"></span><h3>Definición de <span class="math notranslate nohighlight">\(e^x\)</span><a class="headerlink" href="#definicion-de-e-x" title="Link to this heading"></a></h3>
+<p>La función <span class="math notranslate nohighlight">\(e^x\)</span> se define formalmente como la función inversa del logaritmo natural <span class="math notranslate nohighlight">\(\ln x\)</span>.</p>
+<p>De esta definición se deduce inmediatamente que el dominio de <span class="math notranslate nohighlight">\(e^x\)</span> es el conjunto de todos los números reales <span class="math notranslate nohighlight">\((-\infty, +\infty)\)</span>, mientras que su rango corresponde al conjunto de los números reales estrictamente positivos <span class="math notranslate nohighlight">\((0, +\infty)\)</span>. La gráfica de <span class="math notranslate nohighlight">\(y = e^x\)</span> se obtiene mediante la reflexión de la curva <span class="math notranslate nohighlight">\(y = \ln x\)</span> a lo largo de la recta bisectriz <span class="math notranslate nohighlight">\(y = x\)</span>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Conviene señalar que la notación <span class="math notranslate nohighlight">\(e^x\)</span> no debe interpretarse inicialmente como la potencia ordinaria de una base constante <span class="math notranslate nohighlight">\(e\)</span> elevada a un exponente <span class="math notranslate nohighlight">\(x\)</span>. Aunque dicha equivalencia se demuestra posteriormente en el desarrollo analítico de este capítulo, en este punto la expresión denota formalmente el operador de la función inversa.</p>
+</div>
+</section>
+</section>
+<section id="propiedades-de-la-funcion-exponencial-e-x">
+<h2>Propiedades de la función exponencial <span class="math notranslate nohighlight">\(e^x\)</span><a class="headerlink" href="#propiedades-de-la-funcion-exponencial-e-x" title="Link to this heading"></a></h2>
+<p>Para todo <span class="math notranslate nohighlight">\(x \in \mathbb{R}\)</span>, la función exponencial <span class="math notranslate nohighlight">\(e^x\)</span> satisface las siguientes propiedades fundamentales:</p>
+<div class="math notranslate nohighlight">
+\[e^x &gt; 0 \quad \forall x \in \mathbb{R}\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{26.1}\]</div>
+<p>Puesto que <span class="math notranslate nohighlight">\(e^x\)</span> y <span class="math notranslate nohighlight">\(\ln x\)</span> son funciones inversas una de la otra, se verifican las identidades recíprocas:</p>
+<div class="math notranslate nohighlight">
+\[\ln(e^x) = x \quad \forall x \in \mathbb{R}\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{26.2}\]</div>
+<div class="math notranslate nohighlight">
+\[e^{\ln x} = x \quad \forall x &gt; 0\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{26.3}\]</div>
+<section id="monotonia-de-la-funcion-exponencial">
+<h3>Monotonía de la función exponencial<a class="headerlink" href="#monotonia-de-la-funcion-exponencial" title="Link to this heading"></a></h3>
+<div class="math notranslate nohighlight">
+\[e^x \text{ es una función estrictamente creciente.}\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{26.4}\]</div>
+<p><em>Demostración de monotonía:</em> Supóngase que <span class="math notranslate nohighlight">\(u &lt; v\)</span>. Sean <span class="math notranslate nohighlight">\(u = \ln(e^u)\)</span> y <span class="math notranslate nohighlight">\(v = \ln(e^v)\)</span>. Dado que la función logaritmo natural <span class="math notranslate nohighlight">\(\ln x\)</span> es estrictamente creciente, la desigualdad <span class="math notranslate nohighlight">\(\ln(e^u) &lt; \ln(e^v)\)</span> implica de manera directa que <span class="math notranslate nohighlight">\(e^u &lt; e^v\)</span>.</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../../../_images/Fig26-1.jpg"><img alt="Gráfica por reflexión y=x" src="../../../_images/Fig26-1.jpg" style="width: 200px; height: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 26-1</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="derivada-de-la-funcion-exponencial">
+<h2>Derivada de la función exponencial<a class="headerlink" href="#derivada-de-la-funcion-exponencial" title="Link to this heading"></a></h2>
+<div class="math notranslate nohighlight">
+\[D_x (e^x) = e^x \tag{26.5}\]</div>
+<p>Demostración: Sea <span class="math notranslate nohighlight">\(y = e^x\)</span>. Por la definición de función inversa, esto equivale a <span class="math notranslate nohighlight">\(\ln y = x\)</span>. Derivando implícitamente con respecto a <span class="math notranslate nohighlight">\(x\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\frac{1}{y} y' = 1 \implies y' = y \implies y' = e^x\]</div>
+<p>Para una justificación formal mediante la derivada de la función inversa, considérese <span class="math notranslate nohighlight">\(f(x) = \ln x\)</span> con <span class="math notranslate nohighlight">\(f'(x) = \frac{1}{x}\)</span>. Puesto que <span class="math notranslate nohighlight">\(f^{-1}(y) = e^y\)</span>, por el teorema de la derivada de la función inversa se verifica:</p>
+<div class="math notranslate nohighlight">
+\[(f^{-1})'(y) = \frac{1}{f'(f^{-1}(y))} = \frac{1}{f'(e^y)} = \frac{1}{1 / e^y} = e^y\]</div>
+<p class="rubric">EJEMPLO 1, Aplicación de la regla de la cadena:</p>
+<div class="math notranslate nohighlight">
+\[D_x (e^{\sin x}) = D_u (e^u) D_x (u) = e^{\sin x} (\cos x) \quad (\text{con } u = \sin x)\]</div>
+</section>
+<section id="antiderivada-de-la-funcion-exponencial">
+<h2>Antiderivada de la función exponencial<a class="headerlink" href="#antiderivada-de-la-funcion-exponencial" title="Link to this heading"></a></h2>
+<p>La regla de diferenciación (26.5) conduce directamente a la fórmula de integración indefinida:</p>
+<div class="math notranslate nohighlight">
+\[\int e^x \, dx = e^x + C \tag{26.6}\]</div>
+<p class="rubric">EJEMPLO 2, Aplicación de la integración por sustitución:</p>
+<p>Para hallar <span class="math notranslate nohighlight">\(\int x e^{x^2} \, dx\)</span>, sea <span class="math notranslate nohighlight">\(u = x^2\)</span>, por lo que <span class="math notranslate nohighlight">\(du = 2x \, dx\)</span>. Entonces:</p>
+<div class="math notranslate nohighlight">
+\[\int x e^{x^2} \, dx = \frac{1}{2} \int e^u \, du = \frac{1}{2} e^u + C = \frac{1}{2} e^{x^2} + C\]</div>
+</section>
+<section id="propiedades-adicionales-de-integracion-y-exponenciacion">
+<h2>Propiedades adicionales de integración y exponenciación<a class="headerlink" href="#propiedades-adicionales-de-integracion-y-exponenciacion" title="Link to this heading"></a></h2>
+<div class="math notranslate nohighlight">
+\[\int e^{-x} \, dx = -e^{-x} + C \tag{26.7}\]</div>
+<p><em>Demostración:</em> Sea <span class="math notranslate nohighlight">\(u = -x\)</span>, <span class="math notranslate nohighlight">\(du = -dx\)</span>. Entonces:</p>
+<div class="math notranslate nohighlight">
+\[\int e^{-x} \, dx = -\int e^u \, du = -e^u + C = -e^{-x} + C\]</div>
+<section id="valor-de-la-funcion-en-cero">
+<h3>Valor de la función en cero<a class="headerlink" href="#valor-de-la-funcion-en-cero" title="Link to this heading"></a></h3>
+<div class="math notranslate nohighlight">
+\[e^0 = 1 \tag{26.8}\]</div>
+<p><em>Demostración:</em> Por la propiedad (26.3), <span class="math notranslate nohighlight">\(1 = e^{\ln 1} = e^0\)</span>.</p>
+</section>
+</section>
+<section id="leyes-de-los-exponentes-para-e-x">
+<h2>Leyes de los exponentes para <span class="math notranslate nohighlight">\(e^x\)</span><a class="headerlink" href="#leyes-de-los-exponentes-para-e-x" title="Link to this heading"></a></h2>
+<div class="math notranslate nohighlight">
+\[e^{u+v} = e^u e^v \tag{26.9}\]</div>
+<p><em>Demostración:</em> Por definición y propiedades logarítmicas, <span class="math notranslate nohighlight">\(\ln(e^{u+v}) = u + v = \ln(e^u) + \ln(e^v) = \ln(e^u e^v)\)</span>. Por tanto, <span class="math notranslate nohighlight">\(e^{u+v} = e^u e^v\)</span> debido a que <span class="math notranslate nohighlight">\(\ln x\)</span> es una función uno a uno.</p>
+<div class="math notranslate nohighlight">
+\[e^{u-v} = \frac{e^u}{e^v} \tag{26.10}\]</div>
+<p><em>Demostración:</em> Por la propiedad (26.9), <span class="math notranslate nohighlight">\(e^{u-v} e^v = e^{(u-v)+v} = e^u\)</span>. Ahora se divide por <span class="math notranslate nohighlight">\(e^v\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[e^{-v} = \frac{1}{e^v} \tag{26.11}\]</div>
+<p><em>Demostración:</em> Reemplazar <span class="math notranslate nohighlight">\(u\)</span> por <span class="math notranslate nohighlight">\(0\)</span> en (26.10) y utilizar <span class="math notranslate nohighlight">\(e^0 = 1\)</span> por (26.8).</p>
+</section>
+<section id="desigualdades-y-limites-de-la-funcion-exponencial">
+<h2>Desigualdades y límites de la función exponencial<a class="headerlink" href="#desigualdades-y-limites-de-la-funcion-exponencial" title="Link to this heading"></a></h2>
+<div class="math notranslate nohighlight">
+\[x &lt; e^x \quad \text{para todo } x \tag{26.12}\]</div>
+<p><em>Demostración:</em> Por la propiedad del logaritmo natural, <span class="math notranslate nohighlight">\(\ln x \leq x - 1 &lt; x\)</span> para <span class="math notranslate nohighlight">\(x &gt; 0\)</span>. Por (26.3) y (26.4), <span class="math notranslate nohighlight">\(x = e^{\ln x} &lt; e^x\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\lim_{x \to +\infty} e^x = +\infty \tag{26.13}\]</div>
+<p><em>Demostración:</em> Esto se sigue de (26.4) y (26.12).</p>
+<div class="math notranslate nohighlight">
+\[\lim_{x \to -\infty} e^x = 0 \tag{26.14}\]</div>
+<p><em>Demostración:</em> Sea <span class="math notranslate nohighlight">\(u = -x\)</span>. Cuando <span class="math notranslate nohighlight">\(x \to -\infty\)</span>, <span class="math notranslate nohighlight">\(u \to +\infty\)</span> y por (26.13), <span class="math notranslate nohighlight">\(e^u \to +\infty\)</span>. Entonces, por (26.11):</p>
+<div class="math notranslate nohighlight">
+\[e^x = e^{-u} = \frac{1}{e^u} \to 0\]</div>
+</section>
+<section id="el-numero-e-como-base-exponencial">
+<h2>El número <span class="math notranslate nohighlight">\(e\)</span> como base exponencial<a class="headerlink" href="#el-numero-e-como-base-exponencial" title="Link to this heading"></a></h2>
+<section id="definicion-del-numero-e">
+<span id="definicion-numero-e"></span><h3>Definición del número <span class="math notranslate nohighlight">\(e\)</span><a class="headerlink" href="#definicion-del-numero-e" title="Link to this heading"></a></h3>
+<p>Sea <span class="math notranslate nohighlight">\(e\)</span> el número tal que <span class="math notranslate nohighlight">\(\ln e = 1\)</span>.</p>
+<p>Como <span class="math notranslate nohighlight">\(\ln x\)</span> es una función uno a uno que va desde el conjunto de números reales positivos hasta el conjunto de todos los números reales, debe haber exactamente un número <span class="math notranslate nohighlight">\(x\)</span> tal que <span class="math notranslate nohighlight">\(\ln x = 1\)</span>. Ese número se denomina <span class="math notranslate nohighlight">\(e\)</span>.</p>
+<p>Como <span class="math notranslate nohighlight">\(\ln 2 &lt; 1 &lt; \ln 4\)</span>, se sabe que <span class="math notranslate nohighlight">\(2 &lt; e &lt; 4\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[e \approx 2.718281828\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{26.15}\]</div>
+</section>
+<section id="justificacion-del-uso-de-e-x-como-potencia-de-e">
+<h3>Justificación del uso de <span class="math notranslate nohighlight">\(e^x\)</span> como potencia de <span class="math notranslate nohighlight">\(e\)</span><a class="headerlink" href="#justificacion-del-uso-de-e-x-como-potencia-de-e" title="Link to this heading"></a></h3>
+<p>Ahora se puede demostrar que la notación <span class="math notranslate nohighlight">\(e^x\)</span> no está errada, es decir, que <span class="math notranslate nohighlight">\(e^x\)</span> en realidad es una potencia de <span class="math notranslate nohighlight">\(e\)</span>.</p>
+<p>Primero que todo, esto puede probarse para los <span class="math notranslate nohighlight">\(x\)</span> enteros positivos mediante inducción matemática. De hecho, por (26.3), <span class="math notranslate nohighlight">\(e = e^1\)</span>. Entonces, por (26.9), <span class="math notranslate nohighlight">\(e^{n+1} = e^n e^1 = e^n e\)</span> para todo <span class="math notranslate nohighlight">\(n\)</span> entero positivo y, por tanto, si se asume mediante la hipótesis inductiva que <span class="math notranslate nohighlight">\(e^n\)</span>, representa el producto de <span class="math notranslate nohighlight">\(e\)</span> por sí mismo <span class="math notranslate nohighlight">\(n\)</span> veces, entonces <span class="math notranslate nohighlight">\(e^{n+1}\)</span> es el producto de <span class="math notranslate nohighlight">\(e\)</span> por sí mismo <span class="math notranslate nohighlight">\(n + 1\)</span> veces. Por (26.8), <span class="math notranslate nohighlight">\(e^0 = 1\)</span>, lo que corresponde a la definición estándar de <span class="math notranslate nohighlight">\(e^0\)</span>. Si <span class="math notranslate nohighlight">\(n\)</span> es un entero positivo, <span class="math notranslate nohighlight">\(e^{-n}\)</span> ordinariamente se definiría mediante <span class="math notranslate nohighlight">\(1/e^n\)</span>, lo cual es idéntico al valor de la función dada por (26.11).</p>
+<p>Ahora, de hecho, por (26.9), el producto <span class="math notranslate nohighlight">\(e^{x/n} e^{x/n} \cdots e^{x/n}\)</span>, donde hay <span class="math notranslate nohighlight">\(n\)</span> factores, es igual a <span class="math notranslate nohighlight">\(e^{x/n + \cdots + x/n} = e^x\)</span>. Así, el valor de la función <span class="math notranslate nohighlight">\(e^{1/n}\)</span> es idéntico a la raíz <span class="math notranslate nohighlight">\(n\)</span>-ésima de <span class="math notranslate nohighlight">\(e^1\)</span>. En fracciones negativas, de nuevo se aplica (26.11) para ver que el valor de la función es idéntico al valor especificado por la definición usual.</p>
+<p>De esta manera, el valor de la función <span class="math notranslate nohighlight">\(e^x\)</span> es la potencia usual de <span class="math notranslate nohighlight">\(e\)</span> cuando <span class="math notranslate nohighlight">\(x\)</span> es cualquier número racional. Como nuestra función <span class="math notranslate nohighlight">\(e^x\)</span> es continua, este hecho requiere que se defina la potencia irracional de <span class="math notranslate nohighlight">\(e\)</span>, <span class="math notranslate nohighlight">\(e^x\)</span>, como igual al valor de nuestra función <span class="math notranslate nohighlight">\(e^x\)</span>.</p>
+</section>
+</section>
+<section id="limites-especiales-y-comportamiento-grafico-de-e-x">
+<h2>Límites especiales y comportamiento gráfico de <span class="math notranslate nohighlight">\(e^x\)</span><a class="headerlink" href="#limites-especiales-y-comportamiento-grafico-de-e-x" title="Link to this heading"></a></h2>
+<section id="representacion-limite-de-la-exponencial">
+<h3>Representación límite de la exponencial<a class="headerlink" href="#representacion-limite-de-la-exponencial" title="Link to this heading"></a></h3>
+<div class="math notranslate nohighlight">
+\[e^x = \lim_{n \to +\infty} \left( 1 + \frac{x}{n} \right)^n\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{26.16}\]</div>
+<p>Caso particular para <span class="math notranslate nohighlight">\(x = 1\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[e = \lim_{n \to +\infty} \left( 1 + \frac{1}{n} \right)^n\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{26.17}\]</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>La expresión (26.17) constituye un caso especial de (26.16) al evaluar en <span class="math notranslate nohighlight">\(x = 1\)</span>. Si bien permite aproximar el valor de <span class="math notranslate nohighlight">\(e\)</span>, su convergencia es lenta. Por ejemplo, para <span class="math notranslate nohighlight">\(n = 1000\)</span> se obtiene <span class="math notranslate nohighlight">\(2.7169\)</span>, mientras que para <span class="math notranslate nohighlight">\(n = 10000\)</span> se alcanza <span class="math notranslate nohighlight">\(2.7181\)</span>, el cual solo coincide en sus tres primeras cifras decimales.</p>
+</div>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="../../../_images/Fig26-2.jpg"><img alt="Figura 26-2" src="../../../_images/Fig26-2.jpg" style="width: 200px; height: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 26-21</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="propiedades-geometricas-de-la-grafica">
+<h3>Propiedades geométricas de la gráfica<a class="headerlink" href="#propiedades-geometricas-de-la-grafica" title="Link to this heading"></a></h3>
+<p>La gráfica de la función <span class="math notranslate nohighlight">\(y = e^x\)</span> presenta las siguientes características analíticas:</p>
+<ul class="simple">
+<li><p><strong>Comportamiento en el infinito:</strong> Crece sin límite hacia la derecha cuando <span class="math notranslate nohighlight">\(x \to +\infty\)</span> por (26.13).</p></li>
+<li><p><strong>Asíntota horizontal:</strong> El eje <span class="math notranslate nohighlight">\(x\)</span> negativo es una asíntota horizontal a la izquierda, ya que <span class="math notranslate nohighlight">\(\lim_{x \to -\infty} e^x = 0\)</span> por (26.14).</p></li>
+<li><p><strong>Concavidad:</strong> Es cóncava hacia arriba en todo su dominio debido a que <span class="math notranslate nohighlight">\(D_x^2 (e^x) = D_x (e^x) = e^x &gt; 0\)</span>.</p></li>
+<li><p><strong>Simetría:</strong> La gráfica de <span class="math notranslate nohighlight">\(y = e^{-x}\)</span> se obtiene mediante la reflexión de la curva <span class="math notranslate nohighlight">\(y = e^x\)</span> respecto al eje <span class="math notranslate nohighlight">\(y\)</span>.</p></li>
+</ul>
+</section>
+</section>
+<section id="la-funcion-exponencial-general">
+<h2>La función exponencial general<a class="headerlink" href="#la-funcion-exponencial-general" title="Link to this heading"></a></h2>
+<section id="definicion-de-a-x">
+<span id="definicion-exponencial-general"></span><h3>Definición de <span class="math notranslate nohighlight">\(a^x\)</span><a class="headerlink" href="#definicion-de-a-x" title="Link to this heading"></a></h3>
+<p>Para cualquier base <span class="math notranslate nohighlight">\(a &gt; 0\)</span> y <span class="math notranslate nohighlight">\(x \in \mathbb{R}\)</span>, la función exponencial general se define como:</p>
+<div class="math notranslate nohighlight">
+\[a^x = e^{x \ln a}\]</div>
+<p>Esta definición es consistente con la función exponencial natural, ya que cuando <span class="math notranslate nohighlight">\(a = e\)</span>, se cumple <span class="math notranslate nohighlight">\(e^{x \ln e} = e^{x(1)} = e^x\)</span>.</p>
+</section>
+<section id="derivada-de-la-funcion-exponencial-general">
+<h3>Derivada de la función exponencial general<a class="headerlink" href="#derivada-de-la-funcion-exponencial-general" title="Link to this heading"></a></h3>
+<div class="math notranslate nohighlight">
+\[D_x (a^x) = (\ln a) a^x\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{26.18}\]</div>
+<p><em>Demostración:</em> Aplicando la regla de la cadena a la definición <span class="math notranslate nohighlight">\(a^x = e^{x \ln a}\)</span> con <span class="math notranslate nohighlight">\(u = x \ln a\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[D_x (e^{x \ln a}) = D_u (e^u) D_x (u) = e^{x \ln a} (\ln a) = e^{\ln(a^x)} (\ln a) = a^x (\ln a)\]</div>
+<p class="rubric">EJEMPLO 3:</p>
+<div class="math notranslate nohighlight">
+\[D_x (2^x) = (\ln 2) 2^x\]</div>
+</section>
+<section id="antiderivada-de-la-funcion-exponencial-general">
+<h3>Antiderivada de la función exponencial general<a class="headerlink" href="#antiderivada-de-la-funcion-exponencial-general" title="Link to this heading"></a></h3>
+<p>La regla de derivación (26.18) genera la fórmula de integración correspondiente:</p>
+<div class="math notranslate nohighlight">
+\[\int a^x \, dx = \frac{1}{\ln a} a^x + C \quad (a \neq 1)\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{26.19}\]</div>
+<p class="rubric">EJEMPLO 4:</p>
+<div class="math notranslate nohighlight">
+\[\int 10^x \, dx = \frac{1}{\ln 10} 10^x + C\]</div>
+</section>
+</section>
+<section id="propiedades-de-las-potencias-generales">
+<h2>Propiedades de las potencias generales<a class="headerlink" href="#propiedades-de-las-potencias-generales" title="Link to this heading"></a></h2>
+<p>Se pueden derivar las propiedades de las potencias a partir de la definición de la función exponencial general:</p>
+<div class="math notranslate nohighlight">
+\[a^0 = 1 \tag{26.20}\]</div>
+<p><em>Demostración:</em> <span class="math notranslate nohighlight">\(a^0 = e^{0 \ln a} = e^0 = 1\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[a^{u+v} = a^u a^v \tag{26.21}\]</div>
+<p><em>Demostración:</em> <span class="math notranslate nohighlight">\(a^{u+v} = e^{(u+v)\ln a} = e^{u\ln a + v\ln a} = e^{u\ln a} e^{v\ln a} = a^u a^v\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[a^{u-v} = \frac{a^u}{a^v} \tag{26.22}\]</div>
+<p><em>Demostración:</em> Por (26.21), <span class="math notranslate nohighlight">\(a^{u-v} a^v = a^{(u-v)+v} = a^u\)</span>. Ahora, dividir entre <span class="math notranslate nohighlight">\(a^v\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[a^{-v} = \frac{1}{a^v} \tag{26.23}\]</div>
+<p><em>Demostración:</em> Reemplazar <span class="math notranslate nohighlight">\(u\)</span> por <span class="math notranslate nohighlight">\(0\)</span> en (26.22) y utilizar (26.20).</p>
+<div class="math notranslate nohighlight">
+\[(a^u)^v = (a^v)^u = a^{uv} \tag{26.24}\]</div>
+<p><em>Demostración:</em> <span class="math notranslate nohighlight">\((a^u)^v = e^{v \ln(a^u)} = e^{v (u \ln a)} = e^{(uv) \ln a} = a^{uv}\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[(ab)^u = a^u b^u \tag{26.25}\]</div>
+<p><em>Demostración:</em> <span class="math notranslate nohighlight">\(a^u b^u = e^{u \ln a} e^{u \ln b} = e^{u \ln a + u \ln b} = e^{u (\ln a + \ln b)} = e^{u \ln(ab)} = (ab)^u\)</span>.</p>
+</section>
+<section id="regla-de-la-potencia-para-exponentes-reales-arbitrarios">
+<h2>Regla de la potencia para exponentes reales arbitrarios<a class="headerlink" href="#regla-de-la-potencia-para-exponentes-reales-arbitrarios" title="Link to this heading"></a></h2>
+<p>Recordar que <span class="math notranslate nohighlight">\(D_x (x^r) = r x^{r-1}\)</span> para números racionales <span class="math notranslate nohighlight">\(r\)</span>. Ahora se puede probar que la fórmula vale para todo número real <span class="math notranslate nohighlight">\(r\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[D_x (x^r) = r x^{r-1} \tag{26.26}\]</div>
+<p><em>Demostración:</em> Como <span class="math notranslate nohighlight">\(x^r = e^{r \ln x}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[D_x (x^r) = D_x (e^{r \ln x}) = D_u (e^u) D_x (u) \quad (\text{la regla de la cadena con } u = r \ln x)\]</div>
+<div class="math notranslate nohighlight">
+\[= e^{r \ln x} \left( r \left( \frac{1}{x} \right) \right) = r (x^r) \left( \frac{1}{x} \right) = r x^{r-1}\]</div>
+</section>
+<section id="funciones-logaritmicas-generales">
+<h2>Funciones logarítmicas generales<a class="headerlink" href="#funciones-logaritmicas-generales" title="Link to this heading"></a></h2>
+<section id="definicion-de-log-a-x">
+<span id="definicion-logaritmo-general"></span><h3>Definición de <span class="math notranslate nohighlight">\(\log_a x\)</span><a class="headerlink" href="#definicion-de-log-a-x" title="Link to this heading"></a></h3>
+<p>Sea <span class="math notranslate nohighlight">\(a &gt; 0\)</span>. Se desea definir una función <span class="math notranslate nohighlight">\(\log_a x\)</span> que desempeñe el papel del logaritmo tradicional para la base <span class="math notranslate nohighlight">\(a\)</span>. Si <span class="math notranslate nohighlight">\(y = \log_a x\)</span>, entonces <span class="math notranslate nohighlight">\(a^y = x y,\)</span> por consiguiente:</p>
+<div class="math notranslate nohighlight">
+\[\ln(a^y) = \ln x \implies y \ln a = \ln x \implies y = \frac{\ln x}{\ln a}\]</div>
+<p>Definición:</p>
+<div class="math notranslate nohighlight">
+\[\log_a x = \frac{\ln x}{\ln a}\]</div>
+</section>
+<section id="equivalencia-de-la-funcion-logaritmica-general">
+<h3>Equivalencia de la función logarítmica general<a class="headerlink" href="#equivalencia-de-la-funcion-logaritmica-general" title="Link to this heading"></a></h3>
+<div class="math notranslate nohighlight">
+\[y = \log_a x \iff a^y = x \tag{26.27}\]</div>
+<p><em>Demostración:</em></p>
+<div class="math notranslate nohighlight">
+\[y = \log_a x \iff y = \frac{\ln x}{\ln a} \iff y \ln a = \ln x \iff \ln (a^y) = \ln x \iff a^y = x \quad (\Leftrightarrow \text{es el símbolo para equivalencia, es decir, si y sólo si})\]</div>
+<p>Entonces, la función logarítmica general con base <span class="math notranslate nohighlight">\(a\)</span> es la inversa de la función exponencial general con base <span class="math notranslate nohighlight">\(a\)</span>.</p>
+</section>
+</section>
+<section id="identidades-de-inversion-y-relacion-con-la-base-e">
+<h2>Identidades de inversión y relación con la base <span class="math notranslate nohighlight">\(e\)</span><a class="headerlink" href="#identidades-de-inversion-y-relacion-con-la-base-e" title="Link to this heading"></a></h2>
+<div class="math notranslate nohighlight">
+\[a^{\log_a x} = x \tag{26.28}\]</div>
+<div class="math notranslate nohighlight">
+\[\log_a (a^x) = x \tag{26.29}\]</div>
+<p>Estas identidades se deducen de manera directa de la equivalencia (26.27). Las propiedades algebraicas usuales de los logaritmos se obtienen de forma análoga.</p>
+<p>Por otra parte, al evaluar el logaritmo general con base <span class="math notranslate nohighlight">\(e\)</span>, se verifica:</p>
+<div class="math notranslate nohighlight">
+\[\log_e x = \frac{\ln x}{\ln e} = \frac{\ln x}{1} = \ln x\]</div>
+<p>En consecuencia, el logaritmo natural se comporta formalmente como un logaritmo ordinario cuya base es el número <span class="math notranslate nohighlight">\(e\)</span>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="capitulo-25.html" class="btn btn-neutral float-left" title="Capítulo 25 - El logaritmo natural" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="capitulo-27.html" class="btn btn-neutral float-right" title="Capítulo 27 - Regla de L’Hôpital" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Raul Vilchez.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,362 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capítulo 29 - Área y longitud de arco &mdash; TecnicoSistemas (v2.2.0) 2.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=193045fc" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/simulation.png"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../../_static/js/theme.js?v=0e654b99"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Capítulo 30 - Aplicaciones de integración II: Volumen" href="capitulo-30.html" />
+    <link rel="prev" title="Capítulo 28 - Crecimiento y decrecimiento exponencial" href="capitulo-28.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+  <div class="wy-side-nav-search" style="background: #2980B9">
+    <a href="https://raulvilchez.org/" class="icon icon-home" title="Técnico de Sistemas">TécnicoSistemas</a>
+
+    <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" />
+    </form>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/academico/index.html">Técnico Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/profesional/index.html">Sistema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/desarrollo/index.html">Development</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../01_Hardware/index.html">Índice de Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../02_Kernel/index.html">Kernel documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../03_Operating_Systems/index.html">Índice de Sistemas Operativos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../04_System_Administration/index.html">Índice de Administración de Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../05_Networking/index.html">Índice de Redes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../06_Software_and_Applications/index.html">Índice de Software, Aplicaciones y Supuestos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../07_Development/index.html">Índice de Desarrollo</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Unordered Topics</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../gitTrackNoStage.html">Tracking Untracked Files Without Staging Them</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gitSplitHunks.html">Splitting Files into Smaller Hunks for Staging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stagedLogs.html">Viewing the Log of Staged Changes in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stashedTask.html">Viewing Stashed Changes in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stashingFiles.html">Stashing Files Independently in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gitIssue.html">How to Open a GitHub Issue for LTP Kernel Headers Problem</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Herramientas de Graficación y Maths</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="index.html#calculo">Cálculo</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="capitulo-1.html">Capítulo 1 - Sistemas de coordenadas lineales. Valor absoluto. Desigualdades</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-2.html">Capítulo 2 - Sistemas de coordenadas rectangulares</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-3.html">Capítulo 3 - Rectas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-4.html">Capítulo 4 - Círculos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-5.html">Capítulo 5 - Ecuaciones y sus gráficas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-6.html">Capítulo 6 - Funciones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-7.html">Capítulo 7 - Límites</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-8.html">Capítulo 8 - Continuidad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-9.html">Capítulo 9 - La derivada</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-10.html">Capítulo 10 - Reglas para derivar funciones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-11.html">Capítulo 11 - Derivación implícita</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-12.html">Capítulo 12 - Rectas tangentes y normales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-13.html">Capítulo 13 - Teorema del valor medio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-14.html">Capítulo 14 - Valores máximos y mínimos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-15.html">Capítulo 15 - Dibujo de curvas. Concavidad. Simetría</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-16.html">Capítulo 16 - Repaso de Trigonometría</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-17.html">Capítulo 17 - Derivación de funciones trigonométricas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-18.html">Capítulo 18 - Funciones trigonométricas inversas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-19.html">Capítulo 19 - Movimiento rectilíneo y circular</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-20.html">Capítulo 20 - Razones o tasas de cambio relacionadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-21.html">Capítulo 21 - Diferenciales. Método de Newton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-22.html">Capítulo 22 - Antiderivadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-23.html">Capítulo 23 - La integral definida. Área bajo una curva</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-24.html">Capítulo 24 - Teorema fundamental del cálculo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-25.html">Capítulo 25 - El logaritmo natural</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-26.html">Capítulo 26 - Funciones exponenciales y logarítmicas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-27.html">Capítulo 27 - Regla de L’Hôpital</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-28.html">Capítulo 28 - Crecimiento y decrecimiento exponencial</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Capítulo 29 - Área y longitud de arco</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-30.html">Capítulo 30 - Aplicaciones de integración II: Volumen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-31.html">Capítulo 31 - Técnicas de integración I: Integración por partes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-32.html">Capítulo 32 - Técnicas de integración II</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-33.html">Capítulo 33 - Técnicas de integración III: Fracciones parciales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-34.html">Capítulo 34 - Sustituciones misceláneas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-35.html">Capítulo 35 - Integrales impropias</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-36.html">Capítulo 36 - Área de una superficie de revolución</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-37.html">Capítulo 37 - Representación paramétrica de curvas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-38.html">Capítulo 38 - Curvatura</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-39.html">Capítulo 39 - Vectores en un plano</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-40.html">Capítulo 40 - Movimiento curvilíneo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-41.html">Capítulo 41 - Coordenadas polares</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-42.html">Capítulo 42 - Sucesiones infinitas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-43.html">Capítulo 43 - Series infinitas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-44.html">Capítulo 44 - Series con términos positivos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-45.html">Capítulo 45 - Series alternadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-46.html">Capítulo 46 - Series de potencias</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-47.html">Capítulo 47 - Series de Taylor y Maclaurin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-48.html">Capítulo 48 - Derivadas parciales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-49.html">Capítulo 49 - Diferencial total y diferenciabilidad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-50.html">Capítulo 50 - Vectores en el espacio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-51.html">Capítulo 51 - Superficies y curvas en el espacio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-52.html">Capítulo 52 - Derivadas direccionales. Valores máximo y mínimo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-53.html">Capítulo 53 - Derivación e integración de vectores</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-54.html">Capítulo 54 - Integrales dobles e iteradas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-55.html">Capítulo 55 - Centroides y momentos de inercia de áreas planas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-56.html">Capítulo 56 - Integración doble aplicada al volumen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-57.html">Capítulo 57 - Integrales triples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-58.html">Capítulo 58 - Masas de densidad variable</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-59.html">Capítulo 59 - Ecuaciones diferenciales de primer y sefundo orden</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Ejercicios/index.html">Ejercicios</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simbolos.html">Símbolos matemáticos</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#contenidos-de-la-seccion">Contenidos de la Sección</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../aws-overview.html">AWS (Amazon Web Services)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mailDrafts.html">Saving Draft Emails with the <code class="docutils literal notranslate"><span class="pre">mail</span></code> Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mailCmds.html">Linux Mail Command Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pathTruncator.html">Integrating Path Truncation into Read the Docs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../regexNotation.html">REGEX notation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_diffCounter.html">How to Get a Resumed (Counter) Output Using <code class="docutils literal notranslate"><span class="pre">diff</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verticalS.html">Vertical Space in reStructuredText</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeToLog.html">What Happens When You Pipe a Build Process to <code class="docutils literal notranslate"><span class="pre">less</span></code>: Processor Impact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardening-timedate-summary.html">Network Debugging Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardening-timedate.html">Network Connectivity Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../keyboard_debug.html">Debugging Linux Keyboard Ctrl Key Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../commitTypes.html">Tipos de Commits Estándar</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../siglas.html">Siglas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../changelog.html">Release Notes &amp; Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">TecnicoSistemas (v2.2.0)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Unordered Topics</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Herramientas de Graficación y Maths</a></li>
+      <li class="breadcrumb-item active">Capítulo 29 - Área y longitud de arco</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/99_General/miscellaneous/Maths/capitulo-29.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="capitulo-29-area-y-longitud-de-arco">
+<h1>Capítulo 29 - Área y longitud de arco<a class="headerlink" href="#capitulo-29-area-y-longitud-de-arco" title="Link to this heading"></a></h1>
+<section id="aplicaciones-de-integracion-i-area-y-longitud-de-arco">
+<h2>Aplicaciones de integración I: Área y longitud de arco<a class="headerlink" href="#aplicaciones-de-integracion-i-area-y-longitud-de-arco" title="Link to this heading"></a></h2>
+<section id="area-entre-una-curva-y-el-eje-y">
+<h3>Área entre una curva y el eje y<a class="headerlink" href="#area-entre-una-curva-y-el-eje-y" title="Link to this heading"></a></h3>
+<p>Es conocido el método clásico para determinar el área de una región plana acotada inferiormente por el eje <span class="math notranslate nohighlight">\(x\)</span>, superiormente por una curva <span class="math notranslate nohighlight">\(y = f(x)\)</span> y lateralmente por las rectas verticales <span class="math notranslate nohighlight">\(x = a\)</span> y <span class="math notranslate nohighlight">\(x = b\)</span>. Esta área se calcula mediante la integral definida conocida:</p>
+<div class="math notranslate nohighlight">
+\[\int_{a}^{b} f(x) \, dx\]</div>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../../../_images/Fig29-1.jpg"><img alt="Área de una región" src="../../../_images/Fig29-1.jpg" style="width: 300px; height: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 29-1</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>De manera análoga, si consideramos una región limitada a la izquierda por el eje <span class="math notranslate nohighlight">\(y\)</span>, a la derecha por la curva <span class="math notranslate nohighlight">\(x = g(y)\)</span>, y comprendida entre las rectas horizontales <span class="math notranslate nohighlight">\(y = c\)</span> y <span class="math notranslate nohighlight">\(y = d\)</span>, aplicando un razonamiento totalmente simétrico se obtiene que el área de dicha región viene dada por la integral definida respecto a la variable <span class="math notranslate nohighlight">\(y\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\int_{c}^{d} g(y) \, dy\]</div>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="../../../_images/Fig29-2.jpg"><img alt="Área delimitada" src="../../../_images/Fig29-2.jpg" style="width: 300px; height: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 29-2</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><em>Ejemplo 1:</em> Calcular el área de la región acotada a la derecha por la parábola <span class="math notranslate nohighlight">\(x = 4 - y^2\)</span>, a la izquierda por el eje <span class="math notranslate nohighlight">\(y\)</span>, y limitada entre las rectas horizontales <span class="math notranslate nohighlight">\(y = -1\)</span> e <span class="math notranslate nohighlight">\(y = 2\)</span>.</p>
+<p>El área viene determinada por la integral:</p>
+<div class="math notranslate nohighlight">
+\[\int_{-1}^{2} (4 - y^2) \, dy\]</div>
+<p>Aplicando el <a class="reference internal" href="capitulo-24.html#teorema-fundamental-del-calculo"><span class="std std-ref">Teorema Fundamental del Cálculo</span></a>:</p>
+<div class="math notranslate nohighlight">
+\[\left[ 4y - \frac{1}{3}y^3 \right]_{-1}^{2} = \left( 8 - \frac{8}{3} \right) - \left( -4 - \left(-\frac{1}{3}\right) \right) = \left( 12 - \frac{9}{3} \right) = 12 - 3 = 9\]</div>
+<figure class="align-center" id="id3">
+<a class="reference internal image-reference" href="../../../_images/Fig29-3.jpg"><img alt="Área delimitada total" src="../../../_images/Fig29-3.jpg" style="width: 300px; height: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 29-3</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="areas-entre-curvas">
+<h3>Áreas entre curvas<a class="headerlink" href="#areas-entre-curvas" title="Link to this heading"></a></h3>
+<p>Supongamos que <span class="math notranslate nohighlight">\(f\)</span> y <span class="math notranslate nohighlight">\(g\)</span> son dos funciones continuas tales que <span class="math notranslate nohighlight">\(g(x) \le f(x)\)</span> para todo <span class="math notranslate nohighlight">\(x\)</span> en el intervalo <span class="math notranslate nohighlight">\([a, b]\)</span>. Esto significa que la curva <span class="math notranslate nohighlight">\(y = f(x)\)</span> se sitúa por encima de la curva <span class="math notranslate nohighlight">\(y = g(g)\)</span> en todo el intervalo.</p>
+<p>El área <span class="math notranslate nohighlight">\(A\)</span> de la región comprendida entre ambas curvas y delimitada lateralmente por las rectas <span class="math notranslate nohighlight">\(x = a\)</span> y <span class="math notranslate nohighlight">\(x = b\)</span> se calcula mediante la fórmula:</p>
+<div class="math notranslate nohighlight">
+\[A = \int_{a}^{b} (f(x) - g(x)) \, dx \quad \tag{29.1}\]</div>
+<p><em>Justificación:</em> En el caso particular en el que ambas funciones son no negativas (<span class="math notranslate nohighlight">\(0 \le g(x) \le f(x)\)</span>), resulta evidente que el área buscada <span class="math notranslate nohighlight">\(A\)</span> corresponde a la diferencia entre el área total bajo la curva superior <span class="math notranslate nohighlight">\(f(x)\)</span> y el área bajo la curva inferior <span class="math notranslate nohighlight">\(g(x)\)</span>.</p>
+<p>Es decir, denotando por <span class="math notranslate nohighlight">\(A_f = \int_{a}^{b} f(x) \, dx\)</span> el área encerrada bajo la curva <span class="math notranslate nohighlight">\(f(x)\)</span> y por <span class="math notranslate nohighlight">\(A_g = \int_{a}^{b} g(x) \, dx\)</span> el área bajo <span class="math notranslate nohighlight">\(g(x)\)</span>, el área de la región intermedia es:</p>
+<div class="math notranslate nohighlight">
+\[A = A_f - A_g = \int_{a}^{b} f(x) \, dx - \int_{a}^{b} g(x) \, dx = \int_{a}^{b} (f(x) - g(x)) \, dx\]</div>
+<p>gracias a la propiedad de <a class="reference internal" href="capitulo-23.html#linealidad-para-la-resta"><span class="std std-ref">linealidad de las integrales</span></a> (23.6).</p>
+<figure class="align-center" id="id4">
+<a class="reference internal image-reference" href="../../../_images/Fig29-4.jpg"><img alt="Caso especial" src="../../../_images/Fig29-4.jpg" style="width: 300px; height: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 29-4</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Para el caso general en el que una o ambas curvas quedan parcial o totalmente por debajo del eje <span class="math notranslate nohighlight">\(x\)</span>, sea <span class="math notranslate nohighlight">\(m &lt; 0\)</span> el valor mínimo absoluto que alcanza la función <span class="math notranslate nohighlight">\(g(x)\)</span> en <span class="math notranslate nohighlight">\([a, b]\)</span>. Si desplazamos verticalmente ambas curvas hacia arriba una distancia constante <span class="math notranslate nohighlight">\(|m|\)</span> unidades, obtenemos las curvas auxiliares <span class="math notranslate nohighlight">\(y = f(x) + |m|\)</span> e <span class="math notranslate nohighlight">\(y = g(x) + |m|\)</span>, las cuales quedan situadas completamente sobre el eje <span class="math notranslate nohighlight">\(x\)</span>. Dado que una traslación rígida conserva intacta el área <span class="math notranslate nohighlight">\(A\)</span> encerrada entre ellas, podemos calcularla como:</p>
+<div class="math notranslate nohighlight">
+\[A = \int_{a}^{b} \Big( (f(x) + |m|) - (g(x) + |m|) \Big) \, dx = \int_{a}^{b} (f(x) - g(x)) \, dx\]</div>
+<p>demostrando que la fórmula (29.1) es universalmente válida sin importar el signo de las funciones.</p>
+<figure class="align-left" id="id5">
+<a class="reference internal image-reference" href="../../../_images/Fig29-5.jpg"><img alt="Caso general" src="../../../_images/Fig29-5.jpg" style="width: 300px; height: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 29-5</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-right" id="id6">
+<a class="reference internal image-reference" href="../../../_images/Fig29-6.jpg"><img alt="Curvas desplazadas" src="../../../_images/Fig29-6.jpg" style="width: 300px; height: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 29-6</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><em>Ejemplo 2:</em> Determinar el área <span class="math notranslate nohighlight">\(A\)</span> de la región comprendida bajo la recta <span class="math notranslate nohighlight">\(y = \frac{1}{2}x + 2\)</span>, por encima de la parábola <span class="math notranslate nohighlight">\(y = x^2\)</span>, y acotada por el eje <span class="math notranslate nohighlight">\(y\)</span> (<span class="math notranslate nohighlight">\(x = 0\)</span>) y la recta <span class="math notranslate nohighlight">\(x = 1\)</span>.</p>
+<p>Aplicando la fórmula (29.1):</p>
+<div class="math notranslate nohighlight">
+\[A = \int_{0}^{1} \left( \left(\frac{1}{2}x + 2\right) - x^2 \right) \, dx = \int_{0}^{1} \left( \frac{1}{2}x + 2 - x^2 \right) \, dx\]</div>
+<p>Integramos y evaluamos mediante el teorema fundamental:</p>
+<div class="math notranslate nohighlight">
+\[= \left[ \frac{1}{4}x^2 + 2x - \frac{1}{3}x^3 \right]_0^1 = \left( \frac{1}{4} + 2 - \frac{1}{3} \right) - (0 + 0 - 0) = \frac{3}{12} + \frac{24}{12} - \frac{4}{12} = \frac{23}{12}\]</div>
+<figure class="align-center" id="id7">
+<a class="reference internal image-reference" href="../../../_images/Fig29-7.jpg"><img alt="Curvas desplazadas" src="../../../_images/Fig29-7.jpg" style="width: 300px; height: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 29-7</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="longitud-de-arco">
+<h3>Longitud de arco<a class="headerlink" href="#longitud-de-arco" title="Link to this heading"></a></h3>
+<p>Sea <span class="math notranslate nohighlight">\(f\)</span> una función diferenciable en el intervalo cerrado <span class="math notranslate nohighlight">\([a, b]\)</span>. Nos proponemos determinar la longitud <span class="math notranslate nohighlight">\(L\)</span> del arco de curva definido por <span class="math notranslate nohighlight">\(y = f(x)\)</span> desde el punto <span class="math notranslate nohighlight">\((a, f(a))\)</span> hasta el punto <span class="math notranslate nohighlight">\((b, f(b))\)</span>.</p>
+<p>Para ello, dividimos el intervalo <span class="math notranslate nohighlight">\([a, b]\)</span> en <span class="math notranslate nohighlight">\(n\)</span> subintervalos de igual anchura <span class="math notranslate nohighlight">\(\Delta x\)</span>. A cada punto de la partición <span class="math notranslate nohighlight">\(x_k\)</span> le corresponde un punto <span class="math notranslate nohighlight">\(P_k(x_k, f(x_k))\)</span> sobre la curva. La suma de las longitudes de los segmentos rectilíneos que unen los puntos consecutivos <span class="math notranslate nohighlight">\(P_{k-1}P_k\)</span> ofrece una aproximación de la longitud del arco:</p>
+<figure class="align-center" id="id8">
+<a class="reference internal image-reference" href="../../../_images/Fig29-8.jpg"><img alt="Curvas desplazadas" src="../../../_images/Fig29-8.jpg" style="width: 300px; height: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 29-8</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="math notranslate nohighlight">
+\[L \approx \sum_{k=1}^{n} \overline{P_{k-1}P_k}\]</div>
+<p>Aplicando la fórmula de la distancia entre dos puntos:</p>
+<div class="math notranslate nohighlight">
+\[\overline{P_{k-1}P_k} = \sqrt{(x_k - x_{k-1})^2 + (f(x_k) - f(x_{k-1}))^2}\]</div>
+<p>Como <span class="math notranslate nohighlight">\(x_k - x_{k-1} = \Delta x\)</span>, y por el Teorema del Valor Medio existe un valor <span class="math notranslate nohighlight">\(x_k^* \in (x_{k-1}, x_k)\)</span> tal que <span class="math notranslate nohighlight">\(f(x_k) - f(x_{k-1}) = f'(x_k^*)\Delta x\)</span>, podemos reescribir la distancia del segmento como:</p>
+<div class="math notranslate nohighlight">
+\[\overline{P_{k-1}P_k} = \sqrt{(\Delta x)^2 + (f'(x_k^*)\Delta x)^2} = \sqrt{1 + (f'(x_k^*))^2} \, \Delta x\]</div>
+<p>Por consiguiente, la suma de aproximación toma la forma de una suma de Riemann:</p>
+<div class="math notranslate nohighlight">
+\[\sum_{k=1}^{n} \overline{P_{k-1}P_k} = \sum_{k=1}^{n} \sqrt{1 + (f'(x_k^*))^2} \, \Delta x\]</div>
+<p id="formula-de-la-longitud-de-arco">Tomando el límite cuando <span class="math notranslate nohighlight">\(n \to +\infty\)</span> (<span class="math notranslate nohighlight">\(\Delta x \to 0\)</span>), la suma converge exactamente a la integral definida que establece la <strong>fórmula de la longitud de arco</strong>:</p>
+<div class="math notranslate nohighlight">
+\[L = \int_{a}^{b} \sqrt{1 + (f'(x))^2} \, dx = \int_{a}^{b} \sqrt{1 + (y')^2} \, dx \quad \tag{29.2}\]</div>
+<p><em>Ejemplo 3:</em> Determinar la longitud de arco <span class="math notranslate nohighlight">\(L\)</span> de la curva <span class="math notranslate nohighlight">\(y = x^{3/2}\)</span> desde <span class="math notranslate nohighlight">\(x = 0\)</span> hasta <span class="math notranslate nohighlight">\(x = 5\)</span>.</p>
+<p>Derivando la función se obtiene <span class="math notranslate nohighlight">\(y' = \frac{3}{2} x^{1/2}\)</span>. Elevando al cuadrado: <span class="math notranslate nohighlight">\((y')^2 = \frac{9}{4} x\)</span>. Sustituyendo en la fórmula (29.2):</p>
+<div class="math notranslate nohighlight">
+\[L = \int_{0}^{5} \sqrt{1 + \frac{9}{4} x} \, dx\]</div>
+<p>Mediante la fórmula abreviada de integración o cambio de variable:</p>
+<div class="math notranslate nohighlight">
+\[L = \frac{4}{9} \int_{0}^{5} \left(1 + \frac{9}{4} x\right)^{1/2} \left(\frac{9}{4}\right) dx = \frac{4}{9} \left[ \frac{2}{3} \left(1 + \frac{9}{4} x\right)^{3/2} \right]_0^5 = \frac{8}{27} \left( \left(1 + \frac{45}{4}\right)^{3/2} - 1 \right) = \frac{8}{27} \left( \left(\frac{49}{4}\right)^{3/2} - 1 \right) = \frac{8}{27} \left( \frac{343}{8} - 1 \right) = \frac{335}{27}\]</div>
+</section>
+<section id="problemas-resueltos">
+<h3>Problemas resueltos<a class="headerlink" href="#problemas-resueltos" title="Link to this heading"></a></h3>
+<ol class="arabic">
+<li><p>Hallar el área delimitada por la parábola <span class="math notranslate nohighlight">\(x = 8 + 2y - y^2\)</span>, el eje <span class="math notranslate nohighlight">\(y\)</span>, y las rectas <span class="math notranslate nohighlight">\(y = -1\)</span> y <span class="math notranslate nohighlight">\(y = 3\)</span>:</p>
+<p>Completando el cuadrado para identificar la curva: <span class="math notranslate nohighlight">\(x = -(y^2 - 2y - 8) = -((y - 1)^2 - 9) = 9 - (y - 1)^2 = (4 - y)(2 + y)\)</span>. Su vértice es <span class="math notranslate nohighlight">\((9, 1)\)</span> y corta al eje <span class="math notranslate nohighlight">\(y\)</span> en <span class="math notranslate nohighlight">\(y = 4\)</span> y <span class="math notranslate nohighlight">\(y = -2\)</span>. Como la parábola es enteramente positiva en el intervalo de integración <span class="math notranslate nohighlight">\([-1, 3]\)</span>, integraremos respecto a <span class="math notranslate nohighlight">\(y\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[A = \int_{-1}^{3} (8 + 2y - y^2) \, dy = \left[ 8y + y^2 - \frac{1}{3} y^3 \right]_{-1}^{3}\]</div>
+<p>Evaluando en los límites de integración:</p>
+<div class="math notranslate nohighlight">
+\[= \left( 24 + 9 - 9 \right) - \left( -8 + 1 + \frac{1}{3} \right) = 24 - \left( -7 + \frac{1}{3} \right) = 24 + 7 - \frac{1}{3} = 31 - \frac{1}{3} = \frac{92}{3}\]</div>
+</li>
+<li><p>Hallar el área de la región comprendida entre las curvas <span class="math notranslate nohighlight">\(y = \operatorname{sen} x\)</span> e <span class="math notranslate nohighlight">\(y = \cos x\)</span> desde <span class="math notranslate nohighlight">\(x = 0\)</span> hasta <span class="math notranslate nohighlight">\(x = \pi/4\)</span>:</p>
+<p>Las curvas se intersecan en <span class="math notranslate nohighlight">\(x = \pi/4\)</span> (donde <span class="math notranslate nohighlight">\(\operatorname{sen}(\pi/4) = \cos(\pi/4) = \sqrt{2}/2\)</span>). En el intervalo <span class="math notranslate nohighlight">\(0 \le x \le \pi/4\)</span>, se cumple que <span class="math notranslate nohighlight">\(0 \le \operatorname{sen} x \le \cos x\)</span>, por lo que <span class="math notranslate nohighlight">\(y = \cos x\)</span> es la curva superior. Por la fórmula (29.1):</p>
+<div class="math notranslate nohighlight">
+\[A = \int_{0}^{\pi/4} (\cos x - \operatorname{sen} x) \, dx = \left[ \operatorname{sen} x + \cos x \right]_0^{\pi/4} = \left( \frac{\sqrt{2}}{2} + \frac{\sqrt{2}}{2} \right) - (0 + 1) = \sqrt{2} - 1\]</div>
+</li>
+</ol>
+</section>
+</section>
+<section id="ejercicios">
+<h2>Ejercicios<a class="headerlink" href="#ejercicios" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="Ejercicios/capitulo-e29.html#id1"><span class="std std-ref">Ejercicios capítulo 29</span></a></p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="capitulo-28.html" class="btn btn-neutral float-left" title="Capítulo 28 - Crecimiento y decrecimiento exponencial" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="capitulo-30.html" class="btn btn-neutral float-right" title="Capítulo 30 - Aplicaciones de integración II: Volumen" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Raul Vilchez.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

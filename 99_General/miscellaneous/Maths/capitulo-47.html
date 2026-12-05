@@ -1,0 +1,404 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capítulo 47 - Series de Taylor y Maclaurin &mdash; TecnicoSistemas (v2.2.0) 2.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=193045fc" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/simulation.png"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../../_static/js/theme.js?v=0e654b99"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Capítulo 48 - Derivadas parciales" href="capitulo-48.html" />
+    <link rel="prev" title="Capítulo 46 - Series de potencias" href="capitulo-46.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+  <div class="wy-side-nav-search" style="background: #2980B9">
+    <a href="https://raulvilchez.org/" class="icon icon-home" title="Técnico de Sistemas">TécnicoSistemas</a>
+
+    <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" />
+    </form>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/academico/index.html">Técnico Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/profesional/index.html">Sistema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/desarrollo/index.html">Development</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../01_Hardware/index.html">Índice de Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../02_Kernel/index.html">Kernel documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../03_Operating_Systems/index.html">Índice de Sistemas Operativos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../04_System_Administration/index.html">Índice de Administración de Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../05_Networking/index.html">Índice de Redes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../06_Software_and_Applications/index.html">Índice de Software, Aplicaciones y Supuestos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../07_Development/index.html">Índice de Desarrollo</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Unordered Topics</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../gitTrackNoStage.html">Tracking Untracked Files Without Staging Them</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gitSplitHunks.html">Splitting Files into Smaller Hunks for Staging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stagedLogs.html">Viewing the Log of Staged Changes in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stashedTask.html">Viewing Stashed Changes in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stashingFiles.html">Stashing Files Independently in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gitIssue.html">How to Open a GitHub Issue for LTP Kernel Headers Problem</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Herramientas de Graficación y Maths</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="index.html#calculo">Cálculo</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="capitulo-1.html">Capítulo 1 - Sistemas de coordenadas lineales. Valor absoluto. Desigualdades</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-2.html">Capítulo 2 - Sistemas de coordenadas rectangulares</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-3.html">Capítulo 3 - Rectas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-4.html">Capítulo 4 - Círculos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-5.html">Capítulo 5 - Ecuaciones y sus gráficas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-6.html">Capítulo 6 - Funciones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-7.html">Capítulo 7 - Límites</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-8.html">Capítulo 8 - Continuidad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-9.html">Capítulo 9 - La derivada</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-10.html">Capítulo 10 - Reglas para derivar funciones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-11.html">Capítulo 11 - Derivación implícita</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-12.html">Capítulo 12 - Rectas tangentes y normales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-13.html">Capítulo 13 - Teorema del valor medio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-14.html">Capítulo 14 - Valores máximos y mínimos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-15.html">Capítulo 15 - Dibujo de curvas. Concavidad. Simetría</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-16.html">Capítulo 16 - Repaso de Trigonometría</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-17.html">Capítulo 17 - Derivación de funciones trigonométricas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-18.html">Capítulo 18 - Funciones trigonométricas inversas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-19.html">Capítulo 19 - Movimiento rectilíneo y circular</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-20.html">Capítulo 20 - Razones o tasas de cambio relacionadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-21.html">Capítulo 21 - Diferenciales. Método de Newton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-22.html">Capítulo 22 - Antiderivadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-23.html">Capítulo 23 - La integral definida. Área bajo una curva</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-24.html">Capítulo 24 - Teorema fundamental del cálculo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-25.html">Capítulo 25 - El logaritmo natural</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-26.html">Capítulo 26 - Funciones exponenciales y logarítmicas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-27.html">Capítulo 27 - Regla de L’Hôpital</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-28.html">Capítulo 28 - Crecimiento y decrecimiento exponencial</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-29.html">Capítulo 29 - Área y longitud de arco</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-30.html">Capítulo 30 - Aplicaciones de integración II: Volumen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-31.html">Capítulo 31 - Técnicas de integración I: Integración por partes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-32.html">Capítulo 32 - Técnicas de integración II</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-33.html">Capítulo 33 - Técnicas de integración III: Fracciones parciales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-34.html">Capítulo 34 - Sustituciones misceláneas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-35.html">Capítulo 35 - Integrales impropias</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-36.html">Capítulo 36 - Área de una superficie de revolución</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-37.html">Capítulo 37 - Representación paramétrica de curvas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-38.html">Capítulo 38 - Curvatura</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-39.html">Capítulo 39 - Vectores en un plano</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-40.html">Capítulo 40 - Movimiento curvilíneo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-41.html">Capítulo 41 - Coordenadas polares</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-42.html">Capítulo 42 - Sucesiones infinitas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-43.html">Capítulo 43 - Series infinitas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-44.html">Capítulo 44 - Series con términos positivos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-45.html">Capítulo 45 - Series alternadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-46.html">Capítulo 46 - Series de potencias</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Capítulo 47 - Series de Taylor y Maclaurin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-48.html">Capítulo 48 - Derivadas parciales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-49.html">Capítulo 49 - Diferencial total y diferenciabilidad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-50.html">Capítulo 50 - Vectores en el espacio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-51.html">Capítulo 51 - Superficies y curvas en el espacio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-52.html">Capítulo 52 - Derivadas direccionales. Valores máximo y mínimo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-53.html">Capítulo 53 - Derivación e integración de vectores</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-54.html">Capítulo 54 - Integrales dobles e iteradas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-55.html">Capítulo 55 - Centroides y momentos de inercia de áreas planas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-56.html">Capítulo 56 - Integración doble aplicada al volumen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-57.html">Capítulo 57 - Integrales triples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-58.html">Capítulo 58 - Masas de densidad variable</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-59.html">Capítulo 59 - Ecuaciones diferenciales de primer y sefundo orden</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Ejercicios/index.html">Ejercicios</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simbolos.html">Símbolos matemáticos</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#contenidos-de-la-seccion">Contenidos de la Sección</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../aws-overview.html">AWS (Amazon Web Services)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mailDrafts.html">Saving Draft Emails with the <code class="docutils literal notranslate"><span class="pre">mail</span></code> Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mailCmds.html">Linux Mail Command Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pathTruncator.html">Integrating Path Truncation into Read the Docs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../regexNotation.html">REGEX notation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_diffCounter.html">How to Get a Resumed (Counter) Output Using <code class="docutils literal notranslate"><span class="pre">diff</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verticalS.html">Vertical Space in reStructuredText</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeToLog.html">What Happens When You Pipe a Build Process to <code class="docutils literal notranslate"><span class="pre">less</span></code>: Processor Impact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardening-timedate-summary.html">Network Debugging Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardening-timedate.html">Network Connectivity Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../keyboard_debug.html">Debugging Linux Keyboard Ctrl Key Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../commitTypes.html">Tipos de Commits Estándar</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../siglas.html">Siglas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../changelog.html">Release Notes &amp; Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">TecnicoSistemas (v2.2.0)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Unordered Topics</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Herramientas de Graficación y Maths</a></li>
+      <li class="breadcrumb-item active">Capítulo 47 - Series de Taylor y Maclaurin</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/99_General/miscellaneous/Maths/capitulo-47.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="capitulo-47-series-de-taylor-y-maclaurin">
+<h1>Capítulo 47 - Series de Taylor y Maclaurin<a class="headerlink" href="#capitulo-47-series-de-taylor-y-maclaurin" title="Link to this heading"></a></h1>
+<p><strong>Series de Taylor y Maclaurin. Fórmula de Taylor con resto</strong></p>
+<section id="series-de-taylor-y-de-maclaurin">
+<h2>Series de Taylor y de Maclaurin<a class="headerlink" href="#series-de-taylor-y-de-maclaurin" title="Link to this heading"></a></h2>
+<p>Considérese una función real <span class="math notranslate nohighlight">\(f\)</span> infinitamente derivable en un punto <span class="math notranslate nohighlight">\(x = c\)</span>, es decir, tal que existen todas sus derivadas sucesivas <span class="math notranslate nohighlight">\(f^{(n)}(c)\)</span> para cualquier número entero no negativo <span class="math notranslate nohighlight">\(n\)</span>. Se define la <strong>serie de Taylor</strong> de la función <span class="math notranslate nohighlight">\(f\)</span> centrada en <span class="math notranslate nohighlight">\(c\)</span> como la serie de potencias dada por:</p>
+<div class="math notranslate nohighlight">
+\[\sum_{n=0}^{+\infty} a_n(x - c)^n = a_0 + a_1(x - c) + a_2(x - c)^2 + \dots\]</div>
+<p>cuyos coeficientes vienen determinados por la fórmula:</p>
+<div class="math notranslate nohighlight">
+\[a_n = \frac{f^{(n)}(c)}{n!} \quad \text{para todo } n \ge 0\]</div>
+<p>donde por convención la derivada de orden cero <span class="math notranslate nohighlight">\(f^{(0)}\)</span> representa a la propia función <span class="math notranslate nohighlight">\(f\)</span>, de modo que el término independiente es <span class="math notranslate nohighlight">\(a_0 = f(c)\)</span> (recordando que <span class="math notranslate nohighlight">\(0! = 1\)</span>).</p>
+<p>En el caso particular en que el desarrollo se realiza alrededor del origen (<span class="math notranslate nohighlight">\(c = 0\)</span>), la serie resultante recibe la denominación específica de <strong>serie de Maclaurin</strong> para la función <span class="math notranslate nohighlight">\(f\)</span>, expresándose como:</p>
+<div class="math notranslate nohighlight">
+\[\sum_{n=0}^{+\infty} a_n x^n = a_0 + a_1 x + a_2 x^2 + \dots\]</div>
+<p>con coeficientes dados por:</p>
+<div class="math notranslate nohighlight">
+\[a_n = \frac{f^{(n)}(0)}{n!} \quad \text{para todo } n \ge 0\]</div>
+<p class="rubric">EJEMPLO 1: Serie de Maclaurin para la función seno.</p>
+<p>Considérese la función trigonométrica <span class="math notranslate nohighlight">\(f(x) = \operatorname{sen} x\)</span>. Calculando sus primeras derivadas sucesivas se obtiene:</p>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+f'(x) &amp;= \cos x \\
+f''(x) &amp;= -\operatorname{sen} x \\
+f'''(x) &amp;= -\cos x
+\end{aligned}\end{split}\]</div>
+</div></blockquote>
+<p>Evaluando estas derivadas sucesivas en el origen (<span class="math notranslate nohighlight">\(x = 0\)</span>), y sabiendo que <span class="math notranslate nohighlight">\(\operatorname{sen} 0 = 0\)</span> y <span class="math notranslate nohighlight">\(\cos 0 = 1\)</span>, se obtiene el ciclo de valores: <span class="math notranslate nohighlight">\(f^{(2k)}(0) = 0\)</span> para los índices pares, y <span class="math notranslate nohighlight">\(f^{(2k+1)}(0) = (-1)^k\)</span> para los índices impares. Por consiguiente, los coeficientes no nulos del desarrollo son <span class="math notranslate nohighlight">\(a_{2k+1} = \frac{(-1)^k}{(2k+1)!}\)</span>. En consecuencia, la serie de Maclaurin para la función seno viene dada por:</p>
+<div class="math notranslate nohighlight">
+\[\sum_{k=0}^{+\infty} \frac{(-1)^k}{(2k+1)!} x^{2k+1} = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \frac{x^7}{7!} + \dots\]</div>
+<p>Una aplicación rigurosa del criterio del cociente permite demostrar que esta serie es absolutamente convergente para todo número real <span class="math notranslate nohighlight">\(x\)</span>. No obstante, el hecho de que dicha serie converja hacia la función seno <span class="math notranslate nohighlight">\(\operatorname{sen} x\)</span> requiere una demostración analítica más profunda que se abordará en secciones posteriores.</p>
+<p class="rubric">EJEMPLO 2: Determinación de la serie de Maclaurin para una función racional.</p>
+<p>Considérese la función <span class="math notranslate nohighlight">\(f(x) = \frac{1}{1 - x}\)</span>. Evaluando sus derivadas sucesivas:</p>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+f'(x) &amp;= \frac{1}{(1 - x)^2}, &amp; f''(x) &amp;= \frac{2}{(1 - x)^3}, &amp; f'''(x) &amp;= \frac{3 \cdot 2}{(1 - x)^4} \\
+f^{(4)}(x) &amp;= \frac{4 \cdot 3 \cdot 2}{(1 - x)^5}, &amp; f^{(5)}(x) &amp;= \frac{5 \cdot 4 \cdot 3 \cdot 2}{(1 - x)^6}
+\end{aligned}\end{split}\]</div>
+<p>Observando el comportamiento general, se deduce que la <span class="math notranslate nohighlight">\(n\)</span>-ésima derivada evaluada en el origen es <span class="math notranslate nohighlight">\(f^{(n)}(0) = \frac{n!}{(1 - 0)^{n+1}} = n!\)</span>. Por tanto, los coeficientes de la serie son <span class="math notranslate nohighlight">\(a_n = \frac{f^{(n)}(0)}{n!} = \frac{n!}{n!} = 1\)</span> para todo número entero no negativo <span class="math notranslate nohighlight">\(n\)</span>. Así, la serie de Maclaurin asociada a esta función es:</p>
+<div class="math notranslate nohighlight">
+\[\sum_{n=0}^{+\infty} a_n x^n = \sum_{n=0}^{+\infty} x^n = 1 + x + x^2 + x^3 + \dots\]</div>
+<p>la cual coincide exactamente con la serie geométrica estudiada en capítulos anteriores, siendo estrictamente convergente para <span class="math notranslate nohighlight">\(|x| &lt; 1\)</span>.</p>
+</div></blockquote>
+<p><strong>Teorema 47.1.</strong> Supóngase que una función <span class="math notranslate nohighlight">\(f\)</span> puede expresarse como una serie de potencias centrada en <span class="math notranslate nohighlight">\(c\)</span>, es decir, <span class="math notranslate nohighlight">\(f(x) = \sum_{n=0}^{+\infty} b_n(x - c)^n\)</span> para todo punto <span class="math notranslate nohighlight">\(x\)</span> perteneciente a un cierto entorno abierto <span class="math notranslate nohighlight">\(|x - c| &lt; R\)</span> alrededor de <span class="math notranslate nohighlight">\(c\)</span>. Bajo estas condiciones, los coeficientes <span class="math notranslate nohighlight">\(b_n\)</span> de dicha serie coinciden necesariamente con los coeficientes de la serie de Taylor de la función; esto es, <span class="math notranslate nohighlight">\(b_n = \frac{f^{(n)}(c)}{n!}\)</span> para todo entero <span class="math notranslate nohighlight">\(n \ge 0\)</span>. Por tanto, cualquier representación de una función en serie de potencias en torno a un punto es, de manera unívoca, su respectiva serie de Taylor.</p>
+<p>Para justificar analíticamente este resultado, se parte de la hipótesis de que la función admite un desarrollo en serie de potencias convergente <span class="math notranslate nohighlight">\(f(x) = \sum_{n=0}^{+\infty} b_n(x - c)^n\)</span> en el intervalo <span class="math notranslate nohighlight">\(|x - c| &lt; R\)</span>. Al evaluar la función en el centro, se obtiene de forma inmediata <span class="math notranslate nohighlight">\(f(c) = b_0\)</span>. Aplicando el teorema de derivación término a término de series de potencias (Teorema 46.7) dentro del interior del intervalo de convergencia, se obtiene:</p>
+<div class="math notranslate nohighlight">
+\[f'(x) = \sum_{n=1}^{+\infty} n \, b_n (x - c)^{n-1} = b_1 + 2b_2(x - c) + 3b_3(x - c)^2 + \dots\]</div>
+<p>Evaluando esta primera derivada en el punto central <span class="math notranslate nohighlight">\(x = c\)</span>, se deduce que <span class="math notranslate nohighlight">\(f'(c) = b_1\)</span>. Iterando este procedimiento de derivación sucesiva:</p>
+<ul class="simple">
+<li><p>Derivando nuevamente, se obtiene la segunda derivada <span class="math notranslate nohighlight">\(f''(x) = \sum_{n=2}^{+\infty} n(n-1)b_n(x - c)^{n-2}\)</span>, evaluándose en <span class="math notranslate nohighlight">\(f''(c) = 2! \, b_2\)</span>, de donde <span class="math notranslate nohighlight">\(b_2 = \frac{f''(c)}{2!}\)</span>.</p></li>
+<li><p>Derivando otra vez, se alcanza la expresión <span class="math notranslate nohighlight">\(f'''(x) = \sum_{n=3}^{+\infty} n(n-1)(n-2)b_n(x - c)^{n-3}\)</span>, lo que implica <span class="math notranslate nohighlight">\(f'''(c) = 3! \, b_3\)</span>, y por consiguiente <span class="math notranslate nohighlight">\(b_3 = \frac{f'''(c)}{3!}\)</span>.</p></li>
+</ul>
+<p>Siguiendo por inducción completa, se establece la relación general para los coeficientes de la serie:</p>
+<div class="math notranslate nohighlight">
+\[b_n = \frac{f^{(n)}(c)}{n!} \quad \text{para todo } n \ge 0\]</div>
+<p>lo que demuestra formalmente que cualquier serie de potencias convergente que represente a una función coincide con su respectiva serie de Taylor.</p>
+<p class="rubric">EJEMPLO 3: Unicidad de la serie de Maclaurin del logaritmo.</p>
+<p>A partir de los resultados obtenidos previamente en el capítulo anterior, se conoce que para todo <span class="math notranslate nohighlight">\(|x| &lt; 1\)</span> se cumple la igualdad:</p>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[\ln(1 + x) = \sum_{n=1}^{+\infty} (-1)^{n-1} \frac{x^n}{n}\]</div>
+<p>En virtud del Teorema 47.1, esta serie de potencias debe constituir necesariamente la serie de Maclaurin para la función <span class="math notranslate nohighlight">\(\ln(1 + x)\)</span>, lo que evita el laborioso procedimiento de calcular directamente sus derivadas sucesivas en el origen mediante la definición formal.</p>
+</div></blockquote>
+<p class="rubric">EJEMPLO 4: Cálculo de derivadas de orden superior mediante series.</p>
+<p>Dada la función racional <span class="math notranslate nohighlight">\(f(x) = \frac{1}{1 - x}\)</span>, se desea determinar el valor de su cuadragésima séptima derivada evaluada en el origen, <span class="math notranslate nohighlight">\(f^{(47)}(0)\)</span>.</p>
+<blockquote>
+<div><p>Puesto que se sabe que <span class="math notranslate nohighlight">\(\frac{1}{1 - x} = \sum_{n=0}^{+\infty} x^n\)</span> para <span class="math notranslate nohighlight">\(|x| &lt; 1\)</span>, el Teorema 47.1 garantiza que el coeficiente general de <span class="math notranslate nohighlight">\(x^n\)</span> (que en este desarrollo es igual a <span class="math notranslate nohighlight">\(1\)</span> para todo <span class="math notranslate nohighlight">\(n\)</span>) debe coincidir con <span class="math notranslate nohighlight">\(\frac{f^{(n)}(0)}{n!}\)</span>. Particularizando para el índice <span class="math notranslate nohighlight">\(n = 47\)</span>, se establece la ecuación:</p>
+<div class="math notranslate nohighlight">
+\[1 = \frac{f^{(47)}(0)}{47!}\]</div>
+<p>de donde se despeja de manera inmediata que <span class="math notranslate nohighlight">\(f^{(47)}(0) = 47!\)</span>.</p>
+</div></blockquote>
+</section>
+<section id="formula-de-taylor-con-resto">
+<h2>Fórmula de Taylor con resto<a class="headerlink" href="#formula-de-taylor-con-resto" title="Link to this heading"></a></h2>
+<p><strong>Teorema 47.2 (Fórmula de Taylor con término complementario de Lagrange).</strong> Sea <span class="math notranslate nohighlight">\(f\)</span> una función real tal que su derivada de orden <span class="math notranslate nohighlight">\((n + 1)\)</span>, denotada por <span class="math notranslate nohighlight">\(f^{(n+1)}\)</span>, existe en todo punto de un intervalo abierto <span class="math notranslate nohighlight">\((\alpha, \beta)\)</span>. Supóngase asimismo que tanto el centro <span class="math notranslate nohighlight">\(c\)</span> como el punto <span class="math notranslate nohighlight">\(x\)</span> pertenecen a dicho intervalo <span class="math notranslate nohighlight">\((\alpha, \beta)\)</span>. Entonces, existe al menos un punto intermedio <span class="math notranslate nohighlight">\(x^*\)</span> comprendido estrictamente entre <span class="math notranslate nohighlight">\(c\)</span> y <span class="math notranslate nohighlight">\(x\)</span> tal que se verifica la identidad:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+f(x) &amp;= f(c) + f'(c)(x - c) + \frac{f''(c)}{2!}(x - c)^2 + \dots + \frac{f^{(n)}(c)}{n!}(x - c)^n + \frac{f^{(n+1)}(x^*)}{(n + 1)!}(x - c)^{n+1} \\
+&amp;= \sum_{k=0}^{n} \frac{f^{(k)}(c)}{k!}(x - c)^k + R_n(x)
+\end{aligned}\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{47.1}\]</div>
+<p>En esta descomposición, la expresión</p>
+<div class="math notranslate nohighlight">
+\[R_n(x) = \frac{f^{(n+1)}(x^*)}{(n + 1)!}(x - c)^{n+1}\]</div>
+<p>recibe el nombre de <strong>término restante</strong> (resto de Lagrange) o <strong>error</strong> cometido al aproximar la función <span class="math notranslate nohighlight">\(f(x)\)</span> mediante su polinomio de Taylor de grado <span class="math notranslate nohighlight">\(n\)</span>. Este resultado constituye una generalización directa del teorema del valor medio de orden superior (Teorema 13.6).</p>
+<section id="aplicaciones-de-la-formula-de-taylor-con-resto">
+<h3>Aplicaciones de la fórmula de Taylor con resto<a class="headerlink" href="#aplicaciones-de-la-formula-de-taylor-con-resto" title="Link to this heading"></a></h3>
+<p><strong>(I) Representación exacta de funciones mediante su serie de Taylor demostrando que :math:`lim_{n to +infty} R_n(x) = 0`.</strong></p>
+<p>Despejando el término complementario en la fórmula de Taylor, se expresa el error de aproximación como la diferencia entre la función y la <span class="math notranslate nohighlight">\(n\)</span>-ésima suma parcial de su serie:</p>
+<div class="math notranslate nohighlight">
+\[R_n(x) = f(x) - \sum_{k=0}^{n} \frac{f^{(k)}(c)}{k!}(x - c)^k\]</div>
+<p>Si se logra demostrar que el límite de dicho resto tiende a cero cuando <span class="math notranslate nohighlight">\(n \to +\infty\)</span>, es decir, <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} R_n(x) = 0\)</span>, entonces se deduce que:</p>
+<div class="math notranslate nohighlight">
+\[f(x) = \lim_{n \to +\infty} \sum_{k=0}^{n} \frac{f^{(k)}(c)}{k!}(x - c)^k = \sum_{k=0}^{+\infty} \frac{f^{(k)}(c)}{k!}(x - c)^k\]</div>
+<p>lo cual garantiza que la función <span class="math notranslate nohighlight">\(f(x)\)</span> es exactamente igual a la suma de su serie de Taylor en dicho punto.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Límite notable auxiliar:</strong> En la acotación del resto de Lagrange resulta de gran utilidad recordar que <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} \frac{d^n}{n!} = 0\)</span> para cualquier constante real <span class="math notranslate nohighlight">\(d\)</span>. Esta propiedad se desprende inmediatamente de que la serie exponencial <span class="math notranslate nohighlight">\(\sum_{n=0}^{+\infty} \frac{x^n}{n!}\)</span> converge para todo número real <span class="math notranslate nohighlight">\(x\)</span>, lo que exige por condición necesaria de convergencia (Teorema 43.5) que su término general tienda a cero cuando <span class="math notranslate nohighlight">\(n \to +\infty\)</span>.</p>
+</div>
+<p class="rubric">EJEMPLO 5: Validación de la representación en serie de Maclaurin para la función seno.</p>
+<p>Se demuestra formalmente que la función <span class="math notranslate nohighlight">\(f(x) = \operatorname{sen} x\)</span> coincide con la suma de su serie de Maclaurin para todo número real <span class="math notranslate nohighlight">\(x\)</span>.</p>
+<blockquote>
+<div><p>Al derivar sucesivamente <span class="math notranslate nohighlight">\(f(x) = \operatorname{sen} x\)</span>, cualquier derivada de orden arbitrario <span class="math notranslate nohighlight">\(f^{(k)}(x)\)</span> adopta necesariamente una de las cuatro expresiones trigonométricas cíclicas: <span class="math notranslate nohighlight">\(\operatorname{sen} x\)</span>, <span class="math notranslate nohighlight">\(\cos x\)</span>, <span class="math notranslate nohighlight">\(-\operatorname{sen} x\)</span> o <span class="math notranslate nohighlight">\(-\cos x\)</span>. Dado que tanto la función seno como la función coseno están acotadas en valor absoluto por la unidad en toda la recta real, se cumple la desigualdad uniforme <span class="math notranslate nohighlight">\(|f^{(k)}(x)| \le 1\)</span> para todo <span class="math notranslate nohighlight">\(k \ge 0\)</span> y todo <span class="math notranslate nohighlight">\(x \in \mathbb{R}\)</span>.</p>
+<p>Aplicando esta acotación sobre la expresión general del término complementario de Lagrange centrada en <span class="math notranslate nohighlight">\(c\)</span> (particularizando posteriormente en <span class="math notranslate nohighlight">\(c = 0\)</span>), se acota la magnitud del resto de orden <span class="math notranslate nohighlight">\(n\)</span> como:</p>
+<div class="math notranslate nohighlight">
+\[|R_n(x)| = \left| \frac{f^{(n+1)}(x^*)}{(n + 1)!} (x - c)^{n+1} \right| \le \frac{|(x - c)^{n+1}|}{(n + 1)!}\]</div>
+<p>En virtud del límite notable auxiliar establecido anteriormente (según el cual el crecimiento factorial del denominador domina sobre cualquier potencia exponencial fija en el numerador), se verifica que para cualquier valor real fijo de <span class="math notranslate nohighlight">\(x\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\lim_{n \to +\infty} \frac{|(x - c)^{n+1}|}{(n + 1)!} = 0\]</div>
+<p>Por el criterio de compresión (teorema del emparedado), se concluye que <span class="math notranslate nohighlight">\(\lim_{n \to +\infty} R_n(x) = 0\)</span> para todo <span class="math notranslate nohighlight">\(x \in (-\infty, +\infty)\)</span>. En consecuencia, evaluando en el origen (<span class="math notranslate nohighlight">\(c = 0\)</span>), queda rigurosamente demostrada la identidad analítica válida en toda la recta real:</p>
+<div class="math notranslate nohighlight">
+\[\operatorname{sen} x = \sum_{k=0}^{+\infty} \frac{(-1)^k}{(2k + 1)!} x^{2k+1} = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \frac{x^7}{7!} + \dots \tag{47.2}\]</div>
+</div></blockquote>
+<p><strong>(II) Cálculo aproximado de valores funcionales o integrales definidas mediante acotación del residuo.</strong></p>
+<p>La segunda aplicación fundamental de la fórmula de Taylor consiste en emplear una cota superior sobre el término complementario <span class="math notranslate nohighlight">\(R_n(x)\)</span> para garantizar la precisión deseada (es decir, controlar el margen de error máximo) cuando se aproxima el valor exacto de una serie infinita o de una función trascendente mediante una suma parcial finita de grado <span class="math notranslate nohighlight">\(n\)</span>.</p>
+<p class="rubric">EJEMPLO 6: Aproximación numérica de la constante <span class="math notranslate nohighlight">\(e\)</span> con precisión prefijada.</p>
+<p>Se requiere calcular el valor del número irracional <span class="math notranslate nohighlight">\(e\)</span> con una exactitud de cuatro cifras decimales redondeadas, lo cual exige garantizar que la magnitud del error cometido sea estrictamente inferior a <span class="math notranslate nohighlight">\(0.00005\)</span> (media unidad del quinto orden decimal).</p>
+<blockquote>
+<div><p><strong>Paso 1: Acotación preliminar de :math:`e`.</strong> Antes de aplicar la fórmula del resto, conviene establecer una cota superior elemental para el propio número <span class="math notranslate nohighlight">\(e\)</span>. Partiendo del desarrollo en serie exponencial <span class="math notranslate nohighlight">\(e^x = \sum_{n=0}^{+\infty} \frac{x^n}{n!}\)</span> evaluado en <span class="math notranslate nohighlight">\(x = 1\)</span>, y acotando cada factorial <span class="math notranslate nohighlight">\(n! \ge 2^{n-1}\)</span> para <span class="math notranslate nohighlight">\(n \ge 2\)</span> mediante comparación directa con una serie geométrica convergente de razón <span class="math notranslate nohighlight">\(r = \frac{1}{2}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+e = e^1 = \sum_{n=0}^{+\infty} \frac{1}{n!} &amp;= 1 + 1 + \frac{1}{2!} + \frac{1}{3!} + \frac{1}{4!} + \frac{1}{5!} + \dots \\
+&amp;&lt; 1 + 1 + \frac{1}{2} + \frac{1}{2^2} + \frac{1}{2^3} + \frac{1}{2^4} + \dots \\
+&amp;= 1 + \sum_{n=0}^{+\infty} \frac{1}{2^n} = 1 + \frac{1}{1 - (1/2)} = 1 + 2 = 3
+\end{aligned}\end{split}\]</div>
+<p>De este modo queda demostrado de manera elemental que <span class="math notranslate nohighlight">\(e &lt; 3\)</span>.</p>
+<p><strong>Paso 2: Determinación del orden :math:`n` mediante el resto de Lagrange.</strong> Considerando la función exponencial <span class="math notranslate nohighlight">\(f(x) = e^x\)</span> centrada en <span class="math notranslate nohighlight">\(c = 0\)</span> y evaluada en <span class="math notranslate nohighlight">\(x = 1\)</span>, se busca determinar el menor entero positivo <span class="math notranslate nohighlight">\(n\)</span> tal que el residuo cumpla <span class="math notranslate nohighlight">\(R_n(1) &lt; 0.00005\)</span>. De acuerdo con la fórmula de Taylor con resto en <span class="math notranslate nohighlight">\(x = 1\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[|R_n(1)| = \left| \frac{f^{(n+1)}(x^*)}{(n + 1)!} \right| \quad \text{para algún punto intermedio } 0 &lt; x^* &lt; 1\]</div>
+<p>Dado que toda derivada sucesiva de la función exponencial reproduce la misma función (<span class="math notranslate nohighlight">\(D_x(e^x) = e^x \implies f^{(n+1)}(x^*) = e^{x^*}\)</span>) y atendiendo a que <span class="math notranslate nohighlight">\(e^x\)</span> es estrictamente creciente en toda la recta real, la condición <span class="math notranslate nohighlight">\(0 &lt; x^* &lt; 1\)</span> implica la cadena de desigualdades <span class="math notranslate nohighlight">\(1 = e^0 &lt; e^{x^*} &lt; e^1 = e &lt; 3\)</span>. Sustituyendo esta cota superior en la expresión del residuo, se obtiene:</p>
+<div class="math notranslate nohighlight">
+\[|R_n(1)| &lt; \frac{3}{(n + 1)!}\]</div>
+<p>Para asegurar que el error de truncamiento sea estrictamente menor que <span class="math notranslate nohighlight">\(0.00005\)</span>, resulta suficiente imponer la desigualdad:</p>
+<div class="math notranslate nohighlight">
+\[\frac{3}{(n + 1)!} \le 0.00005 \iff \frac{1}{(n + 1)!} \le \frac{1}{60\,000} \iff 60\,000 \le (n + 1)!\]</div>
+<p>Evaluando los valores factoriales sucesivos mediante ensayo y error sistemático:</p>
+<ul class="simple">
+<li><p>Para <span class="math notranslate nohighlight">\(n = 7\)</span>: <span class="math notranslate nohighlight">\((7 + 1)! = 8! = 40\,320 &lt; 60\,000\)</span> (insuficiente).</p></li>
+<li><p>Para <span class="math notranslate nohighlight">\(n = 8\)</span>: <span class="math notranslate nohighlight">\((8 + 1)! = 9! = 362\,880 \ge 60\,000\)</span> (satisface la cota).</p></li>
+</ul>
+<p>En consecuencia, la desigualdad se cumple para todo entero <span class="math notranslate nohighlight">\(n \ge 8\)</span>. Utilizando la octava suma parcial de la serie de Maclaurin, se obtiene la aproximación buscada con cuatro cifras decimales exactas:</p>
+<div class="math notranslate nohighlight">
+\[e \approx \sum_{k=0}^{8} \frac{1}{k!} = 1 + 1 + \frac{1}{2!} + \frac{1}{3!} + \frac{1}{4!} + \frac{1}{5!} + \frac{1}{6!} + \frac{1}{7!} + \frac{1}{8!} \approx 2.7183\]</div>
+</div></blockquote>
+<p><strong>Teorema 47.3 (La serie binomial).</strong> Asumiendo que <span class="math notranslate nohighlight">\(r \neq 0\)</span>, el desarrollo en serie de potencias correspondiente a la función <span class="math notranslate nohighlight">\((1 + x)^r\)</span> viene dado por la expresión:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+(1 + x)^r &amp;= 1 + \sum_{n=1}^{+\infty} \frac{r(r - 1)(r - 2) \dots (r - n + 1)}{n!} x^n \\
+&amp;= 1 + rx + \frac{r(r - 1)}{2!} x^2 + \frac{r(r - 1)(r - 2)}{3!} x^3 + \dots \quad \text{para } |x| &lt; 1
+\end{aligned}\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{47.3}\]</div>
+<p>Aplicando el criterio del cociente a la serie dada para estudiar su radio de convergencia:</p>
+<div class="math notranslate nohighlight">
+\[\left| \frac{s_{n+1}}{s_n} \right| = \left| \frac{r(r - 1)(r - 2) \dots (r - n) x^{n+1}}{(n + 1)!} \Bigg/ \frac{r(r - 1)(r - 2) \dots (r - n + 1) x^n}{n!} \right| = \left| \frac{r - n}{n + 1} \right| |x|\]</div>
+<p>Tomando el límite cuando <span class="math notranslate nohighlight">\(n \to +\infty\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\lim_{n \to +\infty} \left| \frac{s_{n+1}}{s_n} \right| = \lim_{n \to +\infty} \left| \frac{r - n}{n + 1} \right| |x| = |x|\]</div>
+<p>Por consiguiente, la serie converge de manera absoluta para <span class="math notranslate nohighlight">\(|x| &lt; 1\)</span>. Para obtener una representación formal de que esta serie es igual a <span class="math notranslate nohighlight">\((1 + x)^r\)</span>, consúltense textos avanzados de análisis. Se advierte asimismo que si <span class="math notranslate nohighlight">\(r\)</span> es un número entero positivo <span class="math notranslate nohighlight">\(k\)</span>, los coeficientes de <span class="math notranslate nohighlight">\(x^n\)</span> se anulan para todo índice <span class="math notranslate nohighlight">\(n &gt; k\)</span>, reduciéndose la serie infinita al desarrollo clásico de la fórmula binomial de Newton:</p>
+<div class="math notranslate nohighlight">
+\[(1 + x)^k = \sum_{n=0}^{k} \binom{k}{n} x^n = \sum_{n=0}^{k} \frac{k!}{n!(k - n)!} x^n\]</div>
+<p class="rubric">EJEMPLO 7:</p>
+<ul>
+<li><p><strong>Ejemplo 7 (Redefinición de la raíz cuadrada como serie binomial):</strong> Considérese la función irracional <span class="math notranslate nohighlight">\(f(x) = \sqrt{1 + x}\)</span> como un caso particular de la serie binomial tomando <span class="math notranslate nohighlight">\(r = \frac{1}{2}\)</span>. Sustituyendo este valor en la fórmula general:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\sqrt{1 + x} &amp;= 1 + \frac{1}{2}x + \frac{(1/2)(1/2 - 1)}{2!} x^2 + \frac{(1/2)(1/2 - 1)(1/2 - 2)}{3!} x^3 + \dots \\
+&amp;= 1 + \frac{1}{2}x - \frac{1}{8}x^2 + \frac{1}{16}x^3 - \frac{5}{128}x^4 + \dots \quad \text{para } |x| &lt; 1
+\end{aligned}\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{47.4}\]</div>
+</li>
+<li><p><strong>Ejemplo 8 (Desarrollo en serie de potencias para :math:`frac{1}{sqrt{1 - x}}`):</strong> Se busca una extensión en serie de potencias centrada en el origen para la función <span class="math notranslate nohighlight">\(\frac{1}{\sqrt{1 - x}} = (1 - x)^{-1/2}\)</span>. Tomando el parámetro <span class="math notranslate nohighlight">\(r = -\frac{1}{2}\)</span> y sustituyendo la variable <span class="math notranslate nohighlight">\(x\)</span> por <span class="math notranslate nohighlight">\(-x\)</span> en la fórmula binomial:</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\frac{1}{\sqrt{1 - x}} &amp;= 1 + \left(-\frac{1}{2}\right)(-x) + \frac{(-1/2)(-1/2 - 1)}{2!} (-x)^2 \\
+&amp;\quad + \frac{(-1/2)(-1/2 - 1)(-1/2 - 2)}{3!} (-x)^3 + \dots \\
+&amp;= 1 + \frac{1}{2}x + \frac{1 \cdot 3}{2 \cdot 4}x^2 + \frac{1 \cdot 3 \cdot 5}{2 \cdot 4 \cdot 6}x^3 + \dots \\
+&amp;\quad + \sum_{n=1}^{+\infty} \frac{1 \cdot 3 \cdot 5 \dots (2n - 1)}{2^n n!} x^n \quad \text{para } |x| &lt; 1
+\end{aligned}\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{47.5}\]</div>
+<p><strong>Teorema 47.4 (Multiplicación de series de potencias).</strong> Si <span class="math notranslate nohighlight">\(f(x) = \sum_{n=0}^{+\infty} a_n x^n\)</span> para <span class="math notranslate nohighlight">\(|x| &lt; R_1\)</span> y <span class="math notranslate nohighlight">\(g(x) = \sum_{n=0}^{+\infty} b_n x^n\)</span> para <span class="math notranslate nohighlight">\(|x| &lt; R_2\)</span>, entonces el producto de ambas funciones puede expresarse como otra serie de potencias <span class="math notranslate nohighlight">\(f(x)g(x) = \sum_{n=0}^{+\infty} c_n x^n\)</span> válida en el intervalo <span class="math notranslate nohighlight">\(|x| &lt; \min(R_1, R_2)\)</span>, cuyos coeficientes <span class="math notranslate nohighlight">\(c_n\)</span> se obtienen mediante el producto de Cauchy:</p>
+<div class="math notranslate nohighlight">
+\[c_n = \sum_{k=0}^{n} a_k b_{n-k}\]</div>
+<p>Para una demostración formal de este resultado, se remite al lector a tratados de análisis matemático avanzados. El Teorema 47.4 garantiza rigurosamente que, si dos funciones <span class="math notranslate nohighlight">\(f\)</span> y <span class="math notranslate nohighlight">\(g\)</span> admiten extensiones en serie de potencias convergentes alrededor del origen, su producto analítico posee asimismo una representación en serie de potencias cuyos coeficientes se determinan mediante el producto de Cauchy.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="capitulo-46.html" class="btn btn-neutral float-left" title="Capítulo 46 - Series de potencias" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="capitulo-48.html" class="btn btn-neutral float-right" title="Capítulo 48 - Derivadas parciales" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Raul Vilchez.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

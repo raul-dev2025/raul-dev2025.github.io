@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Redes &mdash; TecnicoSistemas (v2.1.99) 2.1.99 documentation</title>
+  <title>Redes &mdash; TecnicoSistemas (v2.2.0) 2.2.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
@@ -53,6 +53,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../04_System_Administration/index.html">Índice de Administración de Sistemas</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">Índice de Redes</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../index.html#networking">Networking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../index.html#infraestructura-de-red">Infraestructura de Red</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html#redes-lan">Redes LAN</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="dispositivosDeRed.html">Patchpanel</a></li>
 <li class="toctree-l3"><a class="reference internal" href="dispositivosDeRed.html#switch">Switch</a></li>
@@ -100,7 +101,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../../index.html">TecnicoSistemas (v2.1.99)</a>
+          <a href="../../index.html">TecnicoSistemas (v2.2.0)</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -120,10 +121,36 @@
            <div itemprop="articleBody">
              
   <section id="redes">
-<h1>Redes<a class="headerlink" href="#redes" title="Link to this heading"></a></h1>
+<h1><a class="toc-backref" href="#id5" role="doc-backlink">Redes</a><a class="headerlink" href="#redes" title="Link to this heading"></a></h1>
+<nav class="contents" id="tabla-de-contenido">
+<p class="topic-title">Tabla de Contenido</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#redes" id="id5">Redes</a></p>
+<ul>
+<li><p><a class="reference internal" href="#clasificacion" id="id6">Clasificación</a></p></li>
+<li><p><a class="reference internal" href="#caracteristicas" id="id7">Características</a></p></li>
+<li><p><a class="reference internal" href="#modos-de-comunicacion" id="id8">Modos de Comunicación</a></p></li>
+<li><p><a class="reference internal" href="#arquitectura-de-red" id="id9">Arquitectura de Red</a></p></li>
+<li><p><a class="reference internal" href="#protocolos" id="id10">Protocolos</a></p></li>
+<li><p><a class="reference internal" href="#numeros-de-ips" id="id11">Números de IPs</a></p></li>
+<li><p><a class="reference internal" href="#mascara-de-subred" id="id12">Máscara de subred</a></p></li>
+<li><p><a class="reference internal" href="#notacion-cidr-y-notacion-de-mascara-de-subred" id="id13">notación CIDR y notación de máscara de subred</a></p></li>
+<li><p><a class="reference internal" href="#netbios" id="id14">Netbios</a></p></li>
+<li><p><a class="reference internal" href="#samba" id="id15">Samba</a></p></li>
+<li><p><a class="reference internal" href="#appeltalk" id="id16">Appeltalk</a></p></li>
+<li><p><a class="reference internal" href="#comites-de-estandardizacion" id="id17">Comités de estandardización</a></p></li>
+<li><p><a class="reference internal" href="#ethernet" id="id18">Ethernet</a></p></li>
+<li><p><a class="reference internal" href="#fddi" id="id19">FDDI</a></p></li>
+<li><p><a class="reference internal" href="#trama-ethernet" id="id20">Trama Ethernet</a></p></li>
+<li><p><a class="reference internal" href="#modelo-tcp-ip" id="id21">Modelo TCP/IP</a></p></li>
+<li><p><a class="reference internal" href="#modelo-osi" id="id22">modelo OSI</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
 <p>Podría definirse como un conjunto de dispositivos interconectados entre sí; un mecanismo que permite la comunicación entre dos o más computadoras.</p>
 <section id="clasificacion">
-<h2>Clasificación<a class="headerlink" href="#clasificacion" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Clasificación</a><a class="headerlink" href="#clasificacion" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p>LAN (Local Area Network)</p></li>
 <li><p>MAN (Metropolitan Area Network)</p></li>
@@ -132,7 +159,7 @@
 </ul>
 </section>
 <section id="caracteristicas">
-<h2>Características<a class="headerlink" href="#caracteristicas" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Características</a><a class="headerlink" href="#caracteristicas" title="Link to this heading"></a></h2>
 <ul>
 <li><p><strong>Terminales</strong>: son los equipos que se comunican entre si; ordenadores, teléfonos, etc.</p></li>
 <li><p><strong>Dispositivos</strong>: son el conjunto de elementos físicos que facilitan la comunicación entre el dispositivo emisor y receptor.</p>
@@ -148,7 +175,7 @@
 </ul>
 </section>
 <section id="modos-de-comunicacion">
-<h2>Modos de Comunicación<a class="headerlink" href="#modos-de-comunicacion" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">Modos de Comunicación</a><a class="headerlink" href="#modos-de-comunicacion" title="Link to this heading"></a></h2>
 <p>El modo de comunicación define la direccionalidad del flujo de datos entre dos dispositivos.</p>
 <ul class="simple">
 <li><p><strong>Simplex</strong>: La comunicación es unidireccional. Un dispositivo transmite y el otro solo recibe. Un ejemplo es una emisora de radio.</p></li>
@@ -157,7 +184,7 @@
 </ul>
 </section>
 <section id="arquitectura-de-red">
-<h2>Arquitectura de Red<a class="headerlink" href="#arquitectura-de-red" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">Arquitectura de Red</a><a class="headerlink" href="#arquitectura-de-red" title="Link to this heading"></a></h2>
 <p>La arquitectura de red se refiere al diseño de una red de comunicaciones. Es un marco que define cómo se organizan los componentes físicos y lógicos de la red, sus principios operativos y los servicios que ofrece.</p>
 <p>Existen dos modelos principales de arquitectura de red:</p>
 <ul class="simple">
@@ -231,7 +258,7 @@ del cable principal detiene la red.</p></td>
 </section>
 </section>
 <section id="protocolos">
-<h2>Protocolos<a class="headerlink" href="#protocolos" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">Protocolos</a><a class="headerlink" href="#protocolos" title="Link to this heading"></a></h2>
 <p>Son un conjunto de normas o reglas, utilizadas para coordinar el funcionamiento de los distintos componentes que conforman la red.</p>
 <ul class="simple">
 <li><p><strong>Encaminamiento</strong>: se encarga de determinar la mejor ruta por la que circulará la información.</p></li>
@@ -248,7 +275,7 @@ del cable principal detiene la red.</p></td>
 </ul>
 </section>
 <section id="numeros-de-ips">
-<h2>Números de IPs<a class="headerlink" href="#numeros-de-ips" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">Números de IPs</a><a class="headerlink" href="#numeros-de-ips" title="Link to this heading"></a></h2>
 <p>Las IPs se identifican en octetos, cada octeto contiene 8 bits.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="m">2</span>^8<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">256</span>
 <span class="linenos">2</span>x.x.x.x
@@ -257,7 +284,7 @@ del cable principal detiene la red.</p></td>
 </div>
 </section>
 <section id="mascara-de-subred">
-<h2>Máscara de subred<a class="headerlink" href="#mascara-de-subred" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">Máscara de subred</a><a class="headerlink" href="#mascara-de-subred" title="Link to this heading"></a></h2>
 <p>La máscara de subred es un conjunto de bits que se utiliza para identificar la porción de red y la porción de host en una dirección IP, permitiendo la creación de subredes dentro de una red más grande.</p>
 <p>Por ejemplo, con una máscara <cite>255.255.255.0</cite>, los primeros tres octetos (24 bits) se usan para identificar la red, mientras que el último octeto (8 bits) se usa para identificar a los equipos (hosts) dentro de esa red.</p>
 <p>Para limitar el número de máquinas configurables en una red, puedes ajustar la máscara de subred. La máscara determina cuántas direcciones IP están disponibles para los hosts.</p>
@@ -279,7 +306,7 @@ Resumen:
 Ajusta la máscara de subred para limitar el número de máquinas configurables en la red.</p>
 </section>
 <section id="notacion-cidr-y-notacion-de-mascara-de-subred">
-<h2>notación CIDR y notación de máscara de subred<a class="headerlink" href="#notacion-cidr-y-notacion-de-mascara-de-subred" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">notación CIDR y notación de máscara de subred</a><a class="headerlink" href="#notacion-cidr-y-notacion-de-mascara-de-subred" title="Link to this heading"></a></h2>
 <p>La notación de máscara de subred y la notación CIDR son dos formas diferentes de representar la cantidad de direcciones de host disponibles en una subred.</p>
 <p>La notación de máscara de subred es una forma más tradicional de representar una subred. En esta notación, la máscara de subred se expresa como un número de cuatro octetos en formato de punto decimal (por ejemplo, 255.255.255.0). Los bits de la máscara que son ‘1’ representan la porción de la red, y los bits que son ‘0’ representan la porción del host.</p>
 <p>Por ejemplo, la máscara de subred 255.255.255.0 indica que los primeros tres octetos de la dirección IP son parte de la subred, mientras que el último octeto representa las direcciones de host. Esto significa que hay 254 direcciones de host disponibles en esta subred (2⁸ - 2, restando la dirección de red y la de broadcast).</p>
@@ -288,20 +315,20 @@ Ajusta la máscara de subred para limitar el número de máquinas configurables 
 <p>En resumen, tanto la notación de máscara de subred como la notación CIDR se utilizan para representar la cantidad de direcciones de host disponibles en una subred. La notación de máscara de subred es más tradicional y utiliza un número de cuatro octetos en formato de punto decimal, mientras que la notación CIDR es más concisa y utiliza un número y una barra para representar la cantidad de bits de la dirección IP que son parte de la subred.</p>
 </section>
 <section id="netbios">
-<h2>Netbios<a class="headerlink" href="#netbios" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">Netbios</a><a class="headerlink" href="#netbios" title="Link to this heading"></a></h2>
 <p>NETBIOS (Network Basic Input/Output System) es un protocolo de red utilizado en sistemas Windows para facilitar la comunicación entre dispositivos en una red local. Proporciona una forma de identificar y comunicarse con otros dispositivos en la red, como computadoras, impresoras, servidores y dispositivos de red.</p>
 <p>NETBIOS se utiliza principalmente para proporcionar servicios básicos de red, como el nombre de host, el nombre de usuario y la contraseña, la autenticación, el registro de nombres y la comunicación de datos. Permite a los usuarios acceder a recursos en la red, como archivos, impresoras y servicios de red, utilizando nombres de host y nombres de red.</p>
 <p>Aunque NETBIOS es ampliamente utilizado en redes locales, también se utiliza en redes virtuales y en la comunicación entre dispositivos remotos a través de Internet. Sin embargo, en la actualidad, se recomienda el uso de protocolos más seguros y eficientes, como SMB (Server Message Block), que es una evolución de NETBIOS.</p>
 </section>
 <section id="samba">
-<h2>Samba<a class="headerlink" href="#samba" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">Samba</a><a class="headerlink" href="#samba" title="Link to this heading"></a></h2>
 <p>Samba es un software de código abierto que implementa el protocolo SMB (Server Message Block), que es una evolución de NETBIOS. SMB es un protocolo de red utilizado para proporcionar servicios básicos de red, como el acceso a archivos, impresoras y servicios de red.</p>
 <p>Samba permite a los sistemas operativos basados en Unix, como Linux y macOS, compartir recursos con sistemas operativos Windows. Proporciona una forma de compartir archivos y impresoras entre diferentes sistemas operativos y facilita la integración de equipos de diferentes plataformas en una red.</p>
 <p>Con Samba, los usuarios pueden acceder a recursos compartidos en una red, como directorios, archivos y impresoras, utilizando nombres de host y nombres de red. También permite la autenticación de usuarios y la gestión de permisos para controlar el acceso a los recursos compartidos.</p>
 <p>En resumen, Samba es una herramienta fundamental para la interoperabilidad entre sistemas operativos Windows y Unix, permitiendo compartir recursos y servicios de red de manera segura y eficiente.</p>
 </section>
 <section id="appeltalk">
-<h2>Appeltalk<a class="headerlink" href="#appeltalk" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">Appeltalk</a><a class="headerlink" href="#appeltalk" title="Link to this heading"></a></h2>
 <p>AppleTalk es un protocolo de red desarrollado por Apple para su sistema operativo Macintosh. Proporciona una forma de comunicación entre dispositivos de Apple en una red local.</p>
 <p>AppleTalk permite a los dispositivos Macintosh compartir recursos, como archivos, impresoras y servicios de red, utilizando nombres de host y nombres de red. También proporciona funcionalidades adicionales, como la capacidad de enviar mensajes entre usuarios de la red y la gestión de direcciones IP.</p>
 <p>Además de ser utilizado en redes locales, AppleTalk también puede ser utilizado para la comunicación entre dispositivos de Apple a través de Internet utilizando el protocolo AppleTalk over IP (ATPIP).</p>
@@ -309,7 +336,7 @@ Ajusta la máscara de subred para limitar el número de máquinas configurables 
 <p>En resumen, AppleTalk es un protocolo de red específico de Apple utilizado para compartir recursos y servicios en redes locales de Macintosh, y también puede ser utilizado para la comunicación entre dispositivos de Apple a través de Internet.</p>
 </section>
 <section id="comites-de-estandardizacion">
-<h2>Comités de estandardización<a class="headerlink" href="#comites-de-estandardizacion" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id17" role="doc-backlink">Comités de estandardización</a><a class="headerlink" href="#comites-de-estandardizacion" title="Link to this heading"></a></h2>
 <section id="itu">
 <h3>ITU<a class="headerlink" href="#itu" title="Link to this heading"></a></h3>
 <p>La <strong>Unión Internacional de Telecomunicaciones (ITU)</strong> es una organización intergubernamental que se encarga de establecer estándares para la comunicación y la información en el mundo.</p>
@@ -349,7 +376,7 @@ Ajusta la máscara de subred para limitar el número de máquinas configurables 
 </section>
 <hr class="docutils" />
 <section id="ethernet">
-<h2>Ethernet<a class="headerlink" href="#ethernet" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id18" role="doc-backlink">Ethernet</a><a class="headerlink" href="#ethernet" title="Link to this heading"></a></h2>
 <p>Ethernet es un protocolo de red de área local (LAN) ampliamente utilizado para conectar dispositivos en una red local. Fue desarrollado por Xerox y Digital Equipment Corporation (DEC) y se basa en el estándar IEEE 802.3.</p>
 <p>Ethernet proporciona una forma de conectar dispositivos en una red utilizando cables de cobre y conectores RJ-45. Permite la transmisión de datos en forma de paquetes a través de una red local, utilizando una arquitectura de capas y protocolos específicos.</p>
 <p>Ethernet utiliza el protocolo de enrutamiento Ethernet para enviar paquetes de datos a través de la red. Los dispositivos en una red Ethernet se conectan a un switch o a un conmutador, que actúa como intermediario para enrutar los paquetes de datos entre los dispositivos.</p>
@@ -371,7 +398,7 @@ Ajusta la máscara de subred para limitar el número de máquinas configurables 
 </section>
 </section>
 <section id="fddi">
-<h2>FDDI<a class="headerlink" href="#fddi" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id19" role="doc-backlink">FDDI</a><a class="headerlink" href="#fddi" title="Link to this heading"></a></h2>
 <p>FDDI (Fiber Distributed Data Interface) es un protocolo de red de área local (LAN) que utiliza cables de fibra óptica para la transmisión de datos. Fue desarrollado en la década de 1980 y se utilizó principalmente en redes de alta velocidad.</p>
 <p>FDDI utiliza cables de fibra óptica para conectar dispositivos en una red, lo que permite una transmisión de datos más rápida y segura que la transmisión a través de cables de cobre. FDDI puede alcanzar velocidades de transmisión de hasta 100 Mbps, lo que lo convierte en una opción adecuada para redes de gran tamaño y alto tráfico.</p>
 <p>FDDI utiliza un enfoque de anillo de transmisión, donde los datos se envían en un bucle continuo a través de la red. Los dispositivos en una red FDDI se conectan a un conmutador o a un switch FDDI, que actúa como intermediario para enrutar los datos a través de la red.</p>
@@ -379,7 +406,7 @@ Ajusta la máscara de subred para limitar el número de máquinas configurables 
 <p>En resumen, FDDI es un protocolo de red de área local que utiliza cables de fibra óptica para la transmisión de datos en redes de alta velocidad. Fue ampliamente utilizado en la década de 1990, pero ha sido desplazado por otros protocolos de red más modernos.</p>
 </section>
 <section id="trama-ethernet">
-<h2>Trama Ethernet<a class="headerlink" href="#trama-ethernet" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id20" role="doc-backlink">Trama Ethernet</a><a class="headerlink" href="#trama-ethernet" title="Link to this heading"></a></h2>
 <p>La trama Ethernet es el formato de datos utilizado en la capa de enlace de datos del modelo OSI para la transmisión de datos a través de una red Ethernet. La trama Ethernet, también conocida como frame, está compuesta por varios campos que proporcionan información adicional para la transmisión y recepción de datos.</p>
 <p>La trama Ethernet (específicamente Ethernet II) está compuesta por los siguientes campos:</p>
 <ol class="arabic simple">
@@ -396,11 +423,16 @@ Ajusta la máscara de subred para limitar el número de máquinas configurables 
 <p>En esencia, la trama Ethernet está compuesta por cuatro campos fundamentales; las direcciones MAC de los equipos de origen y destino, un relleno que asegura una longitud fija, y un código de redundancia cíclica (CRC) que se utiliza para detectar errores en la transmisión.</p>
 </section>
 <section id="modelo-tcp-ip">
-<h2>Modelo TCP/IP<a class="headerlink" href="#modelo-tcp-ip" title="Link to this heading"></a></h2>
+<span id="modelo-tcpip-section"></span><h2><a class="toc-backref" href="#id21" role="doc-backlink">Modelo TCP/IP</a><a class="headerlink" href="#modelo-tcp-ip" title="Link to this heading"></a></h2>
 <p>A diferencia del modelo OSI, que es un marco teórico, el modelo TCP/IP es un conjunto de protocolos que se implementan en la práctica y que son la base de Internet. Se suele describir con un modelo de cuatro capas que se correlaciona con el modelo OSI.</p>
 <p>A continuación se muestra la equivalencia y los nombres que pueden recibir las capas:</p>
 <table class="docutils align-default" id="id3">
 <caption><span class="caption-text">Comparación Modelos OSI y TCP/IP</span><a class="headerlink" href="#id3" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 35.0%" />
+<col style="width: 35.0%" />
+</colgroup>
 <thead>
 <tr class="row-odd"><th class="head"><p>Capa OSI</p></th>
 <th class="head"><p>Capa TCP/IP (Estándar)</p></th>
@@ -412,8 +444,8 @@ Ajusta la máscara de subred para limitar el número de máquinas configurables 
 <li><p>Aplicación</p></li>
 </ol>
 </td>
-<td rowspan="3"><p>multirow{3}{*}{<strong>Aplicación</strong>}</p></td>
-<td rowspan="3"><p>multirow{3}{*}{<strong>Aplicación</strong>}</p></td>
+<td rowspan="3"><p><strong>Aplicación</strong></p></td>
+<td rowspan="3"><p><strong>Aplicación</strong></p></td>
 </tr>
 <tr class="row-odd"><td><ol class="arabic simple" start="6">
 <li><p>Presentación</p></li>
@@ -443,8 +475,8 @@ Ajusta la máscara de subred para limitar el número de máquinas configurables 
 <li><p>Enlace</p></li>
 </ol>
 </td>
-<td rowspan="2"><p>multirow{2}{*}{<strong>Acceso a la Red</strong>}</p></td>
-<td rowspan="2"><p>multirow{2}{*}{<strong>Subred</strong>}</p></td>
+<td rowspan="2"><p><strong>Acceso a la Red</strong></p></td>
+<td rowspan="2"><p><strong>Subred</strong></p></td>
 </tr>
 <tr class="row-even"><td><ol class="arabic simple">
 <li><p>Físico</p></li>
@@ -461,7 +493,7 @@ Ajusta la máscara de subred para limitar el número de máquinas configurables 
 </ul>
 </section>
 <section id="modelo-osi">
-<h2>modelo OSI<a class="headerlink" href="#modelo-osi" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id22" role="doc-backlink">modelo OSI</a><a class="headerlink" href="#modelo-osi" title="Link to this heading"></a></h2>
 <p>El modelo OSI (Open System Interconnection Model) o “Modelo de Interconexión de Sistemas Abiertos” es un marco conceptual descrito por el estándar <strong>ISO/IEC 7498-1</strong>.</p>
 <table class="docutils align-default" id="id4">
 <caption><span class="caption-text">Capas del Modelo OSI</span><a class="headerlink" href="#id4" title="Link to this table"></a></caption>

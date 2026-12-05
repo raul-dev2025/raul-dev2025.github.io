@@ -1,0 +1,314 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capítulo 57 - Integrales triples &mdash; TecnicoSistemas (v2.2.0) 2.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=193045fc" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/simulation.png"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../../_static/js/theme.js?v=0e654b99"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Capítulo 58 - Masas de densidad variable" href="capitulo-58.html" />
+    <link rel="prev" title="Capítulo 56 - Integración doble aplicada al volumen" href="capitulo-56.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+  <div class="wy-side-nav-search" style="background: #2980B9">
+    <a href="https://raulvilchez.org/" class="icon icon-home" title="Técnico de Sistemas">TécnicoSistemas</a>
+
+    <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" />
+    </form>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/academico/index.html">Técnico Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/profesional/index.html">Sistema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/desarrollo/index.html">Development</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../01_Hardware/index.html">Índice de Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../02_Kernel/index.html">Kernel documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../03_Operating_Systems/index.html">Índice de Sistemas Operativos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../04_System_Administration/index.html">Índice de Administración de Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../05_Networking/index.html">Índice de Redes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../06_Software_and_Applications/index.html">Índice de Software, Aplicaciones y Supuestos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../07_Development/index.html">Índice de Desarrollo</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Unordered Topics</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../gitTrackNoStage.html">Tracking Untracked Files Without Staging Them</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gitSplitHunks.html">Splitting Files into Smaller Hunks for Staging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stagedLogs.html">Viewing the Log of Staged Changes in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stashedTask.html">Viewing Stashed Changes in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stashingFiles.html">Stashing Files Independently in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gitIssue.html">How to Open a GitHub Issue for LTP Kernel Headers Problem</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Herramientas de Graficación y Maths</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="index.html#calculo">Cálculo</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="capitulo-1.html">Capítulo 1 - Sistemas de coordenadas lineales. Valor absoluto. Desigualdades</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-2.html">Capítulo 2 - Sistemas de coordenadas rectangulares</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-3.html">Capítulo 3 - Rectas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-4.html">Capítulo 4 - Círculos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-5.html">Capítulo 5 - Ecuaciones y sus gráficas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-6.html">Capítulo 6 - Funciones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-7.html">Capítulo 7 - Límites</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-8.html">Capítulo 8 - Continuidad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-9.html">Capítulo 9 - La derivada</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-10.html">Capítulo 10 - Reglas para derivar funciones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-11.html">Capítulo 11 - Derivación implícita</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-12.html">Capítulo 12 - Rectas tangentes y normales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-13.html">Capítulo 13 - Teorema del valor medio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-14.html">Capítulo 14 - Valores máximos y mínimos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-15.html">Capítulo 15 - Dibujo de curvas. Concavidad. Simetría</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-16.html">Capítulo 16 - Repaso de Trigonometría</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-17.html">Capítulo 17 - Derivación de funciones trigonométricas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-18.html">Capítulo 18 - Funciones trigonométricas inversas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-19.html">Capítulo 19 - Movimiento rectilíneo y circular</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-20.html">Capítulo 20 - Razones o tasas de cambio relacionadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-21.html">Capítulo 21 - Diferenciales. Método de Newton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-22.html">Capítulo 22 - Antiderivadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-23.html">Capítulo 23 - La integral definida. Área bajo una curva</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-24.html">Capítulo 24 - Teorema fundamental del cálculo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-25.html">Capítulo 25 - El logaritmo natural</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-26.html">Capítulo 26 - Funciones exponenciales y logarítmicas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-27.html">Capítulo 27 - Regla de L’Hôpital</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-28.html">Capítulo 28 - Crecimiento y decrecimiento exponencial</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-29.html">Capítulo 29 - Área y longitud de arco</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-30.html">Capítulo 30 - Aplicaciones de integración II: Volumen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-31.html">Capítulo 31 - Técnicas de integración I: Integración por partes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-32.html">Capítulo 32 - Técnicas de integración II</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-33.html">Capítulo 33 - Técnicas de integración III: Fracciones parciales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-34.html">Capítulo 34 - Sustituciones misceláneas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-35.html">Capítulo 35 - Integrales impropias</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-36.html">Capítulo 36 - Área de una superficie de revolución</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-37.html">Capítulo 37 - Representación paramétrica de curvas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-38.html">Capítulo 38 - Curvatura</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-39.html">Capítulo 39 - Vectores en un plano</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-40.html">Capítulo 40 - Movimiento curvilíneo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-41.html">Capítulo 41 - Coordenadas polares</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-42.html">Capítulo 42 - Sucesiones infinitas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-43.html">Capítulo 43 - Series infinitas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-44.html">Capítulo 44 - Series con términos positivos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-45.html">Capítulo 45 - Series alternadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-46.html">Capítulo 46 - Series de potencias</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-47.html">Capítulo 47 - Series de Taylor y Maclaurin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-48.html">Capítulo 48 - Derivadas parciales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-49.html">Capítulo 49 - Diferencial total y diferenciabilidad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-50.html">Capítulo 50 - Vectores en el espacio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-51.html">Capítulo 51 - Superficies y curvas en el espacio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-52.html">Capítulo 52 - Derivadas direccionales. Valores máximo y mínimo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-53.html">Capítulo 53 - Derivación e integración de vectores</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-54.html">Capítulo 54 - Integrales dobles e iteradas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-55.html">Capítulo 55 - Centroides y momentos de inercia de áreas planas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-56.html">Capítulo 56 - Integración doble aplicada al volumen</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Capítulo 57 - Integrales triples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-58.html">Capítulo 58 - Masas de densidad variable</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-59.html">Capítulo 59 - Ecuaciones diferenciales de primer y sefundo orden</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Ejercicios/index.html">Ejercicios</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simbolos.html">Símbolos matemáticos</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#contenidos-de-la-seccion">Contenidos de la Sección</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../aws-overview.html">AWS (Amazon Web Services)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mailDrafts.html">Saving Draft Emails with the <code class="docutils literal notranslate"><span class="pre">mail</span></code> Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mailCmds.html">Linux Mail Command Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pathTruncator.html">Integrating Path Truncation into Read the Docs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../regexNotation.html">REGEX notation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_diffCounter.html">How to Get a Resumed (Counter) Output Using <code class="docutils literal notranslate"><span class="pre">diff</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verticalS.html">Vertical Space in reStructuredText</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeToLog.html">What Happens When You Pipe a Build Process to <code class="docutils literal notranslate"><span class="pre">less</span></code>: Processor Impact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardening-timedate-summary.html">Network Debugging Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardening-timedate.html">Network Connectivity Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../keyboard_debug.html">Debugging Linux Keyboard Ctrl Key Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../commitTypes.html">Tipos de Commits Estándar</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../siglas.html">Siglas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../changelog.html">Release Notes &amp; Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">TecnicoSistemas (v2.2.0)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Unordered Topics</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Herramientas de Graficación y Maths</a></li>
+      <li class="breadcrumb-item active">Capítulo 57 - Integrales triples</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/99_General/miscellaneous/Maths/capitulo-57.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="capitulo-57-integrales-triples">
+<h1>Capítulo 57 - Integrales triples<a class="headerlink" href="#capitulo-57-integrales-triples" title="Link to this heading"></a></h1>
+<section id="coordenadas-cilindricas-y-esfericas">
+<h2>Coordenadas cilíndricas y esféricas<a class="headerlink" href="#coordenadas-cilindricas-y-esfericas" title="Link to this heading"></a></h2>
+<p>En el estudio del cálculo multivariable, resulta de gran utilidad emplear sistemas de coordenadas alternativos al cartesiano estándar para simplificar la resolución de regiones tridimensionales complejas. Para ello, se adopta habitualmente un marco de referencia dextrógiro.</p>
+<section id="coordenadas-cilindricas">
+<h3>Coordenadas cilíndricas<a class="headerlink" href="#coordenadas-cilindricas" title="Link to this heading"></a></h3>
+<p>Un punto espacial <span class="math notranslate nohighlight">\(P\)</span> se representa mediante la terna ordenada <span class="math notranslate nohighlight">\((r, \theta, z)\)</span>, donde las componentes <span class="math notranslate nohighlight">\(r\)</span> y <span class="math notranslate nohighlight">\(\theta\)</span> corresponden a las coordenadas polares de la proyección del punto sobre el plano horizontal <span class="math notranslate nohighlight">\(x y\)</span>, mientras que <span class="math notranslate nohighlight">\(z\)</span> conserva su significado cartesiano habitual. Las relaciones de transformación algebraica entre ambos sistemas se definen mediante las siguientes expresiones:</p>
+<div class="math notranslate nohighlight">
+\[x = r \cos \theta, \quad y = r \sin \theta, \quad r^2 = x^2 + y^2, \quad \tan \theta = \frac{y}{x}\]</div>
+<p>Dentro de este marco, una condición de la forma <span class="math notranslate nohighlight">\(r = c\)</span> describe geométricamente un cilindro circular recto cuyo eje de simetría coincide con el eje <span class="math notranslate nohighlight">\(z\)</span>, y una expresión del tipo <span class="math notranslate nohighlight">\(\theta = c\)</span> representa un plano vertical que discurre a lo largo de dicho eje.</p>
+</section>
+<section id="coordenadas-esfericas">
+<h3>Coordenadas esféricas<a class="headerlink" href="#coordenadas-esfericas" title="Link to this heading"></a></h3>
+<p>Alternativamente, un punto <span class="math notranslate nohighlight">\(P\)</span> puede describirse mediante las coordenadas esféricas <span class="math notranslate nohighlight">\((\rho, \theta, \phi)\)</span>, donde la variable <span class="math notranslate nohighlight">\(\rho\)</span> denota la distancia radial desde el origen hasta el punto <span class="math notranslate nohighlight">\(P\)</span> (equivalente al módulo del vector posición <span class="math notranslate nohighlight">\(\vec{OP}\)</span>), <span class="math notranslate nohighlight">\(\theta\)</span> representa el mismo ángulo acimutal utilizado en cilíndricas, y <span class="math notranslate nohighlight">\(\phi\)</span> constituye el ángulo polar medido desde la parte positiva del eje <span class="math notranslate nohighlight">\(z\)</span>.</p>
+<p>Las ecuaciones que caracterizan superficies típicas en este sistema adoptan formas geométricas particulares; por ejemplo, una ecuación de tipo <span class="math notranslate nohighlight">\(\rho = c\)</span> define una superficie esférica centrada en el origen, mientras que una condición <span class="math notranslate nohighlight">\(\phi = c\)</span> genera una superficie cónica cuyo vértice coincide con el origen del sistema de coordenadas.</p>
+<figure class="align-left" id="id1">
+<a class="reference internal image-reference" href="../../../_images/fig57-1.jpg"><img alt="Figura 57-1" src="../../../_images/fig57-1.jpg" style="width: 290px; height: 220px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 57-1</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-right" id="id2">
+<a class="reference internal image-reference" href="../../../_images/fig57-2.jpg"><img alt="Figura 57-2" src="../../../_images/fig57-2.jpg" style="width: 290px; height: 220px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 57-2</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="relaciones-adicionales-entre-sistemas">
+<h3>Relaciones adicionales entre sistemas<a class="headerlink" href="#relaciones-adicionales-entre-sistemas" title="Link to this heading"></a></h3>
+<p>A partir de las definiciones previas, es posible deducir expresiones analíticas adicionales para la conversión entre coordenadas esféricas, cilíndricas y cartesianas:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+r &amp;= \rho \sin \phi, \quad \rho^2 = x^2 + y^2 + z^2, \quad z = \rho \cos \phi \\
+x &amp;= \rho \sin \phi \cos \theta, \quad y = \rho \sin \phi \sin \theta
+\end{aligned}\end{split}\]</div>
+</section>
+</section>
+<section id="la-integral-triple">
+<h2>La integral triple<a class="headerlink" href="#la-integral-triple" title="Link to this heading"></a></h2>
+<p>Dada una función continua <span class="math notranslate nohighlight">\(f(x, y, z)\)</span> definida sobre una región tridimensional <span class="math notranslate nohighlight">\(R\)</span>, la integral triple se formula extendiendo de manera natural el concepto de las integrales dobles. Si la función integrando es unitaria (<span class="math notranslate nohighlight">\(f(x, y, z) = 1\)</span>), la integral triple representa formalmente la medida volumétrica de la región <span class="math notranslate nohighlight">\(R\)</span>.</p>
+</section>
+<section id="calculo-de-integrales-triples">
+<h2>Cálculo de integrales triples<a class="headerlink" href="#calculo-de-integrales-triples" title="Link to this heading"></a></h2>
+<p>El cálculo de estas expresiones se realiza habitualmente mediante integrales iteradas, adaptando el sistema de coordenadas de acuerdo con la simetría del dominio:</p>
+<p>En coordenadas rectangulares:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\iiint_R f(x, y, z) \, dV &amp;= \int_{a}^{b} \int_{y_1(x)}^{y_2(x)} \int_{z_1(x, y)}^{z_2(x, y)} f(x, y, z) \, dz \, dy \, dx \\
+&amp;= \int_{c}^{d} \int_{x_1(y)}^{x_2(y)} \int_{z_1(x, y)}^{z_2(x, y)} f(x, y, z) \, dz \, dx \, dy
+\end{aligned}\end{split}\]</div>
+<p>En coordenadas cilíndricas:</p>
+<div class="math notranslate nohighlight">
+\[\iiint_R f(r, \theta, z) \, dV = \int_{\alpha}^{\beta} \int_{r_1(\theta)}^{r_2(\theta)} \int_{z_1(r, \theta)}^{z_2(r, \theta)} f(r, \theta, z) \, r \, dz \, dr \, d\theta\]</div>
+<p>En coordenadas esféricas:</p>
+<div class="math notranslate nohighlight">
+\[\iiint_R f(\rho, \theta, \phi) \, dV = \int_{\alpha}^{\beta} \int_{\phi_1(\theta)}^{\phi_2(\theta)} \int_{\rho_1(\phi, \theta)}^{\rho_2(\phi, \theta)} f(\rho, \theta, \phi) \, \rho^2 \sin \phi \, d\rho \, d\phi \, d\theta\]</div>
+<section id="fundamentacion-analitica">
+<h3>Fundamentación analítica<a class="headerlink" href="#fundamentacion-analitica" title="Link to this heading"></a></h3>
+<p>La formulación rigurosa de la integral triple sobre una región <span class="math notranslate nohighlight">\(R\)</span> se define como el límite de una suma de Riemann cuando el número de paralelepípedos rectangulares en los que se subdivide el dominio crece indefinidamente y las dimensiones de todos ellos convergen hacia cero.</p>
+</section>
+</section>
+<section id="definicion-conceptual-mediante-sumas-de-riemann">
+<h2>Definición conceptual mediante sumas de Riemann<a class="headerlink" href="#definicion-conceptual-mediante-sumas-de-riemann" title="Link to this heading"></a></h2>
+<p>La formulación analítica rigurosa de la integral triple se define como el límite de la suma de Riemann, reflejando cómo el volumen tridimensional se particiona en paralelepípedos rectangulares infinitesimales:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\sum_{\substack{i=1,\dots,m \\ j=1,\dots,n \\ k=1,\dots,p}} f(x_i, y_j, z_k) \, \Delta V_{ijk} &amp;= \sum_{\substack{i=1,\dots,m \\ j=1,\dots,n \\ k=1,\dots,p}} f(x_i, y_j, z_k) \, \Delta x_i \, \Delta y_j \, \Delta z_k
+\end{aligned}\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{57.1}\]</div>
+<div class="admonition-metodo-de-calculo-integrales-iteradas admonition">
+<p class="admonition-title">Método de cálculo (Integrales Iteradas)</p>
+<p>La expresión con múltiples símbolos de integración se utiliza para la evaluación práctica y sistemática de la integral.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\lim_{\substack{m \to +\infty \\ n \to +\infty \\ p \to +\infty}} \sum_{i=1}^{m} \sum_{j=1}^{n} \sum_{k=1}^{p} f(x_i, y_j, z_k) \, \Delta V_{ijk} &amp;= \iiint_R f(x, y, z) \, dV \\
+&amp;= \iint_{R} \left[ \int_{z_1(x, y)}^{z_2(x, y)} f(x, y, z) \, dz \right] dy \, dx
+\end{aligned}\end{split}\]</div>
+</div>
+<section id="evaluacion-analitica-del-limite">
+<h3>Evaluación analítica del límite<a class="headerlink" href="#evaluacion-analitica-del-limite" title="Link to this heading"></a></h3>
+<p>Para el cálculo de dicho límite, resulta procedente realizar la sumatoria inicial considerando paralelepípedos que poseen dimensiones fijas <span class="math notranslate nohighlight">\(\Delta_i x\)</span> y <span class="math notranslate nohighlight">\(\Delta_j y\)</span>, permitiendo que el incremento dimensional <span class="math notranslate nohighlight">\(\Delta_k z\)</span> tienda a cero. Al agrupar estos elementos conformando columnas fundamentales, se estructuran las expresiones de integración iterada equivalentes:</p>
+<div class="math notranslate nohighlight">
+\[\lim_{p \to +\infty} \sum_{k=1}^{p} f(x_i, y_j, z_k) \, \Delta_k z \, \Delta_i x \, \Delta_j y = \int_{z_1(x, y)}^{z_2(x, y)} f(x, y, z) \, dz\]</div>
+<p>Extendiendo este proceso al conjunto total del dominio mediante el análisis de límites múltiples, se consolida la definición formal de la integral triple expresada en orden de integración cartesiano general:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\lim_{\substack{m \to +\infty \\ n \to +\infty \\ p \to +\infty}} \sum_{i=1}^{m} \sum_{j=1}^{n} \sum_{k=1}^{p} f(x_i, y_j, z_k) \, \Delta V_{ijk} = \iiint_R f(x, y, z) \, dV = \iint_{R} \left[ \int_{z_1(x, y)}^{z_2(x, y)} f(x, y, z) \, dz \right] dy \, dx\end{split}\]</div>
+</section>
+</section>
+<section id="centroides-y-momentos-de-inercia">
+<h2>Centroides y momentos de inercia<a class="headerlink" href="#centroides-y-momentos-de-inercia" title="Link to this heading"></a></h2>
+<p>Las coordenadas espaciales que definen la ubicación del centroide <span class="math notranslate nohighlight">\((\bar{x}, \bar{y}, \bar{z})\)</span> de un volumen determinado se calculan mediante las siguientes relaciones integrales fundamentadas en integrales triples:</p>
+<div class="math notranslate nohighlight">
+\[\bar{x} = \frac{\iiint_R x \, dV}{\iiint_R dV}, \quad \bar{y} = \frac{\iiint_R y \, dV}{\iiint_R dV}, \quad \bar{z} = \frac{\iiint_R z \, dV}{\iiint_R dV}\]</div>
+<p>Por otra parte, los momentos de inercia de un volumen respecto a los planos y ejes coordenados principales se determinan formalmente a través de las expresiones siguientes:</p>
+<div class="math notranslate nohighlight">
+\[I_x = \iiint_R (y^2 + z^2) \, dV, \quad I_y = \iiint_R (x^2 + z^2) \, dV, \quad I_z = \iiint_R (x^2 + y^2) \, dV\]</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="capitulo-56.html" class="btn btn-neutral float-left" title="Capítulo 56 - Integración doble aplicada al volumen" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="capitulo-58.html" class="btn btn-neutral float-right" title="Capítulo 58 - Masas de densidad variable" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Raul Vilchez.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

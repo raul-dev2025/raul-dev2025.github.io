@@ -1,0 +1,180 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resumen &mdash; TecnicoSistemas (v2.2.0) 2.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=193045fc" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/simulation.png"/>
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../../../_static/js/theme.js?v=0e654b99"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Nodo Ruter" href="router-node.html" />
+    <link rel="prev" title="Hoja del Plan de Implementación (Tools/net-preflight-check.sh)" href="net-preflight-check.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+  <div class="wy-side-nav-search" style="background: #2980B9">
+    <a href="https://raulvilchez.org/" class="icon icon-home" title="Técnico de Sistemas">TécnicoSistemas</a>
+
+    <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" />
+    </form>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/Hub/academico/index.html">Técnico Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/Hub/profesional/index.html">Sistema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/Hub/desarrollo/index.html">Development</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../01_Hardware/index.html">Índice de Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../02_Kernel/index.html">Kernel documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../03_Operating_Systems/index.html">Índice de Sistemas Operativos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../04_System_Administration/index.html">Índice de Administración de Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../05_Networking/index.html">Índice de Redes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../06_Software_and_Applications/index.html">Índice de Software, Aplicaciones y Supuestos</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">Índice de Desarrollo</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../../index.html#driver-development">driver_development</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../../index.html">Driver Development</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../Foundry/index.html">Foundry: Laboratorio de Compilación y Kernel Space</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../hwbus-io/index.html">HwBus-IO</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html">HwNet-IO</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../watcherDocs/index.html">Watcher Docs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../drv_refs/index.html">Driver references</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../index.html#scripts">scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/miscellaneous/index.html">Unordered Topics</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/siglas.html">Siglas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../changelog.html">Release Notes &amp; Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">TecnicoSistemas (v2.2.0)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Índice de Desarrollo</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Driver Development</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">HwNet-IO</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Continuous Integration/Continuous Development</a></li>
+      <li class="breadcrumb-item active">Resumen</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/07_Development/driver_development/hwnet-io/ci-cd/redLanLTP.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="resumen">
+<h1>Resumen<a class="headerlink" href="#resumen" title="Link to this heading"></a></h1>
+<p>Han sido adaptados los scripts de arranque y paro de máquinas en Envs, para reflejar la naturaleza ‘dual’ del entorno de ensayo; <code class="docutils literal notranslate"><span class="pre">vm-start-lan.sh</span></code> y <code class="docutils literal notranslate"><span class="pre">vm-stop-lan.sh</span></code>.</p>
+<p>El runner necesario para operar la suite de pruebas LTP, deberá ser adaptado igualmente. En lugar de reutiliar los script disponibles, se ha optado por implementar un nuevo artefacto que se ajuste a los requisitos de este nuevo entorn dual. Basar dicha implementación en la estructura de <code class="docutils literal notranslate"><span class="pre">ci-kmod-runner.sh</span></code> es la estrategia ideal, ya que su flujo de validación de manifiesto, gestión de trampas (<code class="docutils literal notranslate"><span class="pre">trap</span> <span class="pre">cleanup</span> <span class="pre">EXIT</span></code>) y discriminación de privilegios para LTP está comprobado y funciona.</p>
+<p>A continuación se analizará los <strong>requerimientos específicos</strong> que introduce el controlador de red <code class="docutils literal notranslate"><span class="pre">hwnet-io</span></code>, en un entorno multinodo L2/L3 frente a un módulo kernel genérico.</p>
+<section id="requerimientos-especificos-y-desacoplamiento-modular">
+<h2>Requerimientos Específicos y Desacoplamiento Modular<a class="headerlink" href="#requerimientos-especificos-y-desacoplamiento-modular" title="Link to this heading"></a></h2>
+<p>Para garantizar el Principio de Responsabilidad Única (SRP), la lógica de validación de red se desacopla del runner principal (<code class="docutils literal notranslate"><span class="pre">ci-hwnet-runner.sh</span></code>) y se delega en un script especializado ubicado en <code class="docutils literal notranslate"><span class="pre">Tools/net-preflight-check.sh</span></code>.</p>
+<p>1. <strong>Gestión Determinista de la Interfaz de Red:</strong>
+* Se abandona el descubrimiento dinámico en caliente a favor de una configuración determinista persistente en el sistema operativo mediante NetworkManager (perfil <code class="docutils literal notranslate"><span class="pre">hwnet-lan</span></code> asociado al dispositivo <code class="docutils literal notranslate"><span class="pre">enp11s0</span></code>).</p>
+<p>2. <strong>Verificación y Pre-flight Check de Red (``Tools/net-preflight-check.sh``):</strong>
+* Comprobación de pertenencia al segmento de red objetivo (<code class="docutils literal notranslate"><span class="pre">192.168.100.0/24</span></code>).
+* Verificación de alcanzabilidad L3 mediante ICMP hacia el <code class="docutils literal notranslate"><span class="pre">router-node</span></code> (<code class="docutils literal notranslate"><span class="pre">192.168.100.1</span></code>) antes de proceder con las pruebas.</p>
+<p>3. <strong>Paso de Parámetros mediante Manifiesto y Descubrimiento Dinámico L3:</strong>
+* El manifiesto de build (<code class="docutils literal notranslate"><span class="pre">build_state.env</span></code>) define los parámetros fijos de la topología (<code class="docutils literal notranslate"><span class="pre">ROUTER_IP=&quot;192.168.100.1&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">TARGET_NET=&quot;192.168.100&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">TEST_IFACE=&quot;enp11s0&quot;</span></code>).
+* La herramienta de pre-flight (<code class="docutils literal notranslate"><span class="pre">Tools/net-preflight-check.sh</span></code>) inspecciona en tiempo de ejecución la IP asignada dinámicamente por DHCP a la interfaz en el Sandbox (por ejemplo, <code class="docutils literal notranslate"><span class="pre">192.168.100.X</span></code>), validando que pertenece al prefijo fijado en el manifiesto antes de invocar la suite LTP.</p>
+<p>4. <strong>Ciclo de Vida y Teardown Simplificado:</strong>
+* Dado el flujo operacional basado en entornos efímeros (inicio VM -&gt; test -&gt; apagar VM), el bloque <code class="docutils literal notranslate"><span class="pre">trap</span> <span class="pre">cleanup</span> <span class="pre">EXIT</span></code> en <code class="docutils literal notranslate"><span class="pre">ci-hwnet-runner.sh</span></code> se enfoca estrictamente en garantizar la descarga limpia del módulo kernel (<code class="docutils literal notranslate"><span class="pre">rmmod</span></code>) en caso de interrupción.</p>
+<ol class="arabic simple" start="5">
+<li><p><strong>Limpieza Completa (Teardown):</strong> Al operar sobre una máquina virtual recién arrancada (clean slate) que se apaga inmediatamente al finalizar la suite, garantizamos que:</p>
+<ul class="simple">
+<li><p>No hay estado residual: La pila de red (sk_buff), las tablas de vecinos ARP y el estado de las interfaces parten siempre de un punto de inicio 100 % predecible y prístino.</p></li>
+<li><p>El Teardown se simplifica: El bloque trap cleanup EXIT no necesita preocuparse por realizar limpiezas complejas de la pila de red o reseteos de NetworkManager en caliente. Su única misión en el runner es asegurar la descarga limpia del módulo (rmmod) en caso de un fallo intermedio durante la ejecución de LTP, dejando que la parada programada de la VM (vm-stop-lan.sh) destruya el estado volátil de la memoria.</p></li>
+<li><p>Determinismo total: Eliminamos cualquier riesgo de memory leaks en el kernel o descriptores huérfanos entre ejecuciones consecutivas.Bajo este flujo de trabajo estricto:</p></li>
+</ul>
+</li>
+</ol>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\text{Start VM} \longrightarrow \text{Pre-flight Check} \longrightarrow \text{insmod + LTP Test} \longrightarrow \text{Logs} \longrightarrow \text{Shutdown VM}\)</span></p></li>
+</ul>
+</section>
+<section id="puntos-a-discutir-y-acordar">
+<h2>Puntos a Discutir y Acordar<a class="headerlink" href="#puntos-a-discutir-y-acordar" title="Link to this heading"></a></h2>
+<p>1. <strong>Inyección de Configuración de Red:</strong>
+Se realiza de forma centralizada desde ci-manifest.sh a través de build_state.env. Las variables de topología (TARGET_NET_CLASS, TARGET_NET_PREFIX, ROUTER_IP, TEST_IFACE) son generadas en la fase de orquestación y consumidas tanto por el runner como por las herramientas auxiliares.
+2. <strong>Manejo de Errores en Conectividad L3:</strong>
+Se aplica una política estricta de fail-fast. Si la verificación pre-flight en Tools/net-preflight-check.sh falla (IP fuera del rango de la clase declarada o sin respuesta del gateway/router), se aborta la ejecución con exit 1 inmediatamente para evitar falsos negativos en la suite de pruebas LTP.
+3. <strong>Formato de llamada LTP:</strong>
+Se mantendrá el estándar inyectando las variables de entorno de red exportadas (RHOST y LHOST) directamente al entorno de ejecución de la prueba mediante sudo -E o invocación de usuario según corresponda.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="net-preflight-check.html" class="btn btn-neutral float-left" title="Hoja del Plan de Implementación (Tools/net-preflight-check.sh)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="router-node.html" class="btn btn-neutral float-right" title="Nodo Ruter" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Raul Vilchez.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,444 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capítulo 53 - Derivación e integración de vectores &mdash; TecnicoSistemas (v2.2.0) 2.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=193045fc" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/simulation.png"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../../_static/js/theme.js?v=0e654b99"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Capítulo 54 - Integrales dobles e iteradas" href="capitulo-54.html" />
+    <link rel="prev" title="Capítulo 52 - Derivadas direccionales. Valores máximo y mínimo" href="capitulo-52.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+  <div class="wy-side-nav-search" style="background: #2980B9">
+    <a href="https://raulvilchez.org/" class="icon icon-home" title="Técnico de Sistemas">TécnicoSistemas</a>
+
+    <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" />
+    </form>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/academico/index.html">Técnico Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/profesional/index.html">Sistema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/desarrollo/index.html">Development</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../01_Hardware/index.html">Índice de Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../02_Kernel/index.html">Kernel documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../03_Operating_Systems/index.html">Índice de Sistemas Operativos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../04_System_Administration/index.html">Índice de Administración de Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../05_Networking/index.html">Índice de Redes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../06_Software_and_Applications/index.html">Índice de Software, Aplicaciones y Supuestos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../07_Development/index.html">Índice de Desarrollo</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Unordered Topics</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../gitTrackNoStage.html">Tracking Untracked Files Without Staging Them</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gitSplitHunks.html">Splitting Files into Smaller Hunks for Staging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stagedLogs.html">Viewing the Log of Staged Changes in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stashedTask.html">Viewing Stashed Changes in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stashingFiles.html">Stashing Files Independently in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gitIssue.html">How to Open a GitHub Issue for LTP Kernel Headers Problem</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Herramientas de Graficación y Maths</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="index.html#calculo">Cálculo</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="capitulo-1.html">Capítulo 1 - Sistemas de coordenadas lineales. Valor absoluto. Desigualdades</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-2.html">Capítulo 2 - Sistemas de coordenadas rectangulares</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-3.html">Capítulo 3 - Rectas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-4.html">Capítulo 4 - Círculos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-5.html">Capítulo 5 - Ecuaciones y sus gráficas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-6.html">Capítulo 6 - Funciones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-7.html">Capítulo 7 - Límites</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-8.html">Capítulo 8 - Continuidad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-9.html">Capítulo 9 - La derivada</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-10.html">Capítulo 10 - Reglas para derivar funciones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-11.html">Capítulo 11 - Derivación implícita</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-12.html">Capítulo 12 - Rectas tangentes y normales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-13.html">Capítulo 13 - Teorema del valor medio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-14.html">Capítulo 14 - Valores máximos y mínimos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-15.html">Capítulo 15 - Dibujo de curvas. Concavidad. Simetría</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-16.html">Capítulo 16 - Repaso de Trigonometría</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-17.html">Capítulo 17 - Derivación de funciones trigonométricas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-18.html">Capítulo 18 - Funciones trigonométricas inversas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-19.html">Capítulo 19 - Movimiento rectilíneo y circular</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-20.html">Capítulo 20 - Razones o tasas de cambio relacionadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-21.html">Capítulo 21 - Diferenciales. Método de Newton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-22.html">Capítulo 22 - Antiderivadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-23.html">Capítulo 23 - La integral definida. Área bajo una curva</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-24.html">Capítulo 24 - Teorema fundamental del cálculo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-25.html">Capítulo 25 - El logaritmo natural</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-26.html">Capítulo 26 - Funciones exponenciales y logarítmicas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-27.html">Capítulo 27 - Regla de L’Hôpital</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-28.html">Capítulo 28 - Crecimiento y decrecimiento exponencial</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-29.html">Capítulo 29 - Área y longitud de arco</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-30.html">Capítulo 30 - Aplicaciones de integración II: Volumen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-31.html">Capítulo 31 - Técnicas de integración I: Integración por partes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-32.html">Capítulo 32 - Técnicas de integración II</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-33.html">Capítulo 33 - Técnicas de integración III: Fracciones parciales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-34.html">Capítulo 34 - Sustituciones misceláneas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-35.html">Capítulo 35 - Integrales impropias</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-36.html">Capítulo 36 - Área de una superficie de revolución</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-37.html">Capítulo 37 - Representación paramétrica de curvas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-38.html">Capítulo 38 - Curvatura</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-39.html">Capítulo 39 - Vectores en un plano</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-40.html">Capítulo 40 - Movimiento curvilíneo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-41.html">Capítulo 41 - Coordenadas polares</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-42.html">Capítulo 42 - Sucesiones infinitas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-43.html">Capítulo 43 - Series infinitas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-44.html">Capítulo 44 - Series con términos positivos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-45.html">Capítulo 45 - Series alternadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-46.html">Capítulo 46 - Series de potencias</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-47.html">Capítulo 47 - Series de Taylor y Maclaurin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-48.html">Capítulo 48 - Derivadas parciales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-49.html">Capítulo 49 - Diferencial total y diferenciabilidad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-50.html">Capítulo 50 - Vectores en el espacio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-51.html">Capítulo 51 - Superficies y curvas en el espacio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-52.html">Capítulo 52 - Derivadas direccionales. Valores máximo y mínimo</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Capítulo 53 - Derivación e integración de vectores</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-54.html">Capítulo 54 - Integrales dobles e iteradas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-55.html">Capítulo 55 - Centroides y momentos de inercia de áreas planas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-56.html">Capítulo 56 - Integración doble aplicada al volumen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-57.html">Capítulo 57 - Integrales triples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-58.html">Capítulo 58 - Masas de densidad variable</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-59.html">Capítulo 59 - Ecuaciones diferenciales de primer y sefundo orden</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Ejercicios/index.html">Ejercicios</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simbolos.html">Símbolos matemáticos</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#contenidos-de-la-seccion">Contenidos de la Sección</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../aws-overview.html">AWS (Amazon Web Services)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mailDrafts.html">Saving Draft Emails with the <code class="docutils literal notranslate"><span class="pre">mail</span></code> Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mailCmds.html">Linux Mail Command Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pathTruncator.html">Integrating Path Truncation into Read the Docs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../regexNotation.html">REGEX notation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_diffCounter.html">How to Get a Resumed (Counter) Output Using <code class="docutils literal notranslate"><span class="pre">diff</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verticalS.html">Vertical Space in reStructuredText</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeToLog.html">What Happens When You Pipe a Build Process to <code class="docutils literal notranslate"><span class="pre">less</span></code>: Processor Impact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardening-timedate-summary.html">Network Debugging Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardening-timedate.html">Network Connectivity Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../keyboard_debug.html">Debugging Linux Keyboard Ctrl Key Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../commitTypes.html">Tipos de Commits Estándar</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../siglas.html">Siglas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../changelog.html">Release Notes &amp; Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">TecnicoSistemas (v2.2.0)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Unordered Topics</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Herramientas de Graficación y Maths</a></li>
+      <li class="breadcrumb-item active">Capítulo 53 - Derivación e integración de vectores</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/99_General/miscellaneous/Maths/capitulo-53.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="capitulo-53-derivacion-e-integracion-de-vectores">
+<h1>Capítulo 53 - Derivación e integración de vectores<a class="headerlink" href="#capitulo-53-derivacion-e-integracion-de-vectores" title="Link to this heading"></a></h1>
+<section id="derivacion-vectorial">
+<h2>Derivación vectorial<a class="headerlink" href="#derivacion-vectorial" title="Link to this heading"></a></h2>
+<p>Considérense tres funciones vectoriales en el espacio tridimensional:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\mathbf{r} &amp;= \mathbf{i}f_1(t) + \mathbf{j}f_2(t) + \mathbf{k}f_3(t) = \mathbf{i}f_1 + \mathbf{j}f_2 + \mathbf{k}f_3 \\
+\mathbf{s} &amp;= \mathbf{i}g_1(t) + \mathbf{j}g_2(t) + \mathbf{k}g_3(t) = \mathbf{i}g_1 + \mathbf{j}g_2 + \mathbf{k}g_3 \\
+\mathbf{u} &amp;= \mathbf{i}h_1(t) + \mathbf{j}h_2(t) + \mathbf{k}h_3(t) = \mathbf{i}h_1 + \mathbf{j}h_2 + \mathbf{k}h_3
+\end{aligned}\end{split}\]</div>
+<p>cuyas componentes escalares dependen de una única variable <span class="math notranslate nohighlight">\(t\)</span> y poseen derivadas de primer y segundo orden continuas.</p>
+<p>A partir de las propiedades fundamentales del cálculo diferencial vectorial, la derivada respecto al parámetro <span class="math notranslate nohighlight">\(t\)</span> del producto escalar entre dos vectores obedece a la regla del producto:</p>
+<div class="math notranslate nohighlight">
+\[\frac{d}{dt}(\mathbf{r} \cdot \mathbf{s}) = \frac{d\mathbf{r}}{dt} \cdot \mathbf{s} + \mathbf{r} \cdot \frac{d\mathbf{s}}{dt} \tag{53.1}\]</div>
+<p>Asimismo, empleando las propiedades algebraicas de los determinantes cuyas entradas son funciones diferenciables de una variable, se deduce la regla de derivación para el producto vectorial:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\frac{d}{dt}(\mathbf{r} \times \mathbf{s}) &amp;= \frac{d}{dt} \begin{vmatrix} \mathbf{i} &amp; \mathbf{j} &amp; \mathbf{k} \\ f_1 &amp; f_2 &amp; f_3 \\ g_1 &amp; g_2 &amp; g_3 \end{vmatrix} = \begin{vmatrix} \mathbf{i} &amp; \mathbf{j} &amp; \mathbf{k} \\ f'_1 &amp; f'_2 &amp; f'_3 \\ g_1 &amp; g_2 &amp; g_3 \end{vmatrix} + \begin{vmatrix} \mathbf{i} &amp; \mathbf{j} &amp; \mathbf{k} \\ f_1 &amp; f_2 &amp; f_3 \\ g'_1 &amp; g'_2 &amp; g'_3 \end{vmatrix} \\
+&amp;= \frac{d\mathbf{r}}{dt} \times \mathbf{s} + \mathbf{r} \times \frac{d\mathbf{s}}{dt}
+\end{aligned}\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{53.2}\]</div>
+<p>De manera análoga, al extender este principio al producto mixto de tres vectores en el espacio, se obtiene la siguiente identidad diferencial:</p>
+<div class="math notranslate nohighlight">
+\[\frac{d}{dt}[\mathbf{r} \cdot (\mathbf{s} \times \mathbf{u})] = \frac{d\mathbf{r}}{dt} \cdot (\mathbf{s} \times \mathbf{u}) + \mathbf{r} \cdot \left( \frac{d\mathbf{s}}{dt} \times \mathbf{u} \right) + \mathbf{r} \cdot \left( \mathbf{s} \times \frac{d\mathbf{u}}{dt} \right)\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{53.3}\]</div>
+<p>Estas relaciones diferenciales admiten una verificación alternativa expandiendo previamente los productos vectoriales antes de proceder a su derivación. Asimismo, a partir de la regla del producto vectorial se deduce la identidad correspondiente al doble producto vectorial:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\frac{d}{dt}[\mathbf{r} \times (\mathbf{s} \times \mathbf{u})] &amp;= \frac{d\mathbf{r}}{dt} \times (\mathbf{s} \times \mathbf{u}) + \mathbf{r} \times \frac{d}{dt}(\mathbf{s} \times \mathbf{u}) \\
+&amp;= \frac{d\mathbf{r}}{dt} \times (\mathbf{s} \times \mathbf{u}) + \mathbf{r} \times \left( \frac{d\mathbf{s}}{dt} \times \mathbf{u} \right) + \mathbf{r} \times \left( \mathbf{s} \times \frac{d\mathbf{u}}{dt} \right)
+\end{aligned}\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{53.4}\]</div>
+</section>
+<section id="curvas-en-el-espacio">
+<h2>Curvas en el espacio<a class="headerlink" href="#curvas-en-el-espacio" title="Link to this heading"></a></h2>
+<p>Considérese una trayectoria espacial definida paramétricamente por las ecuaciones:</p>
+<div class="math notranslate nohighlight">
+\[x = f(t), \quad y = g(t), \quad z = h(t) \tag{53.5}\]</div>
+<p>donde las funciones coordenadas <span class="math notranslate nohighlight">\(f(t)\)</span>, <span class="math notranslate nohighlight">\(g(t)\)</span> y <span class="math notranslate nohighlight">\(h(t)\)</span> poseen derivadas primeras y segundas continuas. Sea <span class="math notranslate nohighlight">\(\mathbf{r}\)</span> el vector de posición correspondiente a un punto genérico <span class="math notranslate nohighlight">\(P(x, y, z)\)</span> perteneciente a dicha curva:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{r} = x\mathbf{i} + y\mathbf{j} + z\mathbf{k}\]</div>
+<section id="recta-tangente-y-plano-normal">
+<h3>Recta tangente y plano normal<a class="headerlink" href="#recta-tangente-y-plano-normal" title="Link to this heading"></a></h3>
+<p>De manera análoga al caso bidimensional, el vector <span class="math notranslate nohighlight">\(\mathbf{t} = \frac{d\mathbf{r}}{ds}\)</span> representa el <strong>vector unitario tangente</strong> a la trayectoria espacial. Si <span class="math notranslate nohighlight">\(\mathbf{R}\)</span> denota el vector de posición de un punto arbitrario <span class="math notranslate nohighlight">\((X, Y, Z)\)</span> situado sobre la recta tangente en <span class="math notranslate nohighlight">\(P\)</span>, la ecuación vectorial de dicha recta se expresa como:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{R} - \mathbf{r} = k\mathbf{t} \tag{53.6}\]</div>
+<p>siendo <span class="math notranslate nohighlight">\(k\)</span> un parámetro escalar variable. En coordenadas cartesianas rectangulares, esta relación adopta la forma simétrica:</p>
+<div class="math notranslate nohighlight">
+\[\frac{X - x}{dx/ds} = \frac{Y - y}{dy/ds} = \frac{Z - z}{dz/ds}\]</div>
+<p>en donde la terna <span class="math notranslate nohighlight">\(\left[ \frac{dx}{ds}, \frac{dy}{ds}, \frac{dz}{ds} \right]\)</span> constituye un conjunto de cosenos directores de la recta tangente (a diferencia de la parametrización general en función de <span class="math notranslate nohighlight">\(t\)</span>, que proporciona únicamente números directores).</p>
+<p>Por otra parte, la ecuación vectorial que define al <strong>plano normal</strong> a la curva en el punto <span class="math notranslate nohighlight">\(P\)</span> viene dada por:</p>
+<div class="math notranslate nohighlight">
+\[(\mathbf{R} - \mathbf{r}) \cdot \mathbf{t} = 0 \tag{53.7}\]</div>
+<p>donde <span class="math notranslate nohighlight">\(\mathbf{R}\)</span> representa el vector de posición de un punto genérico perteneciente a dicho plano.</p>
+</section>
+<section id="triedro-de-frenet-normal-principal-y-binormal">
+<h3>Triedro de Frenet: normal principal y binormal<a class="headerlink" href="#triedro-de-frenet-normal-principal-y-binormal" title="Link to this heading"></a></h3>
+<p>Dado que <span class="math notranslate nohighlight">\(\mathbf{t}\)</span> es un vector de magnitud constante, su derivada respecto a la longitud de arco <span class="math notranslate nohighlight">\(\frac{d\mathbf{t}}{ds}\)</span> resulta ortogonal a <span class="math notranslate nohighlight">\(\mathbf{t}\)</span>. Definiendo a <span class="math notranslate nohighlight">\(\mathbf{n}\)</span> como el vector unitario orientado en la dirección y sentido de <span class="math notranslate nohighlight">\(\frac{d\mathbf{t}}{ds}\)</span>, se establece la relación:</p>
+<div class="math notranslate nohighlight">
+\[\frac{d\mathbf{t}}{ds} = |K|\mathbf{n}\]</div>
+<p>donde <span class="math notranslate nohighlight">\(|K|\)</span> simboliza la magnitud de la curvatura en el punto <span class="math notranslate nohighlight">\(P\)</span>. En consecuencia, el vector unitario:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{n} = \frac{1}{|K|} \frac{d\mathbf{t}}{ds} \tag{53.8}\]</div>
+<p>recibe la denominación de <strong>normal principal</strong> a la curva en <span class="math notranslate nohighlight">\(P\)</span>.</p>
+<p>Finalmente, el vector unitario <span class="math notranslate nohighlight">\(\mathbf{b}\)</span> en <span class="math notranslate nohighlight">\(P\)</span>, definido mediante el producto vectorial:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{b} = \mathbf{t} \times \mathbf{n} \tag{53.9}\]</div>
+<p>se denomina <strong>vector binormal</strong> en <span class="math notranslate nohighlight">\(P\)</span>. El conjunto formado por los tres vectores unitarios <span class="math notranslate nohighlight">\(\mathbf{t}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{n}\)</span> y <span class="math notranslate nohighlight">\(\mathbf{b}\)</span> constituye en cada punto <span class="math notranslate nohighlight">\(P\)</span> de la trayectoria una tríada ortogonal orientada a la derecha (dextrógira).</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../../../_images/fig53-1.jpg"><img alt="Figura 53-1" src="../../../_images/fig53-1.jpg" style="width: 250px; height: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 53-1</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>En un punto genérico <span class="math notranslate nohighlight">\(P\)</span> de una trayectoria espacial, los vectores unitarios <span class="math notranslate nohighlight">\(\mathbf{t}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{n}\)</span> y <span class="math notranslate nohighlight">\(\mathbf{b}\)</span> definen tres planos mutuamente ortogonales:</p>
+<ol class="arabic simple">
+<li><p><strong>Plano osculador:</strong> contiene a los vectores <span class="math notranslate nohighlight">\(\mathbf{t}\)</span> y <span class="math notranslate nohighlight">\(\mathbf{n}\)</span>, y su ecuación vectorial es <span class="math notranslate nohighlight">\((\mathbf{R} - \mathbf{r}) \cdot \mathbf{b} = 0\)</span>.</p></li>
+<li><p><strong>Plano normal:</strong> está determinado por los vectores <span class="math notranslate nohighlight">\(\mathbf{n}\)</span> y <span class="math notranslate nohighlight">\(\mathbf{b}\)</span>, y se expresa mediante <span class="math notranslate nohighlight">\((\mathbf{R} - \mathbf{r}) \cdot \mathbf{t} = 0\)</span>.</p></li>
+<li><p><strong>Plano rectificador:</strong> contiene a los vectores <span class="math notranslate nohighlight">\(\mathbf{t}\)</span> y <span class="math notranslate nohighlight">\(\mathbf{b}\)</span>, respondiendo a la ecuación <span class="math notranslate nohighlight">\((\mathbf{R} - \mathbf{r}) \cdot \mathbf{n} = 0\)</span>.</p></li>
+</ol>
+<p>En todas estas formulaciones, <span class="math notranslate nohighlight">\(\mathbf{R}\)</span> denota el vector de posición de un punto arbitrario perteneciente al plano correspondiente.</p>
+</section>
+</section>
+<section id="superficies">
+<h2>Superficies<a class="headerlink" href="#superficies" title="Link to this heading"></a></h2>
+<p>Considérese una superficie descrita implícitamente por la relación <span class="math notranslate nohighlight">\(F(x, y, z) = 0\)</span>. Es posible obtener una representación paramétrica de dicha superficie expresando las coordenadas cartesianas <span class="math notranslate nohighlight">\(x\)</span>, <span class="math notranslate nohighlight">\(y\)</span> y <span class="math notranslate nohighlight">\(z\)</span> como funciones de dos parámetros independientes, denotados habitualmente como <span class="math notranslate nohighlight">\(u\)</span> y <span class="math notranslate nohighlight">\(v\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[x = f_1(u, v), \quad y = f_2(u, v), \quad z = f_3(u, v) \tag{53.10}\]</div>
+<p>Al fijar el parámetro <span class="math notranslate nohighlight">\(u\)</span> en un valor constante <span class="math notranslate nohighlight">\(u_0\)</span>, el sistema anterior se reduce a las ecuaciones de una curva espacial contenida íntegramente sobre la superficie (denominada <strong>curva :math:`u`</strong>):</p>
+<div class="math notranslate nohighlight">
+\[x = f_1(u_0, v), \quad y = f_2(u_0, v), \quad z = f_3(u_0, v) \tag{53.11}\]</div>
+<p>De manera análoga, al mantener el parámetro <span class="math notranslate nohighlight">\(v\)</span> en un valor constante <span class="math notranslate nohighlight">\(v_0\)</span>, se obtiene la representación paramétrica de una segunda trayectoria espacial sobre la superficie (denominada <strong>curva :math:`v`</strong>):</p>
+<div class="math notranslate nohighlight">
+\[x = f_1(u, v_0), \quad y = f_2(u, v_0), \quad z = f_3(u, v_0) \tag{53.12}\]</div>
+<p>Ambas familias de curvas paramétricas se intersecan en un punto <span class="math notranslate nohighlight">\(P\)</span> de la superficie, cuyas coordenadas quedan determinadas al sustituir simultáneamente <span class="math notranslate nohighlight">\(u = u_0\)</span> y <span class="math notranslate nohighlight">\(v = v_0\)</span> en las ecuaciones generales. Así, el vector de posición de un punto genérico <span class="math notranslate nohighlight">\(P\)</span> sobre la superficie viene dado por:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{r} = x\mathbf{i} + y\mathbf{j} + z\mathbf{k} = \mathbf{i}f_1(u, v) + \mathbf{j}f_2(u, v) + \mathbf{k}f_3(u, v) \tag{53.13}\]</div>
+<p>Si se considera que las curvas paramétricas <span class="math notranslate nohighlight">\(u\)</span> y <span class="math notranslate nohighlight">\(v\)</span> se cruzan en el punto <span class="math notranslate nohighlight">\(P\)</span>, entonces en dicha ubicación el vector derivada parcial respecto a <span class="math notranslate nohighlight">\(v\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial \mathbf{r}}{\partial v} = \mathbf{i} \frac{\partial}{\partial v} f_1(u_0, v) + \mathbf{j} \frac{\partial}{\partial v} f_2(u_0, v) + \mathbf{k} \frac{\partial}{\partial v} f_3(u_0, v)\]</div>
+<p>constituye un vector tangente a la curva <span class="math notranslate nohighlight">\(u\)</span>, mientras que el vector derivada parcial respecto a <span class="math notranslate nohighlight">\(u\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial \mathbf{r}}{\partial u} = \mathbf{i} \frac{\partial}{\partial u} f_1(u, v_0) + \mathbf{j} \frac{\partial}{\partial u} f_2(u, v_0) + \mathbf{k} \frac{\partial}{\partial u} f_3(u, v_0)\]</div>
+<p>representa un vector tangente a la curva <span class="math notranslate nohighlight">\(v\)</span>.</p>
+<p>… constituye un vector tangente a la curva <span class="math notranslate nohighlight">\(v\)</span>. Ambos vectores tangentes determinan un plano que corresponde precisamente al <strong>plano tangente</strong> a la superficie en el punto <span class="math notranslate nohighlight">\(P\)</span>. De manera natural, un vector perpendicular a dicho plano viene dado por el producto vectorial <span class="math notranslate nohighlight">\(\frac{\partial \mathbf{r}}{\partial u} \times \frac{\partial \mathbf{r}}{\partial v}\)</span>. En consecuencia, el vector <strong>normal unitario</strong> a la superficie en <span class="math notranslate nohighlight">\(P\)</span> se define mediante la expresión:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{n} = \frac{\frac{\partial \mathbf{r}}{\partial u} \times \frac{\partial \mathbf{r}}{\partial v}}{\left| \frac{\partial \mathbf{r}}{\partial u} \times \frac{\partial \mathbf{r}}{\partial v} \right|} \tag{53.14}\]</div>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="../../../_images/fig53-2.jpg"><img alt="Figura 53-2" src="../../../_images/fig53-2.jpg" style="width: 250px; height: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig. 53-2</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Si <span class="math notranslate nohighlight">\(\mathbf{R}\)</span> denota el vector de posición de un punto genérico situado sobre la recta normal a la superficie en <span class="math notranslate nohighlight">\(P\)</span>, su ecuación vectorial se formula como:</p>
+<div class="math notranslate nohighlight">
+\[(\mathbf{R} - \mathbf{r}) = k \left( \frac{\partial \mathbf{r}}{\partial u} \times \frac{\partial \mathbf{r}}{\partial v} \right) \tag{53.15}\]</div>
+<p>siendo <span class="math notranslate nohighlight">\(k\)</span> un parámetro escalar. Por otro lado, si <span class="math notranslate nohighlight">\(\mathbf{R}\)</span> representa el vector de posición de un punto cualquiera perteneciente al plano tangente a la superficie en <span class="math notranslate nohighlight">\(P\)</span>, la ecuación vectorial de dicho plano adopta la forma:</p>
+<div class="math notranslate nohighlight">
+\[(\mathbf{R} - \mathbf{r}) \cdot \left( \frac{\partial \mathbf{r}}{\partial u} \times \frac{\partial \mathbf{r}}{\partial v} \right) = 0 \tag{53.16}\]</div>
+</section>
+<section id="el-operador-nabla">
+<h2>El operador <span class="math notranslate nohighlight">\(\nabla\)</span><a class="headerlink" href="#el-operador-nabla" title="Link to this heading"></a></h2>
+<p>Como se estableció previamente, la derivada direccional de una función escalar <span class="math notranslate nohighlight">\(z = f(x, y)\)</span> evaluada en un punto arbitrario <span class="math notranslate nohighlight">\((x, y)\)</span> según una dirección que forma un ángulo <span class="math notranslate nohighlight">\(\theta\)</span> con el semieje positivo de las abscisas se expresa mediante:</p>
+<div class="math notranslate nohighlight">
+\[\frac{dz}{ds} = \frac{\partial f}{\partial x} \cos \theta + \frac{\partial f}{\partial y} \operatorname{sen} \theta\]</div>
+<p>Esta relación analítica puede reescribirse como el producto escalar de dos vectores bidimensionales:</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial f}{\partial x} \cos \theta + \frac{\partial f}{\partial y} \operatorname{sen} \theta = \left( \mathbf{i}\frac{\partial f}{\partial x} + \mathbf{j}\frac{\partial f}{\partial y} \right) \cdot (\mathbf{i}\cos \theta + \mathbf{j}\operatorname{sen} \theta)\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{53.17}\]</div>
+<p>En la factorización escalar previa, el término <span class="math notranslate nohighlight">\(\mathbf{a} = \mathbf{i}\cos\theta + \mathbf{j}\operatorname{sen}\theta\)</span> representa un vector unitario bidimensional cuya orientación forma un ángulo <span class="math notranslate nohighlight">\(\theta\)</span> respecto al semieje positivo de las abscisas. Por su parte, el primer factor de dicha expresión, al escribirse formalmente como <span class="math notranslate nohighlight">\(\left(\mathbf{i}\frac{\partial}{\partial x} + \mathbf{j}\frac{\partial}{\partial y}\right)f\)</span>, motiva la introducción del <strong>operador diferencial vectorial nabla</strong> (<span class="math notranslate nohighlight">\(\nabla\)</span>, también conocido como <em>del</em>), definido en el plano por:</p>
+<div class="math notranslate nohighlight">
+\[\nabla = \mathbf{i}\frac{\partial}{\partial x} + \mathbf{j}\frac{\partial}{\partial y} \tag{53.18}\]</div>
+<section id="gradiente-de-una-funcion-escalar">
+<h3>Gradiente de una función escalar<a class="headerlink" href="#gradiente-de-una-funcion-escalar" title="Link to this heading"></a></h3>
+<p>Dentro del formalismo del análisis vectorial, la aplicación de este operador sobre una función escalar diferenciable <span class="math notranslate nohighlight">\(f(x, y)\)</span> genera el campo vectorial <span class="math notranslate nohighlight">\(\nabla f = \mathbf{i}\frac{\partial f}{\partial x} + \mathbf{j}\frac{\partial f}{\partial y}\)</span>, el cual recibe la denominación de <strong>gradiente de :math:`f`</strong> (o <span class="math notranslate nohighlight">\(\operatorname{grad} f\)</span>). De la descomposición mediante producto escalar se deduce inmediatamente que la proyección ortogonal o componente escalar del vector <span class="math notranslate nohighlight">\(\nabla f\)</span> en la dirección de un vector unitario <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> equivale precisamente a la derivada direccional de <span class="math notranslate nohighlight">\(f\)</span> a lo largo de dicha orientación.</p>
+<p>Sea <span class="math notranslate nohighlight">\(\mathbf{r} = x\mathbf{i} + y\mathbf{j}\)</span> el vector de posición correspondiente a un punto arbitrario <span class="math notranslate nohighlight">\(P(x, y)\)</span> en el plano coordenado. Aplicando la regla de la cadena respecto al parámetro de longitud de arco <span class="math notranslate nohighlight">\(s\)</span>, la tasa de variación direccional se expresa de manera compacta como:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\frac{df}{ds} &amp;= \frac{\partial f}{\partial x}\frac{dx}{ds} + \frac{\partial f}{\partial y}\frac{dy}{ds} \\
+&amp;= \left(\mathbf{i}\frac{\partial f}{\partial x} + \mathbf{j}\frac{\partial f}{\partial y}\right) \cdot \left(\mathbf{i}\frac{dx}{ds} + \mathbf{j}\frac{dy}{ds}\right) \\
+&amp;= \nabla f \cdot \frac{d\mathbf{r}}{ds}
+\end{aligned}\end{split}\]</div>
+<p>Dado que <span class="math notranslate nohighlight">\(\frac{d\mathbf{r}}{ds}\)</span> es un vector de módulo unidad tangente a la trayectoria de desplazamiento, la definición geométrica del producto interno permite escribir:</p>
+<div class="math notranslate nohighlight">
+\[\frac{df}{ds} = |\nabla f|\cos\phi\]</div>
+<p>donde <span class="math notranslate nohighlight">\(\phi\)</span> denota el ángulo comprendido entre el vector gradiente <span class="math notranslate nohighlight">\(\nabla f\)</span> y el vector unitario de dirección <span class="math notranslate nohighlight">\(\frac{d\mathbf{r}}{ds}\)</span>. De esta relación trigonométrica se desprende que la razón de cambio <span class="math notranslate nohighlight">\(\frac{df}{ds}\)</span> alcanza su cota superior cuando <span class="math notranslate nohighlight">\(\cos\phi = 1\)</span> (es decir, para <span class="math notranslate nohighlight">\(\phi = 0\)</span>), condición que ocurre exclusivamente cuando ambos vectores comparten exactamente la misma dirección y sentido. En consecuencia, la tasa máxima de crecimiento de la función en un punto <span class="math notranslate nohighlight">\(P\)</span> posee una magnitud igual a la norma euclidiana <span class="math notranslate nohighlight">\(|\nabla f|\)</span> y se produce en la dirección especificada por el propio vector <span class="math notranslate nohighlight">\(\nabla f\)</span>, corroborando desde una perspectiva vectorial los resultados obtenidos previamente mediante el estudio de derivadas direccionales máximas.</p>
+</section>
+<section id="generalizacion-al-espacio-tridimensional-y-planos-tangentes">
+<h3>Generalización al espacio tridimensional y planos tangentes<a class="headerlink" href="#generalizacion-al-espacio-tridimensional-y-planos-tangentes" title="Link to this heading"></a></h3>
+<p>Al extender este formalismo a una función escalar de tres variables independientes, <span class="math notranslate nohighlight">\(w = F(x, y, z)\)</span>, el operador nabla actúa generando el vector gradiente en el espacio euclidiano tridimensional:</p>
+<div class="math notranslate nohighlight">
+\[\nabla F = \mathbf{i}\frac{\partial F}{\partial x} + \mathbf{j}\frac{\partial F}{\partial y} + \mathbf{k}\frac{\partial F}{\partial z}\]</div>
+<p>Bajo esta notación, la derivada direccional de <span class="math notranslate nohighlight">\(F(x, y, z)\)</span> evaluada en un punto genérico <span class="math notranslate nohighlight">\(P(x, y, z)\)</span> según la orientación definida por un vector unitario espacial <span class="math notranslate nohighlight">\(\mathbf{a} = a_1\mathbf{i} + a_2\mathbf{j} + a_3\mathbf{k}\)</span> adopta la forma:</p>
+<div class="math notranslate nohighlight">
+\[\frac{dF}{ds} = \nabla F \cdot \mathbf{a} \tag{53.19}\]</div>
+<p>Análogamente al análisis bidimensional, la magnitud <span class="math notranslate nohighlight">\(|\nabla F|\)</span> cuantifica el valor máximo que puede alcanzar la derivada direccional de <span class="math notranslate nohighlight">\(F(x, y, z)\)</span> en <span class="math notranslate nohighlight">\(P(x, y, z)\)</span>, orientándose dicho crecimiento máximo en la dirección del vector <span class="math notranslate nohighlight">\(\nabla F\)</span>.</p>
+<p>Finalmente, considérese una superficie de nivel definida implícitamente por la ecuación <span class="math notranslate nohighlight">\(F(x, y, z) = 0\)</span>. La ecuación cartesiana del plano tangente a dicha superficie en uno de sus puntos regulares <span class="math notranslate nohighlight">\(P_0(x_0, y_0, z_0)\)</span> admite una formulación vectorial directa mediante el gradiente:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+(x - x_0)\frac{\partial F}{\partial x} + (y - y_0)\frac{\partial F}{\partial y} + (z - z_0)\frac{\partial F}{\partial z} &amp;= 0 \\
+[(x - x_0)\mathbf{i} + (y - y_0)\mathbf{j} + (z - z_0)\mathbf{k}] \cdot \left[\mathbf{i}\frac{\partial F}{\partial x} + \mathbf{j}\frac{\partial F}{\partial y} + \mathbf{k}\frac{\partial F}{\partial z}\right] &amp;= 0
+\end{aligned}\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{53.20}\]</div>
+<p>donde todas las derivadas parciales se encuentran evaluadas específicamente en <span class="math notranslate nohighlight">\(P_0\)</span>. En esta identidad, el primer factor corresponde a un vector de desplazamiento arbitrario contenido en el plano tangente con origen en <span class="math notranslate nohighlight">\(P_0\)</span>; dado que su producto escalar con el segundo factor es nulo, se concluye que el vector gradiente <span class="math notranslate nohighlight">\(\nabla F\)</span>, evaluado en <span class="math notranslate nohighlight">\(P_0\)</span>, es estrictamente ortogonal al plano tangente y, por ende, define la dirección normal a la superficie en dicho punto.</p>
+</section>
+</section>
+<section id="divergencia-y-rotacional">
+<h2>Divergencia y rotacional<a class="headerlink" href="#divergencia-y-rotacional" title="Link to this heading"></a></h2>
+<p>Dada una función vectorial diferenciable en el espacio tridimensional definida como <span class="math notranslate nohighlight">\(\mathbf{F} = \mathbf{i}f_1(x, y, z) + \mathbf{j}f_2(x, y, z) + \mathbf{k}f_3(x, y, z)\)</span>, su <strong>divergencia</strong> —denotada habitualmente como <span class="math notranslate nohighlight">\(\operatorname{div}\mathbf{F}\)</span> o mediante el producto escalar simbólico <span class="math notranslate nohighlight">\(\nabla \cdot \mathbf{F}\)</span>— constituye una magnitud escalar dada por:</p>
+<div class="math notranslate nohighlight">
+\[\operatorname{div}\mathbf{F} = \nabla \cdot \mathbf{F} = \frac{\partial}{\partial x}f_1 + \frac{\partial}{\partial y}f_2 + \frac{\partial}{\partial z}f_3 \tag{53.21}\]</div>
+<p>Por otra parte, el <strong>rotacional</strong> de dicha función vectorial —simbolizado como <span class="math notranslate nohighlight">\(\operatorname{rot}\mathbf{F}\)</span> o mediante el producto vectorial <span class="math notranslate nohighlight">\(\nabla \times \mathbf{F}\)</span>— define un campo vectorial formulado a través del siguiente determinante simbólico:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\operatorname{rot}\mathbf{F} = \nabla \times \mathbf{F} &amp;= \begin{vmatrix} \mathbf{i} &amp; \mathbf{j} &amp; \mathbf{k} \\ \frac{\partial}{\partial x} &amp; \frac{\partial}{\partial y} &amp; \frac{\partial}{\partial z} \\ f_1 &amp; f_2 &amp; f_3 \end{vmatrix} \\
+&amp;= \left( \frac{\partial}{\partial y}f_3 - \frac{\partial}{\partial z}f_2 \right)\mathbf{i} + \left( \frac{\partial}{\partial z}f_1 - \frac{\partial}{\partial x}f_3 \right)\mathbf{j} + \left( \frac{\partial}{\partial x}f_2 - \frac{\partial}{\partial y}f_1 \right)\mathbf{k}
+\end{aligned}\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\tag{53.22}\]</div>
+</section>
+<section id="integracion-vectorial">
+<h2>Integración vectorial<a class="headerlink" href="#integracion-vectorial" title="Link to this heading"></a></h2>
+<p>El análisis integral de funciones vectoriales se aborda fundamentalmente mediante la integración ordinaria respecto a un parámetro escalar y a través de las denominadas <strong>integrales de línea</strong> (o curvilíneas).</p>
+<p>Para ilustrar la integración ordinaria, considérese la función vectorial dependiente de la variable escalar <span class="math notranslate nohighlight">\(u\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{F}(u) = \mathbf{i}\cos u + \mathbf{j}\operatorname{sen} u + au\mathbf{k}\]</div>
+<p>cuya derivada respecto a <span class="math notranslate nohighlight">\(u\)</span> viene dada por:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{F}'(u) = -\mathbf{i}\operatorname{sen} u + \mathbf{j}\cos u + a\mathbf{k}\]</div>
+<p>Al integrar indefinidamente esta expresión componente a componente se recupera la primitiva vectorial salvo un vector constante arbitrario <span class="math notranslate nohighlight">\(\mathbf{c}\)</span> (independiente de <span class="math notranslate nohighlight">\(u\)</span>):</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\int \mathbf{F}'(u) \, du &amp;= \int (-\mathbf{i}\operatorname{sen} u + \mathbf{j}\cos u + a\mathbf{k}) \, du \\
+&amp;= \mathbf{i}\int -\operatorname{sen} u \, du + \mathbf{j}\int \cos u \, du + \mathbf{k}\int a \, du \\
+&amp;= \mathbf{i}\cos u + \mathbf{j}\operatorname{sen} u + au\mathbf{k} + \mathbf{c} \\
+&amp;= \mathbf{F}(u) + \mathbf{c}
+\end{aligned}\end{split}\]</div>
+<p>De manera análoga al teorema fundamental del cálculo escalar, la integral definida en el intervalo comprendido entre <span class="math notranslate nohighlight">\(u = a\)</span> y <span class="math notranslate nohighlight">\(u = b\)</span> se evalúa mediante:</p>
+<div class="math notranslate nohighlight">
+\[\int_{u=a}^{u=b} \mathbf{F}'(u) \, du = \left[ \mathbf{F}(u) + \mathbf{c} \right]_{u=a}^{u=b} = \mathbf{F}(b) - \mathbf{F}(a)\]</div>
+<section id="integrales-de-linea-curvilineas">
+<h3>Integrales de línea (curvilíneas)<a class="headerlink" href="#integrales-de-linea-curvilineas" title="Link to this heading"></a></h3>
+<p>Considérense dos puntos <span class="math notranslate nohighlight">\(P_0\)</span> y <span class="math notranslate nohighlight">\(P_1\)</span> en el espacio tridimensional conectados mediante una trayectoria o arco <span class="math notranslate nohighlight">\(C\)</span>. Dicha trayectoria puede consistir en un segmento rectilíneo, en un tramo de una curva espacial paramétrica <span class="math notranslate nohighlight">\(x = g_1(t)\)</span>, <span class="math notranslate nohighlight">\(y = g_2(t)\)</span>, <span class="math notranslate nohighlight">\(z = g_3(t)\)</span>, o bien en la unión de diversos subarcos regulares; en cualquier caso, se asume que <span class="math notranslate nohighlight">\(C\)</span> es continua en todos sus puntos y carece de autointersecciones.</p>
+<p>Sea además un campo vectorial continuo:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{F} = \mathbf{F}(x, y, z) = \mathbf{i}f_1(x, y, z) + \mathbf{j}f_2(x, y, z) + \mathbf{k}f_3(x, y, z)\]</div>
+<p>que asocia a cada punto de una región que contiene a <span class="math notranslate nohighlight">\(C\)</span> —y, en particular, a todo punto perteneciente a <span class="math notranslate nohighlight">\(C\)</span>— un vector de magnitud y dirección determinadas. Finalmente, la ubicación espacial de cualquier punto sobre la trayectoria queda descrita por el vector de posición:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{r} = x\mathbf{i} + y\mathbf{j} + z\mathbf{k} \tag{53.23}\]</div>
+<p>La integral definida a lo largo del camino <span class="math notranslate nohighlight">\(C\)</span> desde <span class="math notranslate nohighlight">\(P_0\)</span> hasta <span class="math notranslate nohighlight">\(P_1\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\int_{C}^{P_1} \left( \mathbf{F} \cdot \frac{d\mathbf{r}}{ds} \right) ds = \int_{P_0}^{P_1} \mathbf{F} \cdot d\mathbf{r} \tag{53.24}\]</div>
+<p>recibe la denominación de <strong>integral de línea</strong> (o curvilínea).</p>
+<p>Como aplicación física fundamental, si <span class="math notranslate nohighlight">\(\mathbf{F}\)</span> representa un campo de fuerzas, el trabajo mecánico realizado por dicha fuerza al desplazar una partícula a lo largo del diferencial de arco <span class="math notranslate nohighlight">\(d\mathbf{r}\)</span> viene dado por el producto escalar:</p>
+<div class="math notranslate nohighlight">
+\[|\mathbf{F}| |\mathbf{r}| \cos\theta = \mathbf{F} \cdot d\mathbf{r}\]</div>
+<p>De este modo, el trabajo total efectuado al trasladar la partícula desde <span class="math notranslate nohighlight">\(P_0\)</span> hasta <span class="math notranslate nohighlight">\(P_1\)</span> a lo largo de la trayectoria <span class="math notranslate nohighlight">\(C\)</span> se calcula mediante la expresión integral:</p>
+<div class="math notranslate nohighlight">
+\[\int_{P_0}^{P_1} \mathbf{F} \cdot d\mathbf{r}\]</div>
+<p>Teniendo en cuenta la definición diferencial del vector de posición <span class="math notranslate nohighlight">\(d\mathbf{r} = \mathbf{i}\,dx + \mathbf{j}\,dy + \mathbf{k}\,dz\)</span>, la integral curvilínea adopta la forma paramétrica cartesiana:</p>
+<div class="math notranslate nohighlight">
+\[\int_{P_0}^{P_1} \mathbf{F} \cdot d\mathbf{r} = \int_{P_0}^{P_1} (f_1 \, dx + f_2 \, dy + f_3 \, dz) \tag{53.25}\]</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="capitulo-52.html" class="btn btn-neutral float-left" title="Capítulo 52 - Derivadas direccionales. Valores máximo y mínimo" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="capitulo-54.html" class="btn btn-neutral float-right" title="Capítulo 54 - Integrales dobles e iteradas" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Raul Vilchez.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

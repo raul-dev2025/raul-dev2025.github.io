@@ -1,0 +1,363 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capítulo 49 - Diferencial total y diferenciabilidad &mdash; TecnicoSistemas (v2.2.0) 2.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=193045fc" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/simulation.png"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../../_static/js/theme.js?v=0e654b99"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Capítulo 50 - Vectores en el espacio" href="capitulo-50.html" />
+    <link rel="prev" title="Capítulo 48 - Derivadas parciales" href="capitulo-48.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+  <div class="wy-side-nav-search" style="background: #2980B9">
+    <a href="https://raulvilchez.org/" class="icon icon-home" title="Técnico de Sistemas">TécnicoSistemas</a>
+
+    <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" />
+    </form>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/academico/index.html">Técnico Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/profesional/index.html">Sistema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Hub/desarrollo/index.html">Development</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../01_Hardware/index.html">Índice de Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../02_Kernel/index.html">Kernel documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../03_Operating_Systems/index.html">Índice de Sistemas Operativos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../04_System_Administration/index.html">Índice de Administración de Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../05_Networking/index.html">Índice de Redes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../06_Software_and_Applications/index.html">Índice de Software, Aplicaciones y Supuestos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../07_Development/index.html">Índice de Desarrollo</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Unordered Topics</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../gitTrackNoStage.html">Tracking Untracked Files Without Staging Them</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gitSplitHunks.html">Splitting Files into Smaller Hunks for Staging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stagedLogs.html">Viewing the Log of Staged Changes in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stashedTask.html">Viewing Stashed Changes in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stashingFiles.html">Stashing Files Independently in Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gitIssue.html">How to Open a GitHub Issue for LTP Kernel Headers Problem</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Herramientas de Graficación y Maths</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="index.html#calculo">Cálculo</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="capitulo-1.html">Capítulo 1 - Sistemas de coordenadas lineales. Valor absoluto. Desigualdades</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-2.html">Capítulo 2 - Sistemas de coordenadas rectangulares</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-3.html">Capítulo 3 - Rectas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-4.html">Capítulo 4 - Círculos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-5.html">Capítulo 5 - Ecuaciones y sus gráficas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-6.html">Capítulo 6 - Funciones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-7.html">Capítulo 7 - Límites</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-8.html">Capítulo 8 - Continuidad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-9.html">Capítulo 9 - La derivada</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-10.html">Capítulo 10 - Reglas para derivar funciones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-11.html">Capítulo 11 - Derivación implícita</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-12.html">Capítulo 12 - Rectas tangentes y normales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-13.html">Capítulo 13 - Teorema del valor medio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-14.html">Capítulo 14 - Valores máximos y mínimos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-15.html">Capítulo 15 - Dibujo de curvas. Concavidad. Simetría</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-16.html">Capítulo 16 - Repaso de Trigonometría</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-17.html">Capítulo 17 - Derivación de funciones trigonométricas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-18.html">Capítulo 18 - Funciones trigonométricas inversas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-19.html">Capítulo 19 - Movimiento rectilíneo y circular</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-20.html">Capítulo 20 - Razones o tasas de cambio relacionadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-21.html">Capítulo 21 - Diferenciales. Método de Newton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-22.html">Capítulo 22 - Antiderivadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-23.html">Capítulo 23 - La integral definida. Área bajo una curva</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-24.html">Capítulo 24 - Teorema fundamental del cálculo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-25.html">Capítulo 25 - El logaritmo natural</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-26.html">Capítulo 26 - Funciones exponenciales y logarítmicas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-27.html">Capítulo 27 - Regla de L’Hôpital</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-28.html">Capítulo 28 - Crecimiento y decrecimiento exponencial</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-29.html">Capítulo 29 - Área y longitud de arco</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-30.html">Capítulo 30 - Aplicaciones de integración II: Volumen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-31.html">Capítulo 31 - Técnicas de integración I: Integración por partes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-32.html">Capítulo 32 - Técnicas de integración II</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-33.html">Capítulo 33 - Técnicas de integración III: Fracciones parciales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-34.html">Capítulo 34 - Sustituciones misceláneas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-35.html">Capítulo 35 - Integrales impropias</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-36.html">Capítulo 36 - Área de una superficie de revolución</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-37.html">Capítulo 37 - Representación paramétrica de curvas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-38.html">Capítulo 38 - Curvatura</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-39.html">Capítulo 39 - Vectores en un plano</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-40.html">Capítulo 40 - Movimiento curvilíneo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-41.html">Capítulo 41 - Coordenadas polares</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-42.html">Capítulo 42 - Sucesiones infinitas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-43.html">Capítulo 43 - Series infinitas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-44.html">Capítulo 44 - Series con términos positivos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-45.html">Capítulo 45 - Series alternadas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-46.html">Capítulo 46 - Series de potencias</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-47.html">Capítulo 47 - Series de Taylor y Maclaurin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-48.html">Capítulo 48 - Derivadas parciales</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Capítulo 49 - Diferencial total y diferenciabilidad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-50.html">Capítulo 50 - Vectores en el espacio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-51.html">Capítulo 51 - Superficies y curvas en el espacio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-52.html">Capítulo 52 - Derivadas direccionales. Valores máximo y mínimo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-53.html">Capítulo 53 - Derivación e integración de vectores</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-54.html">Capítulo 54 - Integrales dobles e iteradas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-55.html">Capítulo 55 - Centroides y momentos de inercia de áreas planas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-56.html">Capítulo 56 - Integración doble aplicada al volumen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-57.html">Capítulo 57 - Integrales triples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-58.html">Capítulo 58 - Masas de densidad variable</a></li>
+<li class="toctree-l4"><a class="reference internal" href="capitulo-59.html">Capítulo 59 - Ecuaciones diferenciales de primer y sefundo orden</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Ejercicios/index.html">Ejercicios</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simbolos.html">Símbolos matemáticos</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#contenidos-de-la-seccion">Contenidos de la Sección</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../aws-overview.html">AWS (Amazon Web Services)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mailDrafts.html">Saving Draft Emails with the <code class="docutils literal notranslate"><span class="pre">mail</span></code> Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mailCmds.html">Linux Mail Command Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pathTruncator.html">Integrating Path Truncation into Read the Docs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../regexNotation.html">REGEX notation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_diffCounter.html">How to Get a Resumed (Counter) Output Using <code class="docutils literal notranslate"><span class="pre">diff</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verticalS.html">Vertical Space in reStructuredText</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeToLog.html">What Happens When You Pipe a Build Process to <code class="docutils literal notranslate"><span class="pre">less</span></code>: Processor Impact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardening-timedate-summary.html">Network Debugging Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardening-timedate.html">Network Connectivity Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../keyboard_debug.html">Debugging Linux Keyboard Ctrl Key Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../commitTypes.html">Tipos de Commits Estándar</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../siglas.html">Siglas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../changelog.html">Release Notes &amp; Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">TecnicoSistemas (v2.2.0)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Unordered Topics</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Herramientas de Graficación y Maths</a></li>
+      <li class="breadcrumb-item active">Capítulo 49 - Diferencial total y diferenciabilidad</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/99_General/miscellaneous/Maths/capitulo-49.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="capitulo-49-diferencial-total-y-diferenciabilidad">
+<h1>Capítulo 49 - Diferencial total y diferenciabilidad<a class="headerlink" href="#capitulo-49-diferencial-total-y-diferenciabilidad" title="Link to this heading"></a></h1>
+<section id="diferencial-total">
+<h2>Diferencial total<a class="headerlink" href="#diferencial-total" title="Link to this heading"></a></h2>
+<p>Sean <span class="math notranslate nohighlight">\(z = f(x, y)\)</span> una función de dos variables y <span class="math notranslate nohighlight">\(\Delta x\)</span>, <span class="math notranslate nohighlight">\(\Delta y\)</span> incrementos arbitrarios asignados a las variables independientes <span class="math notranslate nohighlight">\(x\)</span> e <span class="math notranslate nohighlight">\(y\)</span>, respectivamente. El cambio absoluto resultante en la variable dependiente <span class="math notranslate nohighlight">\(z\)</span>, denotado como <span class="math notranslate nohighlight">\(\Delta z\)</span>, se define formalmente mediante la expresión:</p>
+<div class="math notranslate nohighlight">
+\[\Delta z = f(x + \Delta x, y + \Delta y) - f(x, y) \tag{49.1}\]</div>
+<p>Por su parte, la <strong>diferencial total</strong> <span class="math notranslate nohighlight">\(dz\)</span> aproxima dicho incremento y se define analíticamente como:</p>
+<div class="math notranslate nohighlight">
+\[\Delta z \approx dz = \frac{\partial z}{\partial x} \Delta x + \frac{\partial z}{\partial y} \Delta y = f_x(x, y) \Delta x + f_y(x, y) \Delta y \tag{49.2}\]</div>
+<p>A partir de la función identidad <span class="math notranslate nohighlight">\(z = f(x, y) = x\)</span>, se obtiene <span class="math notranslate nohighlight">\(\frac{\partial z}{\partial x} = 1\)</span> y <span class="math notranslate nohighlight">\(\frac{\partial z}{\partial y} = 0\)</span>, de modo que <span class="math notranslate nohighlight">\(dz = \Delta x\)</span> (es decir, <span class="math notranslate nohighlight">\(dx = \Delta x\)</span>). De manera completamente análoga, se cumple que <span class="math notranslate nohighlight">\(dy = \Delta y\)</span>. Por consiguiente, al sustituir en la ecuación (49.2), la expresión de la diferencial total adopta la forma estándar:</p>
+<div class="math notranslate nohighlight">
+\[dz = \frac{\partial z}{\partial x} dx + \frac{\partial z}{\partial y} dy = f_x(x, y) dx + f_y(x, y) dy \tag{49.3}\]</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>La diferencial total <span class="math notranslate nohighlight">\(dz\)</span> también se denota de manera equivalente como <span class="math notranslate nohighlight">\(df\)</span>.</p>
+</div>
+<section id="extension-a-mas-variables">
+<h3>Extensión a más variables<a class="headerlink" href="#extension-a-mas-variables" title="Link to this heading"></a></h3>
+<p>Estas definiciones operativas pueden extenderse de forma directa a funciones de tres o más variables independientes. Por ejemplo, si se considera una función del tipo <span class="math notranslate nohighlight">\(u = f(x, y, z)\)</span>, su diferencial total <span class="math notranslate nohighlight">\(du\)</span> se expresa mediante la siguiente relación:</p>
+<div class="math notranslate nohighlight">
+\[du = \frac{\partial u}{\partial x} dx + \frac{\partial u}{\partial y} dy + \frac{\partial u}{\partial z} dz = f_x(x, y, z) dx + f_y(x, y, z) dy + f_z(x, y, z) dz\]</div>
+<p><strong>EJEMPLO 1:</strong> Sea <span class="math notranslate nohighlight">\(z = x \cos y - 2x^2 + 3\)</span>. Entonces <span class="math notranslate nohighlight">\(\frac{\partial z}{\partial x} = \cos y - 4x\)</span> y <span class="math notranslate nohighlight">\(\frac{\partial z}{\partial y} = -x \operatorname{sen} y\)</span>. Por consiguiente, la diferencial total para <span class="math notranslate nohighlight">\(z\)</span> es:</p>
+<div class="math notranslate nohighlight">
+\[dz = (\cos y - 4x)\, dx - (x \operatorname{sen} y)\, dy\]</div>
+<p>En el caso de una función de una variable <span class="math notranslate nohighlight">\(y = f(x)\)</span>, se utilizó el principio de aproximación <span class="math notranslate nohighlight">\(\Delta y \approx f'(x)\, \Delta x = dy\)</span> para estimar los valores de <span class="math notranslate nohighlight">\(f\)</span>. Sin embargo, en el caso de una función <span class="math notranslate nohighlight">\(z = f(x, y)\)</span> de dos variables, la función <span class="math notranslate nohighlight">\(f\)</span> tiene que satisfacer una condición especial para hacer posibles buenas aproximaciones.</p>
+</section>
+</section>
+<section id="diferenciabilidad">
+<h2>Diferenciabilidad<a class="headerlink" href="#diferenciabilidad" title="Link to this heading"></a></h2>
+<p>Se dice que una función <span class="math notranslate nohighlight">\(z = f(x, y)\)</span> es <strong>diferenciable</strong> en <span class="math notranslate nohighlight">\((a, b)\)</span> si existen las funciones <span class="math notranslate nohighlight">\(\epsilon_1\)</span> y <span class="math notranslate nohighlight">\(\epsilon_2\)</span> tales que</p>
+<div class="math notranslate nohighlight">
+\[\Delta z = f_x(a, b)\, \Delta x + f_y(a, b)\, \Delta y + \epsilon_1\, \Delta x + \epsilon_2\, \Delta y \tag{49.4}\]</div>
+<p>y</p>
+<div class="math notranslate nohighlight">
+\[\lim_{(\Delta x, \Delta y) \to (0, 0)} \epsilon_1 = \lim_{(\Delta x, \Delta y) \to (0, 0)} \epsilon_2 = 0\]</div>
+<p>Se observa que la fórmula (49.4) puede escribirse como</p>
+<div class="math notranslate nohighlight">
+\[\Delta z = dz + \epsilon_1\, \Delta x + \epsilon_2\, \Delta y \tag{49.5}\]</div>
+<p>Se dice que <span class="math notranslate nohighlight">\(z = f(x, y)\)</span> es diferenciable en un conjunto <span class="math notranslate nohighlight">\(A\)</span> si es diferenciable en cada punto de <span class="math notranslate nohighlight">\(A\)</span>.</p>
+<p>Como en el caso de una variable, la diferenciabilidad implica continuidad (ver problema 23).</p>
+<p><strong>EJEMPLO 2:</strong> Observar que <span class="math notranslate nohighlight">\(z = f(x, y) = x + 2y^2\)</span> es diferenciable en todos los puntos <span class="math notranslate nohighlight">\((a, b)\)</span>. Se observa que <span class="math notranslate nohighlight">\(f_x(x, y) = 1\)</span> y <span class="math notranslate nohighlight">\(f_y(x, y) = 4y\)</span>. Entonces</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\Delta z &amp;= f(a + \Delta x, b + \Delta y) - f(a, b) = a + \Delta x + 2(b + \Delta y)^2 - a - 2b^2 \\
+&amp;= \Delta x + 4b\, \Delta y + 2(\Delta y)^2 = f_x(a, b)\, \Delta x + f_y(a, b)\, \Delta y + (2\,\Delta y)\,\Delta y\end{split}\]</div>
+<p>Sea <span class="math notranslate nohighlight">\(\epsilon_1 = 0\)</span> y <span class="math notranslate nohighlight">\(\epsilon_2 = 2\,\Delta y\)</span>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Ver <a class="reference internal" href="capitulo-10.html#productos-notables"><span class="std std-ref">Productos notables</span></a>.</p>
+</div>
+<section id="definicion">
+<h3>Definición<a class="headerlink" href="#definicion" title="Link to this heading"></a></h3>
+<p>Por <strong>conjunto abierto</strong> en un plano se entiende un conjunto <span class="math notranslate nohighlight">\(A\)</span> de puntos en el plano, tales que cada punto de <span class="math notranslate nohighlight">\(A\)</span> pertenece a un disco abierto que está incluido en <span class="math notranslate nohighlight">\(A\)</span>.</p>
+<p>Un ejemplo de conjunto abierto es un disco abierto en el interior de un rectángulo.</p>
+</section>
+<section id="teorema-49-1">
+<h3>Teorema 49.1<a class="headerlink" href="#teorema-49-1" title="Link to this heading"></a></h3>
+<p>Asumir que <span class="math notranslate nohighlight">\(f(x, y)\)</span> es tal que <span class="math notranslate nohighlight">\(f\)</span>, <span class="math notranslate nohighlight">\(f_x\)</span> y <span class="math notranslate nohighlight">\(f_y\)</span> son continuas en un conjunto abierto <span class="math notranslate nohighlight">\(A\)</span>. Entonces <span class="math notranslate nohighlight">\(f\)</span> es diferenciable en <span class="math notranslate nohighlight">\(A\)</span>.</p>
+<p>Para la demostración, ver el problema 43.</p>
+<p><strong>EJEMPLO 3:</strong> Sea <span class="math notranslate nohighlight">\(z = f(x, y) = \sqrt{9 - x^2 - y^2}\)</span>. Entonces <span class="math notranslate nohighlight">\(f_x = \frac{-x}{\sqrt{9 - x^2 - y^2}}\)</span> y <span class="math notranslate nohighlight">\(f_y = \frac{-y}{\sqrt{9 - x^2 - y^2}}\)</span>. Por el teorema 49.1, <span class="math notranslate nohighlight">\(f\)</span> es diferenciable en el disco abierto de radio <span class="math notranslate nohighlight">\(3\)</span> y centro en el origen <span class="math notranslate nohighlight">\((0, 0)\)</span> (donde los denominadores de <span class="math notranslate nohighlight">\(f_x\)</span> y <span class="math notranslate nohighlight">\(f_y\)</span> existen y son continuos). En ese disco, <span class="math notranslate nohighlight">\(x^2 + y^2 &lt; 9\)</span>. Se toma el punto <span class="math notranslate nohighlight">\((a, b) = (1, 2)\)</span> y se evalúa el cambio <span class="math notranslate nohighlight">\(\Delta z\)</span> cuando se mueve de <span class="math notranslate nohighlight">\((1, 2)\)</span> a <span class="math notranslate nohighlight">\((1.03, 2.01)\)</span>. Entonces, <span class="math notranslate nohighlight">\(\Delta x = 0.03\)</span> y <span class="math notranslate nohighlight">\(\Delta y = 0.01\)</span>. Se aproxima <span class="math notranslate nohighlight">\(\Delta z\)</span> por</p>
+<div class="math notranslate nohighlight">
+\[dz = f_x(1, 2)\,\Delta x + f_y(1, 2)\,\Delta y = \frac{-1}{2}(0.03) + \frac{-2}{2}(0.01) = -0.0254\]</div>
+<p>La diferencia real <span class="math notranslate nohighlight">\(\Delta z\)</span> es</p>
+<div class="math notranslate nohighlight">
+\[\sqrt{9 - (1.03)^2 - (2.01)^2} - \sqrt{9 - 1 - 4} \sim 1.9746 - 2 = -0.0254\]</div>
+</section>
+</section>
+<section id="reglas-de-la-cadena">
+<h2>Reglas de la cadena<a class="headerlink" href="#reglas-de-la-cadena" title="Link to this heading"></a></h2>
+<p>La regla de la cadena (<span class="math notranslate nohighlight">\(2 \to 1\)</span>): Sea <span class="math notranslate nohighlight">\(z = f(x, y)\)</span>, donde <span class="math notranslate nohighlight">\(f\)</span> es diferenciable, y sea <span class="math notranslate nohighlight">\(x = g(t)\)</span> e <span class="math notranslate nohighlight">\(y = h(t)\)</span>, donde <span class="math notranslate nohighlight">\(g\)</span> y <span class="math notranslate nohighlight">\(h\)</span> son funciones diferenciables de una variable. Entonces <span class="math notranslate nohighlight">\(z = f(g(t), h(t))\)</span> es una función diferenciable de una variable, y</p>
+<div class="math notranslate nohighlight">
+\[\frac{dz}{dt} = \frac{\partial z}{\partial x} \frac{dx}{dt} + \frac{\partial z}{\partial y} \frac{dy}{dt} \tag{49.6}\]</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Conviene prestar atención al doble significado de las variables <span class="math notranslate nohighlight">\(z\)</span>, <span class="math notranslate nohighlight">\(x\)</span> e <span class="math notranslate nohighlight">\(y\)</span> en la fórmula (49.6). En el término <span class="math notranslate nohighlight">\(\frac{dz}{dt}\)</span>, la variable <span class="math notranslate nohighlight">\(z\)</span> representa a la función compuesta <span class="math notranslate nohighlight">\(f(g(t), h(t))\)</span>, mientras que en <span class="math notranslate nohighlight">\(\frac{\partial z}{\partial x}\)</span> y <span class="math notranslate nohighlight">\(\frac{\partial z}{\partial y}\)</span>, <span class="math notranslate nohighlight">\(z\)</span> denota a la función original <span class="math notranslate nohighlight">\(f(x, y)\)</span>. De igual forma, en <span class="math notranslate nohighlight">\(\frac{\partial z}{\partial x}\)</span>, la variable <span class="math notranslate nohighlight">\(x\)</span> actúa como una variable independiente, mientras que en <span class="math notranslate nohighlight">\(\frac{dx}{dt}\)</span>, <span class="math notranslate nohighlight">\(x\)</span> denota la función <span class="math notranslate nohighlight">\(g(t)\)</span>. En consecuencia, ambas expresiones poseen significados conceptuales distintos.</p>
+</div>
+<p>Para demostrar la relación (49.6), se observa primeramente que, en virtud de la ecuación (49.4):</p>
+<div class="math notranslate nohighlight">
+\[\Delta z = \frac{\partial z}{\partial x} \Delta x + \frac{\partial z}{\partial y} \Delta y + \epsilon_1 \Delta x + \epsilon_2 \Delta y\]</div>
+<p>Dividiendo toda la expresión entre el incremento <span class="math notranslate nohighlight">\(\Delta t\)</span>, se obtiene:</p>
+<div class="math notranslate nohighlight">
+\[\frac{\Delta z}{\Delta t} = \frac{\partial z}{\partial x} \frac{\Delta x}{\Delta t} + \frac{\partial z}{\partial y} \frac{\Delta y}{\Delta t} + \epsilon_1 \frac{\Delta x}{\Delta t} + \epsilon_2 \frac{\Delta y}{\Delta t}\]</div>
+<p>Al tomar el límite cuando <span class="math notranslate nohighlight">\(\Delta t \to 0\)</span>, dado que las funciones <span class="math notranslate nohighlight">\(g\)</span> y <span class="math notranslate nohighlight">\(h\)</span> son diferenciables, resultan ser continuas. Por consiguiente, cuando <span class="math notranslate nohighlight">\(\Delta t \to 0\)</span>, se verifica que <span class="math notranslate nohighlight">\(\Delta x \to 0\)</span> y <span class="math notranslate nohighlight">\(\Delta y \to 0\)</span>, lo que a su vez implica que <span class="math notranslate nohighlight">\(\epsilon_1 \to 0\)</span> y <span class="math notranslate nohighlight">\(\epsilon_2 \to 0\)</span>. De este modo, la ecuación se reduce a:</p>
+<div class="math notranslate nohighlight">
+\[\frac{dz}{dt} = \frac{\partial z}{\partial x} \frac{dx}{dt} + \frac{\partial z}{\partial y} \frac{dy}{dt} + 0 \cdot \left(\frac{dx}{dt}\right) + 0 \cdot \left(\frac{dy}{dt}\right) = \frac{\partial z}{\partial x} \frac{dx}{dt} + \frac{\partial z}{\partial y} \frac{dy}{dt}\]</div>
+<section id="ejemplo-4">
+<h3>EJEMPLO 4<a class="headerlink" href="#ejemplo-4" title="Link to this heading"></a></h3>
+<p>Dada la función <span class="math notranslate nohighlight">\(z = xy + \operatorname{sen} x\)</span>, con <span class="math notranslate nohighlight">\(x = t^2\)</span> e <span class="math notranslate nohighlight">\(y = \cos t\)</span>. Se observa primeramente que:</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial z}{\partial x} = y + \cos x \quad \text{y} \quad \frac{\partial z}{\partial y} = x\]</div>
+<p>Además, derivando respecto al parámetro <span class="math notranslate nohighlight">\(t\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\frac{dx}{dt} = 2t \quad \text{y} \quad \frac{dy}{dt} = -\operatorname{sen} t\]</div>
+<p>Expresando <span class="math notranslate nohighlight">\(z\)</span> en función directa de <span class="math notranslate nohighlight">\(t\)</span>, se tiene <span class="math notranslate nohighlight">\(z = t^2 \cos t + \operatorname{sen}(t^2)\)</span>. Aplicando la fórmula de la regla de la cadena (49.6):</p>
+<div class="math notranslate nohighlight">
+\[\frac{dz}{dt} = (y + \cos x) 2t + x (-\operatorname{sen} t) = (\cos t + \cos(t^2)) 2t - t^2 \operatorname{sen} t\]</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>En este ejemplo en particular, el lector puede verificar el resultado calculando directamente <span class="math notranslate nohighlight">\(D_t(t^2 \cos t + \operatorname{sen}(t^2))\)</span>.</p>
+</div>
+</section>
+<section id="regla-de-la-cadena-2-to-2">
+<h3>Regla de la cadena <span class="math notranslate nohighlight">\((2 \to 2)\)</span><a class="headerlink" href="#regla-de-la-cadena-2-to-2" title="Link to this heading"></a></h3>
+<p>Sea <span class="math notranslate nohighlight">\(z = f(x, y)\)</span> una función diferenciable, y supónganse las relaciones <span class="math notranslate nohighlight">\(x = g(t, s)\)</span> e <span class="math notranslate nohighlight">\(y = h(t, s)\)</span>, donde <span class="math notranslate nohighlight">\(g\)</span> y <span class="math notranslate nohighlight">\(h\)</span> son funciones diferenciables respecto a dos variables. En tal caso, <span class="math notranslate nohighlight">\(z = f(g(t, s), h(t, s))\)</span> constituye una función diferenciable de dos variables independientes, cuyas derivadas parciales vienen dadas por:</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial z}{\partial t} = \frac{\partial z}{\partial x} \frac{\partial x}{\partial t} + \frac{\partial z}{\partial y} \frac{\partial y}{\partial t} \quad \text{y} \quad \frac{\partial z}{\partial s} = \frac{\partial z}{\partial x} \frac{\partial x}{\partial s} + \frac{\partial z}{\partial y} \frac{\partial y}{\partial s} \tag{49.7}\]</div>
+<p>Nuevamente, como en la regla de la cadena anterior, los símbolos <span class="math notranslate nohighlight">\(z\)</span>, <span class="math notranslate nohighlight">\(x\)</span> e <span class="math notranslate nohighlight">\(y\)</span> poseen dos significados según el contexto operativo.</p>
+<p>Esta regla de la cadena puede considerarse como un caso generalizador del esquema <span class="math notranslate nohighlight">\((2 \to 1)\)</span>. En efecto, la derivada parcial <span class="math notranslate nohighlight">\(\frac{\partial z}{\partial t}\)</span> en la relación (49.7) equivale a la derivada ordinaria <span class="math notranslate nohighlight">\(\frac{dz}{dt}\)</span> de la fórmula (49.6) al tratar a la variable <span class="math notranslate nohighlight">\(s\)</span> como una constante. Por consiguiente, la estructura analítica para <span class="math notranslate nohighlight">\(\frac{\partial z}{\partial t}\)</span> es idéntica a la fórmula de <span class="math notranslate nohighlight">\(\frac{dz}{dt}\)</span>.</p>
+</section>
+<section id="ejemplo-5">
+<h3>EJEMPLO 5<a class="headerlink" href="#ejemplo-5" title="Link to this heading"></a></h3>
+<p>Sea <span class="math notranslate nohighlight">\(z = e^x \operatorname{sen} y\)</span>, con <span class="math notranslate nohighlight">\(x = ts^2\)</span> e <span class="math notranslate nohighlight">\(y = t + 2s\)</span>.</p>
+<p>Calculando las derivadas parciales elementales:</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial z}{\partial x} = e^x \operatorname{sen} y, \quad \frac{\partial z}{\partial y} = e^x \cos y, \quad \frac{\partial x}{\partial t} = s^2, \quad \frac{\partial y}{\partial t} = 1\]</div>
+<p>Por consiguiente, aplicando la primera ecuación del sistema (49.7):</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\frac{\partial z}{\partial t} &amp;= (e^x \operatorname{sen} y) s^2 + (e^x \cos y) 1 = e^x (s^2 \operatorname{sen} y + \cos y) \\
+&amp;= e^{ts^2} (s^2 \operatorname{sen}(t + 2s) + \cos(t + 2s))
+\end{aligned}\end{split}\]</div>
+<p>De igual forma,</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial z}{\partial s} = 2(e^x \operatorname{sen} y) ts + 2(e^x \cos y) = 2e^{ts^2} (ts\operatorname{sen}(t + 2s) + \cos(t + 2s))\]</div>
+<p>Las generalizaciones de la regla de la cadena (49.47) se cumplen para los casos <span class="math notranslate nohighlight">\((m \to n)\)</span>, donde <span class="math notranslate nohighlight">\(z = f(x, y, \dots)\)</span> es una función de <span class="math notranslate nohighlight">\(m\)</span> variables y cada una de tales variables es una función de un conjunto dado de <span class="math notranslate nohighlight">\(n\)</span> variables.</p>
+</section>
+</section>
+<section id="derivacion-implicita">
+<h2>Derivación implícita<a class="headerlink" href="#derivacion-implicita" title="Link to this heading"></a></h2>
+<p>Asumir que la ecuación <span class="math notranslate nohighlight">\(F(x, y, z) = 0\)</span> define <span class="math notranslate nohighlight">\(z\)</span> implícitamente como función de <span class="math notranslate nohighlight">\(x\)</span> e <span class="math notranslate nohighlight">\(y\)</span>. Entonces, por la regla de la cadena <span class="math notranslate nohighlight">\((3 \to 2)\)</span>, si se deriva a ambos lados de la ecuación con respecto a <span class="math notranslate nohighlight">\(x\)</span>, se obtiene:</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial F}{\partial x} \frac{\partial x}{\partial x} + \frac{\partial F}{\partial y} \frac{\partial y}{\partial x} + \frac{\partial F}{\partial z} \frac{\partial z}{\partial x} = 0\]</div>
+<p>Como</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial x}{\partial x} = 1 \quad \text{y} \quad \frac{\partial y}{\partial x} = 0\]</div>
+<p>se tiene:</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial F}{\partial x} + \frac{\partial F}{\partial z} \frac{\partial z}{\partial x} = 0\]</div>
+<p>Luego, si <span class="math notranslate nohighlight">\(\frac{\partial F}{\partial z} \neq 0\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial z}{\partial x} = -\frac{\partial F / \partial x}{\partial F / \partial z} \quad \text{y} \quad \frac{\partial z}{\partial y} = -\frac{\partial F / \partial y}{\partial F / \partial z} \tag{49.8}\]</div>
+<p>Esto también puede escribirse como:</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial z}{\partial x} = -\frac{F_x}{F_z} \quad \text{y} \quad \frac{\partial z}{\partial y} = -\frac{F_y}{F_z}\]</div>
+<section id="ejemplo-6">
+<h3>EJEMPLO 6<a class="headerlink" href="#ejemplo-6" title="Link to this heading"></a></h3>
+<p>La ecuación <span class="math notranslate nohighlight">\(x y + y z^3 + x z = 0\)</span> determina <span class="math notranslate nohighlight">\(z\)</span> como función de <span class="math notranslate nohighlight">\(x\)</span> e <span class="math notranslate nohighlight">\(y\)</span>. Como <span class="math notranslate nohighlight">\(F_x = y + z\)</span>, <span class="math notranslate nohighlight">\(F_y = x + z^3\)</span>, y <span class="math notranslate nohighlight">\(F_z = y + 3y z^2\)</span>, la relación (49.8) implica:</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial z}{\partial x} = -\frac{y + z}{x + 3y z^2} \quad \text{y} \quad \frac{\partial z}{\partial y} = -\frac{x + z^3}{x + 3y z^2}\]</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="capitulo-48.html" class="btn btn-neutral float-left" title="Capítulo 48 - Derivadas parciales" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="capitulo-50.html" class="btn btn-neutral float-right" title="Capítulo 50 - Vectores en el espacio" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Raul Vilchez.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

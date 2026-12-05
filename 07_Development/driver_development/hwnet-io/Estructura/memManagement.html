@@ -1,0 +1,191 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión de Memoria, Limpieza &mdash; TecnicoSistemas (v2.2.0) 2.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=193045fc" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/simulation.png"/>
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/js/theme.js?v=0e654b99"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Estadísticas nativas/NetFilter" href="estadisticas.html" />
+    <link rel="prev" title="Ruta de Recepción (RX) y Construcción del skb" href="rutaRX.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+  <div class="wy-side-nav-search" style="background: #2980B9">
+    <a href="https://raulvilchez.org/" class="icon icon-home" title="Técnico de Sistemas">TécnicoSistemas</a>
+
+    <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" />
+    </form>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/Hub/academico/index.html">Técnico Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/Hub/profesional/index.html">Sistema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/Hub/desarrollo/index.html">Development</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../01_Hardware/index.html">Índice de Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../02_Kernel/index.html">Kernel documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../03_Operating_Systems/index.html">Índice de Sistemas Operativos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../04_System_Administration/index.html">Índice de Administración de Sistemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../05_Networking/index.html">Índice de Redes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../06_Software_and_Applications/index.html">Índice de Software, Aplicaciones y Supuestos</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">Índice de Desarrollo</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../../index.html#driver-development">driver_development</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../../index.html">Driver Development</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../Foundry/index.html">Foundry: Laboratorio de Compilación y Kernel Space</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../hwbus-io/index.html">HwBus-IO</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html">HwNet-IO</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../watcherDocs/index.html">Watcher Docs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../drv_refs/index.html">Driver references</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../index.html#scripts">scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/miscellaneous/index.html">Unordered Topics</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../99_General/siglas.html">Siglas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../changelog.html">Release Notes &amp; Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">TecnicoSistemas (v2.2.0)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Índice de Desarrollo</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Driver Development</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">HwNet-IO</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Estructura del Controlador, HwNet-IO</a></li>
+      <li class="breadcrumb-item active">Gestión de Memoria, Limpieza</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/07_Development/driver_development/hwnet-io/Estructura/memManagement.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="gestion-de-memoria-limpieza">
+<h1>Gestión de Memoria, Limpieza<a class="headerlink" href="#gestion-de-memoria-limpieza" title="Link to this heading"></a></h1>
+<p>Éste último bloque conceptual, abarca la resiliencia del controlador: la <strong>Gestión de Memoria, Limpieza</strong> (<em>Cleanup</em>) <strong>y Tratamiento de Casos de Error</strong>.</p>
+<p>En el contexto del espacio de kernel, cualquier fallo no gestionado o reserva no liberada provoca pánicos de kernel (<em>kernel panic</em>) o fugas de memoria (<em>memory leaks</em>) persistentes hasta el reinicio del sistema.</p>
+<section id="estrategia-de-salida-en-casos-de-error-unwind-path">
+<h2>1. Estrategia de Salida en Casos de Error (<em>Unwind Path</em>)<a class="headerlink" href="#estrategia-de-salida-en-casos-de-error-unwind-path" title="Link to this heading"></a></h2>
+<p>Tanto en la función de carga (<code class="docutils literal notranslate"><span class="pre">hwnet_init_module</span></code>) como en la activación (<code class="docutils literal notranslate"><span class="pre">hwnet_open</span></code>), si una llamada falla, se debe deshacer exactamente lo asignado hasta ese punto en orden inverso usando etiquetas de salto (<code class="docutils literal notranslate"><span class="pre">goto</span></code>):</p>
+<ul class="simple">
+<li><p><strong>Fallo en</strong> <code class="docutils literal notranslate"><span class="pre">alloc_etherdev</span></code>: Si la asignación de memoria devuelve <code class="docutils literal notranslate"><span class="pre">NULL</span></code>, se aborta inmediatamente retornando <code class="docutils literal notranslate"><span class="pre">-ENOMEM</span></code>. No hay nada que liberar.</p></li>
+<li><p><strong>Fallo en</strong> <code class="docutils literal notranslate"><span class="pre">register_netdev</span></code>: Si el registro de la interfaz en el kernel devuelve un código de error (e.g., conflicto de nombre), se debe invocar obligatoriamente <code class="docutils literal notranslate"><span class="pre">free_netdev(dev)</span></code> para liberar la memoria antes de devolver el error.</p></li>
+</ul>
+</section>
+<section id="gestion-de-errores-en-la-ruta-tx-hwnet-xmit">
+<h2>2. Gestión de Errores en la Ruta TX (<code class="docutils literal notranslate"><span class="pre">hwnet_xmit</span></code>)<a class="headerlink" href="#gestion-de-errores-en-la-ruta-tx-hwnet-xmit" title="Link to this heading"></a></h2>
+<p>Cuando el kernel nos entrega un <code class="docutils literal notranslate"><span class="pre">sk_buff</span></code> mediante <code class="docutils literal notranslate"><span class="pre">hwnet_xmit</span></code>, tenemos dos escenarios principales de fallo o descarte:</p>
+<ol class="arabic simple">
+<li><p><strong>Paquete Inválido / Error de Datos:</strong></p>
+<ul class="simple">
+<li><p>Si el paquete no cumple con la longitud mínima o presenta corrupción, el driver <strong>no debe</strong> devolver un error de transmisión general.</p></li>
+<li><p><strong>Procedimiento:</strong> Incrementar la estadística de descartes (<code class="docutils literal notranslate"><span class="pre">dev-&gt;stats.tx_dropped++</span></code>), liberar explícitamente la memoria con <code class="docutils literal notranslate"><span class="pre">dev_kfree_skb(skb)</span></code> y retornar <code class="docutils literal notranslate"><span class="pre">NETDEV_TX_OK</span></code>. De este modo la pila de red sabe que el paquete fue procesado y descartado sin bloquear la cola.</p></li>
+</ul>
+</li>
+<li><p><strong>Saturación de Cola / Recursos Agotados</strong> (<code class="docutils literal notranslate"><span class="pre">NETDEV_TX_BUSY</span></code>):</p>
+<ul class="simple">
+<li><p>Solo debe usarse si el dispositivo hardware o la cola interna está completamente saturada.</p></li>
+<li><p>Antes de devolver <code class="docutils literal notranslate"><span class="pre">NETDEV_TX_BUSY</span></code>, el driver debe llamar a <code class="docutils literal notranslate"><span class="pre">netif_stop_queue(dev)</span></code>. En este caso, <strong>no</strong> se libera el <code class="docutils literal notranslate"><span class="pre">skb</span></code> porque el kernel reintentará el envío más tarde.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="gestion-de-errores-en-la-ruta-rx-asignacion-fallida">
+<h2>3. Gestión de Errores en la Ruta RX (Asignación Fallida)<a class="headerlink" href="#gestion-de-errores-en-la-ruta-rx-asignacion-fallida" title="Link to this heading"></a></h2>
+<p>En la ruta de recepción, el punto crítico de fallo es la falta de memoria del sistema:</p>
+<ul>
+<li><p><strong>Fallo en</strong> <code class="docutils literal notranslate"><span class="pre">netdev_alloc_skb</span></code>:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Si <code class="docutils literal notranslate"><span class="pre">netdev_alloc_skb</span></code> devuelve <code class="docutils literal notranslate"><span class="pre">NULL</span></code>, el driver no puede construir el paquete.</p></li>
+<li><p><strong>Procedimiento:</strong> Incrementar <code class="docutils literal notranslate"><span class="pre">dev-&gt;stats.rx_dropped++</span></code> (o <code class="docutils literal notranslate"><span class="pre">rx_fifo_errors</span></code>), ignorar los datos entrantes y continuar. No hay ningún <code class="docutils literal notranslate"><span class="pre">skb</span></code> que liberar puesto que la asignación falló.</p></li>
+</ul>
+</div></blockquote>
+</li>
+</ul>
+</section>
+<section id="limpieza-garantizada-en-la-descarga-hwnet-cleanup-module">
+<h2>4. Limpieza Garantizada en la Descarga (<code class="docutils literal notranslate"><span class="pre">hwnet_cleanup_module</span></code>)<a class="headerlink" href="#limpieza-garantizada-en-la-descarga-hwnet-cleanup-module" title="Link to this heading"></a></h2>
+<p>Durante el proceso de descarga del módulo (<code class="docutils literal notranslate"><span class="pre">rmmod</span></code>):</p>
+<ul class="simple">
+<li><p>Se invoca <code class="docutils literal notranslate"><span class="pre">unregister_netdev(dev)</span></code>, lo cual deshace el registro en <code class="docutils literal notranslate"><span class="pre">/proc/net/dev</span></code> y fuerza el cierre administrativo de la interfaz si estaba activa.</p></li>
+<li><p>Una vez desregistrado, se invoca <code class="docutils literal notranslate"><span class="pre">free_netdev(dev)</span></code>. Esta función se encarga internamente de destruir la estructura privada y la estructura del dispositivo.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="rutaRX.html" class="btn btn-neutral float-left" title="Ruta de Recepción (RX) y Construcción del skb" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="estadisticas.html" class="btn btn-neutral float-right" title="Estadísticas nativas/NetFilter" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Raul Vilchez.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
