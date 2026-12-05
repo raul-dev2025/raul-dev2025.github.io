@@ -66,17 +66,18 @@ Por otra parte, si consideramos una función continua :math:`f` en :math:`[a, b]
 
 *(cuya demostración formal puede consultarse en el problema 4)*.
 
+.. _Teorema fundamental del cálculo:
 
 Teorema fundamental del cálculo
 ===============================
 
-Si una función :math:`f` es continua en todo el intervalo cerrado :math:`[a, b]`, y definimos :math:`F(x) = \int f(x) \, dx` como una de sus antiderrivadas, el teorema fundamental nos proporciona la herramienta definitiva para evaluar integrales definidas de forma directa:
+Si una función :math:`f` es continua en todo el intervalo cerrado :math:`[a, b]`, y definimos :math:`F(x) = \int f(x) \, dx` como una de sus antiderivadas, el teorema fundamental nos proporciona la herramienta definitiva para evaluar integrales definidas de forma directa:
 
 .. math::
 
    \int_{a}^{b} f(x) \, dx = F(b) - F(a) \quad \tag{24.3}
 
-*Justificación analítica:* Sabemos por la relación (24.2) que la función integral :math:`\int_{a}^{x} f(t) \, dt` y cualquier antiderrivada general :math:`F(x)` comparten exactamente la misma derivada, que es :math:`f(x)`. Por consiguiente, ambas funciones difieren únicamente en una constante aditiva :math:`K`, de modo que :math:`\int_{a}^{x} f(t) \, dt = F(x) + K`. Evaluando en el extremo inferior :math:`x = a`, se obtiene :math:`F(a) + K = \int_{a}^{a} f(t) \, dt = 0`, lo que implica que :math:`K = -F(a)`. Sustituyendo este valor y evaluando posteriormente en el límite superior :math:`x = b`, llegamos directamente a la fórmula (24.3).
+*Justificación analítica:* Sabemos por la relación (24.2) que la función integral :math:`\int_{a}^{x} f(t) \, dt` y cualquier antiderivada general :math:`F(x)` comparten exactamente la misma derivada, que es :math:`f(x)`. Por consiguiente, ambas funciones difieren únicamente en una constante aditiva :math:`K`, de modo que :math:`\int_{a}^{x} f(t) \, dt = F(x) + K`. Evaluando en el extremo inferior :math:`x = a`, se obtiene :math:`F(a) + K = \int_{a}^{a} f(t) \, dt = 0`, lo que implica que :math:`K = -F(a)`. Sustituyendo este valor y evaluando posteriormente en el límite superior :math:`x = b`, llegamos directamente a la fórmula (24.3).
 
 La expresión :math:`F(b) - F(a)` se denota habitualmente con la notación abreviada :math:`F(x)\big|_a^b`, permitiendo escribir la regla del teorema fundamental de un modo mucho más compacto:
 
@@ -86,7 +87,7 @@ La expresión :math:`F(b) - F(a)` se denota habitualmente con la notación abrev
 
 *Ejemplos de aplicación:*
 
-1. **Recuperando el Ejemplo 3 del capítulo anterior:** Aquella compleja evaluación mediante límites de sumas se simplifica notablemente empleando antiderrivadas:
+1. **Recuperando el Ejemplo 3 del capítulo anterior:** Aquella compleja evaluación mediante límites de sumas se simplifica notablemente empleando antiderivadas:
 
    .. math::
 
@@ -102,7 +103,7 @@ La expresión :math:`F(b) - F(a)` se denota habitualmente con la notación abrev
 Cambio de variable en una integral definida
 -------------------------------------------
 
-Cuando aplicamos el teorema fundamental, el cálculo de la integral requiere obligatoriamente conocer una antiderrivada de :math:`f(x)`. En muchas ocasiones, la sustitución por una nueva variable :math:`u` facilita enormemente la integración. La regla fundamental a tener en cuenta es que, al realizar un cambio de variable dentro de una integral **definida**, es obligatorio transformar también los límites de integración adaptándolos a los nuevos valores correspondientes de :math:`u`.
+Cuando aplicamos el teorema fundamental, el cálculo de la integral requiere obligatoriamente conocer una antiderivada de :math:`f(x)`. En muchas ocasiones, la sustitución por una nueva variable :math:`u` facilita enormemente la integración. La regla fundamental a tener en cuenta es que, al realizar un cambio de variable dentro de una integral **definida**, es obligatorio transformar también los límites de integración adaptándolos a los nuevos valores correspondientes de :math:`u`.
 
 *Ejemplo de aplicación:* Evaluemos la integral:
 
@@ -121,7 +122,7 @@ Sustituyendo todo en la integral:
 
    \int_{1}^{9} \sqrt{5x + 4} \, dx = \int_{9}^{49} \sqrt{u} \cdot \frac{1}{5} \, du = \frac{1}{5} \int_{9}^{49} u^{1/2} \, du
 
-Aplicando ahora el teorema fundamental con la antiderrivada correspondiente:
+Aplicando ahora el teorema fundamental con la antiderivada correspondiente:
 
 .. math::
 

@@ -157,6 +157,7 @@ Ejemplos
 
       f'(x) = (5x^4 - 6x^3 + x)^4 \cdot (100x^3 - 90x^2 + 5)
 
+.. _productos notables:
 
 Recordatorio: Productos Notables
 ================================

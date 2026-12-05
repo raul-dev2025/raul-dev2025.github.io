@@ -330,6 +330,8 @@ A continuación, repasamos las propiedades algebraicas y estructurales fundament
 
    Surge de forma natural al descomponer la suma de Riemann de una función suma en la suma de las dos sumas de Riemann independientes.
 
+.. _Linealidad para la resta:
+
 4. **Linealidad para la resta:**
 
    .. math::
