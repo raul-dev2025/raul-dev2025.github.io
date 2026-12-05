@@ -6,11 +6,11 @@
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
-project = 'TecnicoSistemas (v2.1.99)'
+project = 'TecnicoSistemas (v2.2.0)'
 copyright = '2024, Raul Vilchez'
 author = 'Raul Vilchez'
-version = '2.1'
-release = '2.1.99'
+version = '2.2'
+release = '2.2.0'
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
