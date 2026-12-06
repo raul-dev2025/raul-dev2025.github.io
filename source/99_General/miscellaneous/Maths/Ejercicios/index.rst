@@ -5,6 +5,7 @@ Ejercicios
 .. toctree::
    :maxdepth: 1
 
+   capitulo-e6
    capitulo-e16
    capitulo-e29
    capitulo-e30
