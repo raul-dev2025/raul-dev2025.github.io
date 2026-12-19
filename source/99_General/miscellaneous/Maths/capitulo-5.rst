@@ -133,7 +133,7 @@ Al tabular y representar sus puntos en el plano (véase la **Figura 5-3**), se o
 
 así como cualquier curva derivada de ella mediante traslaciones o rotaciones, define una hipérbola.
 
-.. figure:: /descargas/Math/fig5-3.jpg
+.. figure:: /descargas/Math/fig5-3.png
    :alt: Figura 5-3
    :align: center
    :width: 320px
