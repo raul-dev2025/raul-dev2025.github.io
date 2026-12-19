@@ -88,6 +88,17 @@ Cálculo
 
 -----
 
+
+Platnilas Gnuplot
+=================
+
+.. toctree::
+   :maxdepth: 1
+
+   Graficas/index
+
+
+
 Contenidos de la Sección
 ========================
 

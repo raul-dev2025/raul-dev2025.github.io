@@ -1,0 +1,19 @@
+==================
+Índice de gráficas
+==================
+
+Especificaciones de las gráficas
+================================
+
+.. toctree::
+   :maxdepth: 1
+
+   trazado
+
+
+Platnilas de gráficas disponibles
+=================================
+
+* :download:`Parábolas <parabola.gp>`
+* :download:`Elipses <elipse.gp>`
+* :download:`Hipérbolas <hiperbola.gp>`
