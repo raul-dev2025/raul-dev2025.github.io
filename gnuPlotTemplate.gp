@@ -10,10 +10,21 @@ y0 = 0.0
 # Ejes cartesianos centrados y estética limpia
 set zeroaxis lt -1 lw 1.2
 set border 0
-set xtics axis nomirror -6, 1, 6
-set ytics axis nomirror -1, 1, 10
 set xrange [-6.5:6.5]
-set yrange [0:11]
+set yrange [0:12]
+
+# Eje x: marcas simétricas de -6 a 6, pero solo rotulado en (-3,3)
+set xtics axis nomirror ( \
+    "" -6, "" -5, "" -4, \
+    "-3" -3, "-2" -2, "-1" -1, "0" 0, "1" 1, "2" 2, "3" 3, \
+    "" 4, "" 5, "" 6 \
+)
+# Eje y: marcas en todos los enteros, pero solo pares rotulados
+set ytics axis nomirror ( \
+    "" 0, "" 1, "2" 2, "" 3, "4" 4, "" 5, "6" 6, "" 7, "8" 8, "" 9, "10" 10 \
+)
+
+
 set xlabel 'x' offset 0,-0.5
 set ylabel 'y' rotate by 0 offset -1,0
 unset key
