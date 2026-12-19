@@ -79,7 +79,7 @@ se determinan valores tabulados que permiten ubicar los puntos correspondientes 
 
 representa una elipse, al igual que cualquier otra curva obtenida a partir de ésta mediante transformaciones de traslación o rotación.
 
-.. figure:: /descargas/Math/fig5-2.jpg
+.. figure:: /descargas/Math/fig5-2.png
    :alt: Figura 5-2
    :align: left
    :width: 290px
