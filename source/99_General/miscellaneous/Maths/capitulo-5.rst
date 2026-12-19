@@ -23,7 +23,7 @@ Considérese la ecuación cuadrática elemental :math:`y = x^2`. Al asignar dive
 
 En términos generales, las gráficas de todas las ecuaciones de la forma :math:`y = cx^2`, donde :math:`c` es una constante real distinta de cero, constituyen parábolas, al igual que aquellas curvas derivadas de estas mediante transformaciones rígidas de traslación y rotación.
 
-.. figure:: /descargas/Math/fig5-1.jpg
+.. figure:: /descargas/Math/fig5-1.png
    :alt: Figura 5-1
    :align: right
    :width: 420px
