@@ -49,9 +49,9 @@ set parametric
 set trange [0:2*pi]
 
 # Etiquetas de simetría en sus respectivos cuadrantes
-set label "(-x, y)"  at -2.85,  0.63 right offset -1.0, 0.2 font 'Sans,11'
-set label "(x, y)"   at  2.85,  0.63 left  offset  1.0, 0.2 font 'Sans,11'
-set label "(x, -y)"  at  2.85, -0.63 left  offset  1.0, 0.2 font 'Sans,11'
+set label "(-x, y)"  at -2.85,  0.63 right offset -1.5, 0.2 font 'Sans,11'
+set label "(x, y)"   at  2.85,  0.63 left  offset  1.5, 0.2 font 'Sans,11'
+set label "(x, -y)"  at  2.85, -0.63 left  offset  1.5, 0.2 font 'Sans,11'
 
 plot x0 + a*cos(t), y0 + b*sin(t) lc rgb '#1f4e79' lw 2.5 notitle, \
      $pts using 1:2 with points pt 7 ps 1.1 lc rgb '#1f4e79' notitle
