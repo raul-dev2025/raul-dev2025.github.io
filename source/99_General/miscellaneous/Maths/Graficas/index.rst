@@ -20,3 +20,4 @@ Platnilas de gráficas disponibles
 * :download:`Elipses <elipse.gp>`
 * :download:`Hipérbolas <hiperbola.gp>`
 * :download:`f(X) = |X| <f_abs.gp>`
+* :download:`Rectas tangentes <tangente.gp>`

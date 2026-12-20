@@ -1,9 +1,10 @@
 reset
-# Puntos de muestra de la tabla de referencia
-# $pts << EOD
-# EOD
 
-reset
+# DATABLOCK - Puntos de muestra de la tabla de referencia
+$pts << EOD
+2.5 5.5954
+5.1 3.4114
+EOD
 
 set terminal pngcairo size 840,600 enhanced font 'Sans,11'
 set output 'fig12-1a.png'
@@ -32,7 +33,14 @@ set label "y" at -0.0, 6.8 center font 'Times,12 italic'
 # Imprime eje cartesiano nada más
 # plot NaN notitle
 
+# Dibujo de la curva
 set samples 1000
+
+# samples - número de puntos usados para muestrear las curvas continuas, suaviza el trazo.
+# lw - line width, grosor de linea.
+# dt - patrón de discontinuidad; unidad de trazo, espacio.
+# pt - tipo; relleno
+# ps - tamaño
 
 x0 = 2.5
 dx = 2.6
@@ -43,14 +51,22 @@ y0 = f(x0)
 m_tan = df(x0)
 m_sec = (f(x0 + dx) - y0) / dx
 
+# Cálculo de las rectas
 tang(x) = y0 + m_tan * (x - x0)
 sec(x)  = y0 + m_sec * (x - x0)
 
+# Definición de las rectas en la gráfica
 curve(x) = (x >= 1.2 && x <= 5.6) ? f(x) : NaN
+tang_t(x) = (x >= 1.2 && x <= 5.4) ? tang(x) : NaN
+sec_t(x) = (x >= 1.2 && x <= 6.6) ? sec(x) : NaN
+
+# Etiquetas de la gráfica 
+set label "(x, f(x))" at 3.1, 5.85 right font 'Times,12 italic'
+set label "(x + Δx, f(x + Δx))" at 5.20, 3.60 left font 'Times,12 italic'
+set label "𝒯" at 5.45, 4.20 left font 'Times,12 italic'
 
 plot \
   curve(x) lc rgb '#1f4e79' lw 2.5 notitle, \
-  tang(x)  lc rgb '#000000' lw 1.2 dt (6,4) notitle, \
-  sec(x)   lc rgb '#000000' lw 1.2 dt (6,4) notitle, \
-  '+' using (x0):(y0) with points pt 7 ps 0.9 lc rgb '#000000' notitle, \
-  '+' using (x0+dx):(f(x0+dx)) with points pt 7 ps 0.9 lc rgb '#000000' notitle
+  tang_t(x)  lc rgb '#000000' lw 1.2 dt (15,15) notitle, \
+  sec_t(x) lc rgb '#000000' lw 1.2 dt (15,15) notitle, \
+  '$pts' using 1:2 with points pt 7 ps 0.9 lc rgb '#000000' notitle

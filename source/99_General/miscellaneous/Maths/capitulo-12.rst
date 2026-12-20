@@ -20,7 +20,7 @@ A medida que el punto :math:`Q` se aproxima indefinidamente al punto :math:`P` d
 
    m = \lim_{\Delta x \to 0} \frac{f(x + \Delta x) - f(x)}{\Delta x} = f'(x)
 
-.. figure:: /descargas/Math/fig12-1a.jpg
+.. figure:: /descargas/Math/fig12-1a.png
    :alt: Figura 12-1a
    :align: left
    :width: 320px
@@ -28,7 +28,7 @@ A medida que el punto :math:`Q` se aproxima indefinidamente al punto :math:`P` d
 
    Fig. 12-1a
 
-.. figure:: /descargas/Math/fig12-1b.jpg
+.. figure:: /descargas/Math/fig12-1b.png
    :alt: Figura 12-1b
    :align: right
    :width: 320px
