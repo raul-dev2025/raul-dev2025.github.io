@@ -40,6 +40,7 @@ set label "A" at -0.0, 31.8 center font 'Times,12 italic'
 set label "x" at 9.2, 0.0 center font 'Times,12 italic'
 
 
-f(x) = (x >= 0 && x <= 6) ? c * (x - x0)**2 + y0 : 1/0
-  set samples 1000
-  plot f(x) lc rgb '#1f4e79' lw 2.5 notitle
+set samples 1000
+f(x) = c * (x - x0)**2 + y0
+arc(x) = (x >= 0 && x <= 6) ? f(x) : NaN
+plot arc(x) lc rgb '#1f4e79' lw 2.5 notitle

@@ -9,6 +9,7 @@ Especificaciones de las gráficas
    :maxdepth: 1
 
    trazado
+   restricciones
 
 
 Platnilas de gráficas disponibles
