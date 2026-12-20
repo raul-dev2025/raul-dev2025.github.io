@@ -84,6 +84,8 @@ Dado que los límites laterales existen pero son distintos:
    :width: 350px
    :height: 350px
 
+   Fig. 8-1
+
 la función presenta una discontinuidad de salto finito en :math:`x = 0`.
 
 Teoremas sobre Continuidad
@@ -191,6 +193,8 @@ Se considera que una función :math:`f` es continua en el intervalo cerrado :mat
    :align: center
    :width: 350px
 
+   Fig. 8-2
+
 El uso del intervalo cerrado :math:`[a, b]` abarca los puntos extremos, mientras que la consideración del intervalo abierto :math:`(a, b)` garantiza la continuidad en todos los puntos interiores comprendidos entre :math:`a` y :math:`b`.
 
 
@@ -209,6 +213,8 @@ Si :math:`f` es una función continua en el intervalo cerrado :math:`[a, b]` y l
    :align: center
    :width: 350px
 
+   Fig. 8-3
+
 tiene al menos una raíz :math:`x_0` en el intervalo abierto :math:`(a, b)`.
 
 Teorema 8.7 (Teorema del Valor Extremo / Teorema de Weierstrass)
@@ -222,6 +228,8 @@ Es decir, existen puntos :math:`c, d \in [a, b]` tales que:
    :alt: Gráfica de la función f(x)
    :align: center
    :width: 350px
+
+   Fig. 8-4
 
 
 .. math::
@@ -240,6 +248,8 @@ Análogamente, si :math:`f(c) < 0`, existe un entorno :math:`(c - \delta, c + \d
    :alt: Gráfica de la función f(x)
    :align: center
    :width: 350px
+
+   Fig. 8-5
 
 
 .. math::

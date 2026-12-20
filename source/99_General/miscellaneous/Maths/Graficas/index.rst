@@ -16,5 +16,7 @@ Platnilas de gráficas disponibles
 =================================
 
 * :download:`Parábolas <parabola.gp>`
+* :download:`Parábola invertida <parabolaInvertida.gp>`
 * :download:`Elipses <elipse.gp>`
 * :download:`Hipérbolas <hiperbola.gp>`
+* :download:`f(X) = |X| <f_abs.gp>`

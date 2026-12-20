@@ -94,7 +94,7 @@ La gráfica de una función :math:`f` queda determinada como el conjunto de punt
 
 **(a)** Considérese la función valor absoluto definida por :math:`f(x) = |x|`. Su representación gráfica coincide con la de la ecuación :math:`y = |x|`, ilustrada en la siguiente figura:
 
-.. figure:: /descargas/Math/fig6-2.jpg
+.. figure:: /descargas/Math/fig6-2.png
    :alt: Gráfica de la función valor absoluto y = |x|
    :align: center
    :width: 320px
