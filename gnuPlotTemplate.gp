@@ -1,63 +1,45 @@
 reset
-
 # Puntos de muestra de la tabla de referencia
-$pts << EOD
- 0.0   0.0
--3.0   0.0
- 3.0   0.0
--4.0   1.76
--4.0  -1.76
- 4.0   1.76
- 4.0  -1.76
--5.0   2.67
--5.0  -2.67
- 5.0   2.67
- 5.0  -2.67
--6.0  -3.46
--6.0   3.46
- 6.0  -3.46
- 6.0   3.46 
-EOD
+# $pts << EOD
+# EOD
 
 set terminal pngcairo size 840,600 enhanced font 'Sans,11'
-set output 'fig5-3.png'
+set output 'fig6-1.png'
 
 # Parámetros del modelo
-a = 3.0
-b = 2.0
-t_max = 1.4
-x0 = 0.0
-y0 = 0.0
+c  = -3.0
+x0 = 3.0
+y0 = 27.0
 
 # Ejes cartesianos centrados y estética limpia
 set zeroaxis lt -1 lw 1.2
 set border 0
-set size ratio -1
-set xrange [-6.5:6.5]
-set yrange [-5.5:5.5]
+set xrange [-0.8:9.0]
+set yrange [-2.0:31.0]
 
-# Eje x: marcas simétricas de -6 a 6, rotulado en pares
+# Eje x: marcas simétricas de 0 a 6, rotulado en (3 y 6)
 set xtics axis nomirror ( \
-    "" -6, "" -5, "-4" -4, "" -3, "-2" -2, "" -1, "0" 0, "" 1, "2" 2, "" 3, "4" 4, "" 5, "" 6 \
+    "3" 3, "6" 6 \
 )
-# Eje y: marcas en todos los enteros, rotulado en pares
+# Eje y: marcas en todos los enteros, pero solo pares rotulados
 set ytics axis nomirror ( \
-    "" -5, "-4" -4, "" -3, "-2" -2, "" -1, "0" 0, "" 1, "2" 2, "" 3, "4" 4, "" 5 \
+    "27" 27 \
 )
 
 set xlabel 'x' offset 0,-0.5
-set ylabel 'y' rotate by 0 offset -1,0
+unset xlabel
+unset ylabel
 unset key
 
+set rmargin 5
+set tmargin 3
+
 # Eje de simetría opcional
-set parametric
-set trange [-t_max:t_max]
-set samples 200
+set label "O" at -0.15, -0.7 font 'Times,12 italic'
+set label "A" at -0.0, 31.8 center font 'Times,12 italic'
+set label "x" at 9.2, 0.0 center font 'Times,12 italic'
 
-# Líneas punteadas representando la asíntota
-set arrow 1 from x0-6.5, y0-(b/a)*6.5 to x0+6.5, y0+(b/a)*6.5 nohead lc rgb '#888888' dt 2 lw 1.2
-set arrow 2 from x0-6.5, y0+(b/a)*6.5 to x0+6.5, y0-(b/a)*6.5 nohead lc rgb '#888888' dt 2 lw 1.2
 
-plot x0 + a*cosh(t), y0 + b*sinh(t) lc rgb '#1f4e79' lw 2.5 notitle, \
-     x0 - a*cosh(t), y0 + b*sinh(t) lc rgb '#1f4e79' lw 2.5 notitle, \
-     $pts using 1:2 with points pt 7 ps 1.1 lc rgb '#1f4e79' notitle
+f(x) = (x >= 0 && x <= 6) ? c * (x - x0)**2 + y0 : 1/0
+  set samples 1000
+  plot f(x) lc rgb '#1f4e79' lw 2.5 notitle

@@ -5,14 +5,18 @@ $pts << EOD
  0.0   0.0
 -3.0   0.0
  3.0   0.0
--3.5   1.2019
--3.5  -1.2019
- 3.5   1.2019
- 3.5  -1.2019
--4.5   2.2361
--4.5  -2.2361
- 4.5   2.2361
- 4.5  -2.2361
+-4.0   1.76
+-4.0  -1.76
+ 4.0   1.76
+ 4.0  -1.76
+-5.0   2.67
+-5.0  -2.67
+ 5.0   2.67
+ 5.0  -2.67
+-6.0  -3.46
+-6.0   3.46
+ 6.0  -3.46
+ 6.0   3.46 
 EOD
 
 set terminal pngcairo size 840,600 enhanced font 'Sans,11'
@@ -57,4 +61,3 @@ set arrow 2 from x0-6.5, y0+(b/a)*6.5 to x0+6.5, y0-(b/a)*6.5 nohead lc rgb '#88
 plot x0 + a*cosh(t), y0 + b*sinh(t) lc rgb '#1f4e79' lw 2.5 notitle, \
      x0 - a*cosh(t), y0 + b*sinh(t) lc rgb '#1f4e79' lw 2.5 notitle, \
      $pts using 1:2 with points pt 7 ps 1.1 lc rgb '#1f4e79' notitle
-

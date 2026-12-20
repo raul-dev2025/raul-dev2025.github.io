@@ -30,8 +30,6 @@ Dominio y Rango de una Función
 * **Rango**: Es el conjunto de valores de salida que la función asocia a partir de los números del dominio (el conjunto de valores que toma la variable dependiente).
 
 
-
-
 .. rubric:: EJEMPLO 1
 
 La fórmula :math:`f(x) = x^2` determina una función :math:`f` que asigna a cada número real :math:`x` su cuadrado.
@@ -75,7 +73,7 @@ A partir de la condición :math:`A > 0` sobre la expresión :math:`A = 27 - 3(x 
 
 La representación gráfica de :math:`A = 27 - 3(x - 3)^2` corresponde a una parábola, tal como se muestra en la figura siguiente:
 
-.. figure:: /descargas/Math/fig6-1.jpg
+.. figure:: /descargas/Math/fig6-1.png
    :alt: Gráfica de la parábola correspondiente al área A
    :align: center
    :width: 320px
